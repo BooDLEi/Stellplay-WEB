@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/style.css?v=2026112705">
+    <link rel="stylesheet" href="assets/css/style.css?v=2026113001">
 </head>
 <body>
 
@@ -547,7 +547,7 @@
                                         <div class="settings-label">앱 버전 및 실시간 업데이트 (OTA)</div>
                                         <span class="settings-badge" id="pc-update-status-badge" style="background: rgba(124,92,252,0.2); color:#a78bfa;">최신 상태</span>
                                     </div>
-                                    <div class="settings-desc" id="pc-version-info-text" style="margin-top:4px;">StellPlay Desktop v1.13.6 (패치 #2026112705)</div>
+                                    <div class="settings-desc" id="pc-version-info-text" style="margin-top:4px;">StellPlay Desktop v1.13.7 (패치 #2026113001)</div>
                                 </div>
                                 <div class="settings-row-ctrl" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                                     <button type="button" class="btn-primary" id="btn-pc-check-update" style="padding:7px 14px; font-size:0.82rem;">업데이트 확인</button>
@@ -1312,9 +1312,8 @@
                 <button class="btn-close-full" id="btn-close-pc-patchnotes">✕</button>
             </div>
             <div style="padding: 16px 22px 20px 22px; overflow-y: auto; flex: 1;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div style="margin-bottom:10px;">
                     <span style="font-size:0.8rem; color:var(--text-muted);">최신 업데이트 및 보안·기능 개선 히스토리</span>
-                    <button type="button" class="btn-secondary" id="btn-copy-pc-patchnotes" style="padding:4px 10px; font-size:0.76rem;">전체 복사</button>
                 </div>
                 <div id="pc-patchnotes-content" class="pc-patchnotes-body" style="word-break:keep-all; font-family:inherit; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:12px; padding:14px 16px; max-height:58vh; overflow-y:auto; margin:0;">패치노트를 불러오는 중...</div>
             </div>
@@ -1556,13 +1555,28 @@
         </button>
     </div>
 
+    <!-- 신규 업데이트 안내 플로팅 배너 -->
+    <div id="pc-update-banner" class="pc-update-banner" style="display:none;" role="status" aria-live="polite">
+        <div class="pc-update-banner-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="pc-update-banner-info">
+            <div class="pc-update-banner-title" id="pc-update-banner-title">새로운 업데이트가 있습니다</div>
+            <div class="pc-update-banner-desc" id="pc-update-banner-desc">최신 버전으로 업데이트할 수 있습니다.</div>
+        </div>
+        <div class="pc-update-banner-actions">
+            <button type="button" id="btn-pc-banner-apply" class="pc-update-banner-apply">지금 업데이트</button>
+            <button type="button" id="btn-pc-banner-dismiss" class="pc-update-banner-dismiss" title="닫기">✕</button>
+        </div>
+    </div>
+
     <!-- 토스트 알림 컨테이너 -->
     <div class="toast-container" id="toast-container"></div>
 
     <!-- JavaScript Scripts -->
-    <script src="assets/js/songs.js?v=2026112705"></script>
-    <script src="assets/js/storage.js?v=2026112705"></script>
-    <script src="assets/js/player.js?v=2026112705"></script>
-    <script src="assets/js/app.js?v=2026112705"></script>
+    <script src="assets/js/songs.js?v=2026113001"></script>
+    <script src="assets/js/storage.js?v=2026113001"></script>
+    <script src="assets/js/player.js?v=2026113001"></script>
+    <script src="assets/js/app.js?v=2026113001"></script>
 </body>
 </html>

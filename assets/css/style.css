@@ -597,6 +597,12 @@ html {
     scrollbar-gutter: stable;
 }
 
+html.full-player-open,
+body.full-player-open {
+    overflow: hidden !important;
+    scrollbar-gutter: auto !important;
+}
+
 body {
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     background-color: var(--bg-base);
@@ -2813,26 +2819,33 @@ body::after {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
+    justify-content: center !important;
     max-width: 960px;
-    gap: 20px;
+    padding: 20px 36px 28px;
+    gap: 24px;
 }
 .full-player-modal.hide-queue .full-details-container {
     display: flex !important;
     flex-direction: column;
     width: 100%;
     max-width: 680px;
+    height: auto !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    gap: 0;
     order: 1 !important; /* 상단에 곡 정보 배치 */
 }
 .full-player-modal.hide-queue .full-art-container {
     order: 2 !important; /* 그 아래에 바이닐/영상 비주얼 배치 */
     width: 100%;
+    flex: 0 1 auto;
 }
 .full-player-modal.hide-queue .full-queue-panel {
     display: none !important;
 }
 .full-player-modal.hide-queue .vinyl-art-wrapper {
-    width: min(420px, 75vw, 48vh);
-    height: min(420px, 75vw, 48vh);
+    width: min(380px, 70vw, 46vh);
+    height: min(380px, 70vw, 46vh);
 }
 .full-player-modal.hide-queue .youtube-view-box {
     max-width: 860px;
@@ -2873,15 +2886,16 @@ body::after {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: radial-gradient(circle, #0f0f15 0%, #000 70%);
-    border: 3px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    background:
+        conic-gradient(from 0deg, rgba(255, 255, 255, 0.06) 0deg 26deg, transparent 48deg 180deg, rgba(255, 255, 255, 0.05) 180deg 206deg, transparent 228deg 360deg),
+        repeating-radial-gradient(circle, #0d0e14 0px, #0d0e14 3px, #161822 4px, #0b0c11 5px);
+    border: 3px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 42px rgba(0, 0, 0, 0.78), 0 0 28px var(--theme-glow);
     display: flex;
     align-items: center;
     justify-content: center;
     animation: spin-vinyl 12s linear infinite;
     animation-play-state: paused;
-    transform: translateZ(0);
     will-change: transform;
 }
 
@@ -2890,6 +2904,7 @@ body::after {
 }
 
 @keyframes spin-vinyl {
+    0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 
@@ -6569,6 +6584,103 @@ body.multiselect-active .track-number {
     background: var(--theme-color);
     border-color: var(--theme-color);
     color: #ffffff;
+}
+
+/* PC 신규 업데이트 안내 플로팅 배너 */
+.pc-update-banner {
+    position: fixed;
+    top: 74px;
+    right: 22px;
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 430px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(20, 23, 38, 0.96);
+    border: 1px solid rgba(124, 92, 252, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: slideUpFloating 0.25s ease-out;
+}
+.pc-update-banner-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(124, 92, 252, 0.2);
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.pc-update-banner-info {
+    flex: 1;
+    min-width: 0;
+}
+.pc-update-banner-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+.pc-update-banner-desc {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pc-update-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.pc-update-banner-apply {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--theme-color);
+    color: #ffffff;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pc-update-banner-dismiss {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    border: none;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+[data-theme="light"] .pc-update-banner {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(109, 40, 217, 0.35);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+[data-theme="light"] .pc-update-banner-icon {
+    background: rgba(109, 40, 217, 0.12);
+    color: #6d28d9;
+}
+[data-theme="light"] .pc-update-banner-title {
+    color: #0f172a;
+}
+[data-theme="light"] .pc-update-banner-desc {
+    color: #475569;
+}
+[data-theme="light"] .pc-update-banner-dismiss {
+    background: rgba(15, 23, 42, 0.06);
+    color: #64748b;
 }
 
 

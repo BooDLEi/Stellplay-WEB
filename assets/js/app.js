@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
+    const CURRENT_PC_VERSION = '1.13.7';
+    const CURRENT_PC_OTA_BUILD = 2026113001;
+
     // 커스텀 아티스트/그룹 탭 및 탭 색상 저장소 (모바일과 동일한 키 공유)
     const CUSTOM_GROUPS_STORAGE_KEY = 'stellplay_custom_artist_groups';
     const TAB_COLORS_STORAGE_KEY = 'stellplay_tab_color_overrides';
@@ -461,6 +464,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
+
+        // 앱 실행 2.5초 후 신규 업데이트 안내 확인 (구버전 사용자 자동 알림)
+        setTimeout(() => {
+            checkPcUpdateNotificationOnStartup();
+        }, 2500);
 
         // 앱 실행 4초 후 백그라운드 신곡 자동 동기화 (초기 로딩 0초 지연 보장, 12시간 주기)
         setTimeout(() => {
@@ -3381,6 +3389,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function openFullPlayer() {
         closeQueueDrawer();
         dom.fullPlayerModal.classList.add('open');
+        dom.fullPlayerModal.classList.toggle('playing', !!player.isPlaying);
+        document.documentElement.classList.add('full-player-open');
+        document.body.classList.add('full-player-open');
         document.body.style.overflow = 'hidden';
         if (pcQueueDomDirty && !dom.fullPlayerModal.classList.contains('hide-queue')) {
             renderQueue(false);
@@ -3459,6 +3470,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeFullPlayer() {
         dom.fullPlayerModal.classList.remove('open');
+        document.documentElement.classList.remove('full-player-open');
+        document.body.classList.remove('full-player-open');
         document.body.style.overflow = '';
         dockPcPlayer(false);
         if (dom.fullVideoContainer) {
@@ -5133,13 +5146,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
             if (r.ok) {
                 const v = await r.json();
-                const verNum = v.otaVersion || 2026112705;
+                const verNum = v.otaVersion || CURRENT_PC_OTA_BUILD;
                 return {
                     success: true,
-                    versionName: v.webVersionName || '1.13.6',
+                    versionName: v.webVersionName || CURRENT_PC_VERSION,
                     currentVersion: verNum,
                     bundledVersion: verNum,
-                    otaReleaseDate: v.otaReleaseDate || '2026-11-27',
+                    otaReleaseDate: v.otaReleaseDate || '2026-11-30',
                     hasPrevious: false,
                     previousVersion: -1,
                     history: [{
@@ -5153,14 +5166,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (_) {}
         return {
             success: true,
-            versionName: '1.13.6',
-            currentVersion: 2026112705,
-            bundledVersion: 2026112705,
+            versionName: CURRENT_PC_VERSION,
+            currentVersion: CURRENT_PC_OTA_BUILD,
+            bundledVersion: CURRENT_PC_OTA_BUILD,
             hasPrevious: false,
             previousVersion: -1,
             history: [{
-                version: 2026112705,
-                label: '현재 적용 버전 (#2026112705)',
+                version: CURRENT_PC_OTA_BUILD,
+                label: `현재 적용 버전 (#${CURRENT_PC_OTA_BUILD})`,
                 isCurrent: true,
                 type: 'bundled'
             }]
@@ -5173,11 +5186,104 @@ document.addEventListener('DOMContentLoaded', () => {
         const info = await fetchPcUpdateInfoData();
         if (verTextEl && info) {
             const modeLabel = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'StellPlay Desktop' : 'StellPlay Web';
-            verTextEl.textContent = `${modeLabel} v${info.versionName || '1.13.6'} (패치 #${info.currentVersion || 2026112705})`;
+            verTextEl.textContent = `${modeLabel} v${info.versionName || CURRENT_PC_VERSION} (패치 #${info.currentVersion || CURRENT_PC_OTA_BUILD})`;
         }
         if (badgeEl) {
             badgeEl.textContent = '최신 상태';
         }
+    }
+
+    // 구버전 사용자용 실행 시 자동 업데이트 확인 및 플로팅 안내 배너
+    const pcUpdateBanner = document.getElementById('pc-update-banner');
+    const pcUpdateBannerTitle = document.getElementById('pc-update-banner-title');
+    const pcUpdateBannerDesc = document.getElementById('pc-update-banner-desc');
+    const btnPcBannerApply = document.getElementById('btn-pc-banner-apply');
+    const btnPcBannerDismiss = document.getElementById('btn-pc-banner-dismiss');
+    let pendingPcRemoteOta = 0;
+
+    async function checkPcUpdateNotificationOnStartup() {
+        try {
+            const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            let localOta = CURRENT_PC_OTA_BUILD;
+            if (isLocal) {
+                const localInfo = await fetchPcUpdateInfoData();
+                if (localInfo && localInfo.currentVersion) {
+                    localOta = Math.max(CURRENT_PC_OTA_BUILD, Number(localInfo.currentVersion));
+                }
+            }
+
+            const remoteUrl = isLocal
+                ? `https://raw.githubusercontent.com/BooDLEi/Stellplay-WEB/main/version.json?t=${Date.now()}`
+                : `./version.json?t=${Date.now()}`;
+            const res = await fetch(remoteUrl, { cache: 'no-store' });
+            if (!res.ok) return;
+            const remote = await res.json();
+            const remoteOta = Number(remote.otaVersion || 0);
+            const remoteVerName = remote.webVersionName || remote.apkVersionName || '';
+            if (!remoteOta || remoteOta <= localOta) return;
+
+            const badgeEl = document.getElementById('pc-update-status-badge');
+            if (badgeEl) {
+                badgeEl.textContent = `업데이트 가능 (v${remoteVerName || '신규'})`;
+                badgeEl.style.background = 'rgba(245, 158, 11, 0.2)';
+                badgeEl.style.color = '#fbbf24';
+            }
+
+            const dismissed = localStorage.getItem('stellplay_dismissed_pc_ota');
+            if (dismissed === String(remoteOta) || !pcUpdateBanner) return;
+
+            pendingPcRemoteOta = remoteOta;
+            if (pcUpdateBannerTitle) {
+                pcUpdateBannerTitle.textContent = remoteVerName
+                    ? `새로운 업데이트 v${remoteVerName}이 있습니다`
+                    : '새로운 업데이트가 있습니다';
+            }
+            if (pcUpdateBannerDesc) {
+                pcUpdateBannerDesc.textContent = `패치 #${remoteOta} 적용 가능 · 눌러서 바로 업데이트`;
+            }
+            pcUpdateBanner.style.display = 'flex';
+        } catch (_) {}
+    }
+
+    if (btnPcBannerDismiss && pcUpdateBanner) {
+        btnPcBannerDismiss.addEventListener('click', () => {
+            if (pendingPcRemoteOta) {
+                localStorage.setItem('stellplay_dismissed_pc_ota', String(pendingPcRemoteOta));
+            }
+            pcUpdateBanner.style.display = 'none';
+        });
+    }
+
+    if (btnPcBannerApply) {
+        btnPcBannerApply.addEventListener('click', async () => {
+            const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            btnPcBannerApply.disabled = true;
+            btnPcBannerApply.textContent = '적용 중...';
+            if (isLocal) {
+                try {
+                    const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store' });
+                    if (r.ok) {
+                        const res = await r.json();
+                        if (res.status === 'applied') {
+                            showToast(`최신 업데이트(v${res.versionName} / #${res.otaVersion})가 적용되었습니다. 새로고침합니다.`);
+                            setTimeout(() => window.location.reload(), 900);
+                            return;
+                        }
+                    }
+                } catch (_) {}
+            }
+            try {
+                if ('serviceWorker' in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.unregister()));
+                }
+                if (window.caches && typeof window.caches.keys === 'function') {
+                    const keys = await window.caches.keys();
+                    await Promise.all(keys.map(k => window.caches.delete(k)));
+                }
+            } catch (_) {}
+            window.location.reload();
+        });
     }
 
     const btnPcCheckUpdate = document.getElementById('btn-pc-check-update');
@@ -5229,13 +5335,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 패치노트 모달 열기/닫기/복사
+    // 패치노트 모달 열기/닫기
     const modalPcPatchnotes = document.getElementById('modal-pc-patchnotes');
     const btnPcOpenPatchnotes = document.getElementById('btn-pc-open-patchnotes');
     const btnClosePcPatchnotes = document.getElementById('btn-close-pc-patchnotes');
-    const btnCopyPcPatchnotes = document.getElementById('btn-copy-pc-patchnotes');
     const pcPatchnotesContent = document.getElementById('pc-patchnotes-content');
-    let lastPcPatchnotesRaw = '';
 
     function formatPcPatchnotesHtml(txt) {
         const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -5342,7 +5446,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 } catch (_) {}
             }
         }
-        lastPcPatchnotesRaw = notesText || '';
         if (pcPatchnotesContent) {
             pcPatchnotesContent.innerHTML = notesText
                 ? formatPcPatchnotesHtml(notesText)
@@ -5355,18 +5458,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalPcPatchnotes) {
         modalPcPatchnotes.addEventListener('click', (e) => {
             if (e.target === modalPcPatchnotes) modalPcPatchnotes.classList.remove('open');
-        });
-    }
-    if (btnCopyPcPatchnotes) {
-        btnCopyPcPatchnotes.addEventListener('click', async () => {
-            const txt = lastPcPatchnotesRaw || (pcPatchnotesContent ? pcPatchnotesContent.innerText : '');
-            if (!txt) return;
-            try {
-                await navigator.clipboard.writeText(txt);
-                showToast('패치노트가 클립보드에 복사되었습니다.');
-            } catch (_) {
-                showToast('복사에 실패했습니다.');
-            }
         });
     }
 
@@ -5390,7 +5481,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const songTitle = (window.player && window.player.currentSong) ? `${window.player.currentSong.title} (${window.player.currentSong.artist})` : '없음';
         return [
             `- 환경: ${isDesktop ? 'PC Client' : 'PC Web'} (${window.innerWidth}×${window.innerHeight} · ${themeLabel})`,
-            `- 버전: v1.13.6 (OTA #2026112705)`,
+            `- 버전: v${CURRENT_PC_VERSION} (OTA #${CURRENT_PC_OTA_BUILD})`,
             `- 재생 곡: ${songTitle}`
         ].join('\n');
     }
