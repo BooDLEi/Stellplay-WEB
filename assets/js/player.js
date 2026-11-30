@@ -35,6 +35,9 @@ class MusicPlayer {
         this.sabiDuration = settings.sabiDuration ?? 35;
         this.crossfade = settings.crossfade ?? 0;
         this.isCrossfading = false;
+        this._usingYoutubeFallback = false;
+        this._isSwitchingEngine = false;
+        this._engineSwitchSeq = 0;
 
         // 듀얼 덱(Dual-Deck) 엔진 상태 (Deck A & Deck B)
         this.deckA = null;
@@ -88,32 +91,40 @@ class MusicPlayer {
     }
 
     get isUsingAudioElement() {
+        if (this._usingYoutubeFallback) return false;
         const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim();
         return this.engineMode === 'audio' && (!this.isWeb || !!pcServer);
     }
 
     setupAudioElement() {
         this.audioElement.addEventListener('play', () => {
+            if (!this.isUsingAudioElement) return;
             this.isPlaying = true;
             this.startTimeUpdater();
             window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
         });
 
         this.audioElement.addEventListener('pause', () => {
+            if (!this.isUsingAudioElement || this._isSwitchingEngine) return;
             this.isPlaying = false;
             this.stopTimeUpdater();
             window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: false } }));
         });
 
         this.audioElement.addEventListener('ended', () => {
+            if (!this.isUsingAudioElement || this._isSwitchingEngine) return;
             this.handleTrackEnded();
         });
 
         this.audioElement.addEventListener('error', (e) => {
+            if (!this.isUsingAudioElement || this._isSwitchingEngine) return;
             if (!this.audioElement.src || this.audioElement.src.endsWith('/api/audio?id=')) return;
             console.warn('[Zero-Ad Audio Engine] Stream notice, fallback to YouTube video engine...', e);
             if (this.engineMode === 'audio' && this.currentSong) {
-                this.switchToVideoEngine(this.currentSong, true);
+                const resumeAt = (this.audioElement.currentTime && !isNaN(this.audioElement.currentTime))
+                    ? this.audioElement.currentTime
+                    : this.getInitialStartSeconds(this.currentSong);
+                this.switchToVideoEngine(this.currentSong, this.isPlaying || true, resumeAt);
             }
         });
     }
@@ -213,7 +224,7 @@ class MusicPlayer {
     // --- 제로 광고 스마트 쉴드 (Zero-Ad Smart Shield) ---
     initAdShield() {
         window.addEventListener('message', (event) => {
-            if (this.isCrossfading) return; // 크로스페이드 중에는 대기 덱 간섭 차단
+            if (this.isCrossfading || this.isUsingAudioElement) return; // 크로스페이드 또는 오디오 모드 중에는 무시
             if (!event.data) return;
             if (typeof event.data === 'string' && !event.data.includes('infoDelivery') && !event.data.includes('adState') && !event.data.includes('videoData')) {
                 return; // 관련 없는 제3자 메시지 및 postMessage 즉시 무시 (CPU 부하 90% 절감)
@@ -476,8 +487,8 @@ class MusicPlayer {
         if (!event) return;
         const state = event.data;
 
-        // 크로스페이드 중 대기 덱(Standby Deck) 이벤트 처리
-        if (deckId !== this.activeDeckId) {
+        // 크로스페이드 중 대기 덱(Standby Deck) 이벤트 또는 네이티브 오디오 사용 중 YT 이벤트 무시
+        if (deckId !== this.activeDeckId || this.isUsingAudioElement) {
             return;
         }
 
@@ -499,13 +510,13 @@ class MusicPlayer {
                 }
             }
         } else if (state === YT.PlayerState.PAUSED) {
-            if (!this.isCrossfading) {
+            if (!this.isCrossfading && !this._isSwitchingEngine) {
                 this.isPlaying = false;
                 this.stopTimeUpdater();
                 window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: false } }));
             }
         } else if (state === YT.PlayerState.ENDED) {
-            if (!this.isCrossfading) {
+            if (!this.isCrossfading && !this._isSwitchingEngine) {
                 this.handleTrackEnded();
             }
         } else if (state === YT.PlayerState.BUFFERING) {
@@ -522,7 +533,7 @@ class MusicPlayer {
             }
             return;
         }
-        if (deckId !== this.activeDeckId) return;
+        if (deckId !== this.activeDeckId || this.isUsingAudioElement) return;
         console.warn(`[DualDeck] Deck ${deckId} Error code:`, event.data);
         setTimeout(() => {
             if (this.queue.length > 1 && !this.isCrossfading) {
@@ -538,16 +549,28 @@ class MusicPlayer {
     }
 
     setEngineMode(mode) {
-        if (this.engineMode === mode) return;
-        this.engineMode = mode;
+        const activeEl = document.getElementById(this.activeDeckId === 'A' ? 'youtube-player-deck-a' : 'youtube-player-deck-b');
+        const standbyEl = document.getElementById(this.activeDeckId === 'A' ? 'youtube-player-deck-b' : 'youtube-player-deck-a');
 
+        if (this.engineMode === mode) {
+            if (activeEl) {
+                activeEl.classList.add('yt-deck-active');
+                activeEl.style.opacity = (mode === 'video') ? '1' : '0';
+                activeEl.style.pointerEvents = (mode === 'video') ? 'auto' : 'none';
+            }
+            return;
+        }
+
+        // 엔진 전환 전 현재 재생 시점·상태·활성 엔진을 먼저 캡처
+        const wasUsingAudio = this.isUsingAudioElement;
+        const wasPlaying = this.isPlaying;
+        const prevCurrentTime = this.getCurrentTime();
+
+        this.engineMode = mode;
         if (window.StorageManager) {
             window.StorageManager.saveSettings({ engineMode: this.engineMode });
         }
 
-        // 덱 가시성 모드별 분기 (오디오 모드에서는 비디오 창 완전 숨김)
-        const activeEl = document.getElementById(this.activeDeckId === 'A' ? 'youtube-player-deck-a' : 'youtube-player-deck-b');
-        const standbyEl = document.getElementById(this.activeDeckId === 'A' ? 'youtube-player-deck-b' : 'youtube-player-deck-a');
         if (activeEl) {
             activeEl.classList.add('yt-deck-active');
             activeEl.style.opacity = (this.engineMode === 'video') ? '1' : '0';
@@ -560,26 +583,102 @@ class MusicPlayer {
         const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim().replace(/\/+$/, '');
         const canUseNativeAudio = !this.isWeb || !!pcServer;
 
-        if (canUseNativeAudio) {
-            const prevCurrentTime = this.getCurrentTime();
-            if (this.engineMode === 'audio') {
-                if (this.activeDeck && this.isYtReady && typeof this.activeDeck.pauseVideo === 'function') {
-                    this.activeDeck.pauseVideo();
-                }
-                if (this.currentSong) {
-                    const streamUrl = !this.isWeb ? `/api/audio?id=${this.currentSong.youtubeId}` : `${pcServer}/api/audio?id=${this.currentSong.youtubeId}`;
-                    this.audioElement.src = streamUrl;
-                    this.audioElement.currentTime = prevCurrentTime;
-                    if (this.isPlaying) {
-                        this.audioElement.play().catch(e => console.debug(e));
-                    }
-                }
-            } else {
-                this.audioElement.pause();
-                if (this.currentSong && this.activeDeck && this.isYtReady) {
-                    this.switchToVideoEngine(this.currentSong, this.isPlaying);
-                }
+        if (!wasUsingAudio && (this.engineMode === 'video' || !canUseNativeAudio)) {
+            // 이미 YouTube 덱이 활성인 상태에서 앨범 ↔ 영상 모드 전환 시 현재 곡/시점 그대로 유지
+            if (this.engineMode === 'video') {
+                this._usingYoutubeFallback = false;
             }
+            let curVid = null;
+            let pState = -1;
+            try {
+                curVid = this.activeDeck?.getVideoData?.()?.video_id || null;
+                pState = this.activeDeck?.getPlayerState?.() ?? -1;
+            } catch (_) {}
+
+            if (this.currentSong && (!this.isYtReady || !this.activeDeck || curVid !== this.currentSong.youtubeId || pState === -1 || pState === 5)) {
+                this.switchToVideoEngine(this.currentSong, wasPlaying, prevCurrentTime);
+            } else if (wasPlaying) {
+                this.startTimeUpdater();
+            }
+        } else if (this.engineMode === 'audio' && canUseNativeAudio) {
+            // 영상 모드 -> 앨범 모드 (네이티브 오디오 엔진으로 동일 시점 이어 재생)
+            this._usingYoutubeFallback = false;
+            const seq = ++this._engineSwitchSeq;
+            this._isSwitchingEngine = true;
+
+            if (this.activeDeck && this.isYtReady && typeof this.activeDeck.pauseVideo === 'function') {
+                try { this.activeDeck.pauseVideo(); } catch (_) {}
+            }
+
+            if (this.currentSong) {
+                const streamUrl = !this.isWeb
+                    ? `/api/audio?id=${this.currentSong.youtubeId}`
+                    : `${pcServer}/api/audio?id=${this.currentSong.youtubeId}`;
+                const sameAudioLoaded = !!(
+                    this.audioElement.src &&
+                    this.audioElement.src.includes(`/api/audio?id=${this.currentSong.youtubeId}`)
+                );
+
+                const applyAudioSeek = () => {
+                    if (this._engineSwitchSeq !== seq) return;
+                    try {
+                        if (prevCurrentTime > 0) {
+                            this.audioElement.currentTime = prevCurrentTime;
+                        }
+                    } catch (_) {}
+                };
+
+                if (!sameAudioLoaded) {
+                    this.audioElement.src = streamUrl;
+                }
+                this.audioElement.muted = this.isMuted;
+                this.audioElement.volume = this.isMuted ? 0 : this.volume / 100;
+
+                if (this.audioElement.readyState >= 1) {
+                    applyAudioSeek();
+                } else {
+                    this.audioElement.addEventListener('loadedmetadata', applyAudioSeek, { once: true });
+                }
+
+                this.isPlaying = wasPlaying;
+                if (wasPlaying) {
+                    this.startTimeUpdater();
+                    this.audioElement.play().then(() => {
+                        if (this._engineSwitchSeq !== seq) return;
+                        this.isPlaying = true;
+                        this.startTimeUpdater();
+                        window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
+                    }).catch(e => {
+                        if (e.name === 'AbortError' || this._engineSwitchSeq !== seq) return;
+                        console.debug('[Engine Switch] Native audio play failed, staying on YouTube:', e);
+                        this.switchToVideoEngine(this.currentSong, true, prevCurrentTime);
+                    });
+                } else {
+                    this.audioElement.pause();
+                }
+                this.emitTimeUpdate(prevCurrentTime);
+            }
+
+            setTimeout(() => {
+                if (this._engineSwitchSeq === seq) this._isSwitchingEngine = false;
+            }, 350);
+        } else if (this.engineMode === 'video' && wasUsingAudio) {
+            // 앨범 모드 -> 영상 모드 (현재 곡·시점 그대로 유튜브 영상 이어 재생)
+            this._usingYoutubeFallback = false;
+            const seq = ++this._engineSwitchSeq;
+            this._isSwitchingEngine = true;
+
+            if (this.audioElement) {
+                try { this.audioElement.pause(); } catch (_) {}
+            }
+            this.isPlaying = wasPlaying;
+            if (this.currentSong) {
+                this.switchToVideoEngine(this.currentSong, wasPlaying, prevCurrentTime);
+            }
+
+            setTimeout(() => {
+                if (this._engineSwitchSeq === seq) this._isSwitchingEngine = false;
+            }, 350);
         }
 
         window.dispatchEvent(new CustomEvent('stellplay:engineChanged', {
@@ -587,15 +686,23 @@ class MusicPlayer {
         }));
     }
 
-    switchToVideoEngine(song, autoPlay = true) {
+    switchToVideoEngine(song, autoPlay = true, resumeSeconds = null) {
         if (song) {
+            const isSameSong = this.currentSong && this.currentSong.id === song.id;
             this.currentSong = song;
-            if (window.StorageManager && song.id) {
+            if (!isSameSong && window.StorageManager && song.id) {
                 window.StorageManager.addToHistory(song.id);
             }
         }
-        if (this.audioElement) this.audioElement.pause();
-        const startSec = this.getInitialStartSeconds(song);
+        // 오디오 모드 중 폴백 호출인 경우에도 getCurrentTime/seekTo가 YouTube 덱을 바라보도록 표시
+        this._usingYoutubeFallback = (this.engineMode === 'audio');
+        if (this.audioElement) {
+            try { this.audioElement.pause(); } catch (_) {}
+        }
+
+        const startSec = (typeof resumeSeconds === 'number' && !isNaN(resumeSeconds) && resumeSeconds >= 0)
+            ? resumeSeconds
+            : this.getInitialStartSeconds(song);
 
         const activeDeck = this.activeDeck;
         const activeEl = document.getElementById(this.activeDeckId === 'A' ? 'youtube-player-deck-a' : 'youtube-player-deck-b');
@@ -611,24 +718,42 @@ class MusicPlayer {
             standbyEl.style.pointerEvents = 'none';
         }
 
-        if (this.isYtReady && activeDeck && typeof activeDeck.loadVideoById === 'function') {
+        if (this.isYtReady && activeDeck && typeof activeDeck.loadVideoById === 'function' && song) {
             try {
                 if (this.isAdShieldActive) {
                     this.handleAdFinished();
                 }
 
-                activeDeck.loadVideoById({
-                    videoId: song.youtubeId,
-                    startSeconds: startSec
-                });
+                let curVid = null;
+                let pState = -1;
+                try {
+                    curVid = activeDeck.getVideoData?.()?.video_id || null;
+                    pState = activeDeck.getPlayerState?.() ?? -1;
+                } catch (_) {}
+
+                if (curVid === song.youtubeId && pState !== -1 && pState !== 5 && typeof resumeSeconds === 'number') {
+                    if (typeof activeDeck.seekTo === 'function') {
+                        activeDeck.seekTo(startSec, true);
+                    }
+                } else {
+                    activeDeck.loadVideoById({
+                        videoId: song.youtubeId,
+                        startSeconds: startSec
+                    });
+                }
 
                 if (autoPlay) {
                     activeDeck.playVideo();
                     this.isPlaying = true;
+                    this.startTimeUpdater();
+                    window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
                 } else {
                     activeDeck.pauseVideo();
                     this.isPlaying = false;
+                    this.stopTimeUpdater();
+                    window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: false } }));
                 }
+                this.emitTimeUpdate(startSec);
 
                 // 고빈도 광고 감시 (본곡 시작 확인 즉시 음소거 해제 및 원래 볼륨 복원)
                 this.startAdShieldPolling();
@@ -641,6 +766,11 @@ class MusicPlayer {
                 startSeconds: startSec,
                 autoPlay: autoPlay
             };
+            this.isPlaying = !!autoPlay;
+            if (autoPlay) {
+                this.startTimeUpdater();
+            }
+            this.emitTimeUpdate(startSec);
         }
 
         window.dispatchEvent(new CustomEvent('stellplay:engineChanged', {
@@ -863,8 +993,13 @@ class MusicPlayer {
 
         // 1. Zero-Ad 네이티브 오디오 엔진 재생 (로컬 백엔드 또는 PC 서버 연동)
         if (this.engineMode === 'audio' && nativeStreamUrl) {
+            this._usingYoutubeFallback = false;
+            if (this._adShieldPollTimer) {
+                clearInterval(this._adShieldPollTimer);
+                this._adShieldPollTimer = null;
+            }
             if (this.ytPlayer && this.isYtReady && typeof this.ytPlayer.pauseVideo === 'function') {
-                this.ytPlayer.pauseVideo();
+                try { this.ytPlayer.pauseVideo(); } catch (_) {}
             }
 
             this.audioElement.src = nativeStreamUrl;
@@ -891,20 +1026,30 @@ class MusicPlayer {
 
             if (autoPlay) {
                 this.audioElement.play().then(() => {
+                    if (!this.isUsingAudioElement) return;
                     this.isPlaying = true;
                     this.startTimeUpdater();
                     window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
                 }).catch(e => {
-                    if (e.name === 'AbortError') return;
+                    if (e.name === 'AbortError' || !this.isUsingAudioElement) return;
                     console.warn('[Zero-Ad Audio] Retrying or switching to video engine...', e);
-                    this.switchToVideoEngine(song, true);
+                    const resumeAt = (this.audioElement.currentTime && !isNaN(this.audioElement.currentTime))
+                        ? this.audioElement.currentTime
+                        : startSeconds;
+                    this.switchToVideoEngine(song, true, resumeAt);
                 });
             }
             this.isPlaying = autoPlay;
+            if (autoPlay) {
+                this.startTimeUpdater();
+            } else {
+                this.stopTimeUpdater();
+            }
+            this.emitTimeUpdate(startSeconds);
         }
         // 2. YouTube IFrame MV 비디오 엔진 재생 (웹 정적 호스팅 및 MV 모드)
         else {
-            this.switchToVideoEngine(song, autoPlay);
+            this.switchToVideoEngine(song, autoPlay, startSeconds);
         }
 
         this.updateMediaSession(song);
@@ -1087,6 +1232,7 @@ class MusicPlayer {
                 console.error(e);
             }
         }
+        this.emitTimeUpdate(seconds);
     }
 
     seekRelative(offsetSeconds) {
@@ -1201,6 +1347,40 @@ class MusicPlayer {
         }));
     }
 
+    emitTimeUpdate(overrideCurrentTime = null) {
+        const currentTime = (typeof overrideCurrentTime === 'number' && !isNaN(overrideCurrentTime))
+            ? overrideCurrentTime
+            : this.getCurrentTime();
+        const playerDuration = this.getDuration();
+        const duration = (playerDuration && playerDuration > 0) ? playerDuration : (this.currentSong?.duration || 0);
+        const activeLyricIndex = this.findActiveLyricIndex(currentTime);
+
+        let progress = 0;
+        let displayCurrentTime = currentTime;
+        if (this.currentSong?.type === 'stream' && this.currentSong.streamStart && this.currentSong.streamEnd) {
+            const trackLen = this.currentSong.streamEnd - this.currentSong.streamStart;
+            displayCurrentTime = Math.max(0, currentTime - this.currentSong.streamStart);
+            progress = trackLen > 0 ? (displayCurrentTime / trackLen) * 100 : 0;
+        } else {
+            progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+        }
+
+        const customSabis = window.StorageManager ? window.StorageManager.getCustomSabis() : {};
+        const activeSabi = customSabis[this.currentSong?.id] || this.currentSong?.sabi;
+
+        window.dispatchEvent(new CustomEvent('stellplay:timeUpdate', {
+            detail: {
+                currentTime: displayCurrentTime,
+                duration: duration,
+                progress: Math.min(100, Math.max(0, progress)),
+                activeLyricIndex: activeLyricIndex,
+                sabiRemaining: this.sabiMode && activeSabi
+                    ? Math.max(0, Math.ceil(activeSabi.end - currentTime))
+                    : null
+            }
+        }));
+    }
+
     // --- 타이머 & 사비/우타와꾸 자동 전환 감시 ---
     startTimeUpdater() {
         this.stopTimeUpdater();
@@ -1258,32 +1438,7 @@ class MusicPlayer {
                 }
             }
 
-            const activeLyricIndex = this.findActiveLyricIndex(currentTime);
-
-            let progress = 0;
-            let displayCurrentTime = currentTime;
-            if (this.currentSong?.type === 'stream' && this.currentSong.streamStart && this.currentSong.streamEnd) {
-                const trackLen = this.currentSong.streamEnd - this.currentSong.streamStart;
-                displayCurrentTime = Math.max(0, currentTime - this.currentSong.streamStart);
-                progress = trackLen > 0 ? (displayCurrentTime / trackLen) * 100 : 0;
-            } else {
-                progress = duration > 0 ? (currentTime / duration) * 100 : 0;
-            }
-
-            const customSabis = window.StorageManager ? window.StorageManager.getCustomSabis() : {};
-            const activeSabi = customSabis[this.currentSong?.id] || this.currentSong?.sabi;
-
-            window.dispatchEvent(new CustomEvent('stellplay:timeUpdate', {
-                detail: {
-                    currentTime: displayCurrentTime,
-                    duration: this.currentSong?.duration || duration,
-                    progress: Math.min(100, Math.max(0, progress)),
-                    activeLyricIndex: activeLyricIndex,
-                    sabiRemaining: this.sabiMode && activeSabi
-                        ? Math.max(0, Math.ceil(activeSabi.end - currentTime))
-                        : null
-                }
-            }));
+            this.emitTimeUpdate(currentTime);
         }, 250);
     }
 

@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.7';
-    const CURRENT_PC_OTA_BUILD = 2026113001;
+    const CURRENT_PC_VERSION = '1.13.8';
+    const CURRENT_PC_OTA_BUILD = 2026113002;
 
     // 커스텀 아티스트/그룹 탭 및 탭 색상 저장소 (모바일과 동일한 키 공유)
     const CUSTOM_GROUPS_STORAGE_KEY = 'stellplay_custom_artist_groups';
@@ -456,6 +456,9 @@ document.addEventListener('DOMContentLoaded', () => {
         initPcSortDropdown();
         initPcContextMenu();
         applyMemberTheme(player.currentSong?.members?.[0] || 'all');
+        state.fullPlayerViewMode = (player.engineMode === 'video') ? 'video' : 'art';
+        if (dom.btnViewArt) dom.btnViewArt.classList.toggle('active', state.fullPlayerViewMode === 'art');
+        if (dom.btnViewVideo) dom.btnViewVideo.classList.toggle('active', state.fullPlayerViewMode === 'video');
         refreshTrackList();
         updatePlayerUIState();
         bindEvents();
@@ -3121,6 +3124,9 @@ document.addEventListener('DOMContentLoaded', () => {
             dom.progressBarFill.style.width = `${progress}%`;
             dom.miniProgressBar.style.width = `${progress}%`;
             dom.currentTimeText.textContent = formatTime(currentTime);
+            if (duration > 0 && dom.totalDurationText) {
+                dom.totalDurationText.textContent = formatTime(duration);
+            }
 
             // 사비 남은 시간 인디케이터
             if (sabiRemaining !== null) {
@@ -3408,6 +3414,8 @@ document.addEventListener('DOMContentLoaded', () => {
             updateFullPlayerQueueToggleBtn();
         }
 
+        if (dom.btnViewArt) dom.btnViewArt.classList.toggle('active', state.fullPlayerViewMode === 'art');
+        if (dom.btnViewVideo) dom.btnViewVideo.classList.toggle('active', state.fullPlayerViewMode === 'video');
         const artBox = document.getElementById('full-art-box');
         if (state.fullPlayerViewMode === 'video') {
             if (artBox) artBox.style.display = 'none';
@@ -3501,8 +3509,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function switchFullPlayerView(mode) {
         state.fullPlayerViewMode = mode;
-        dom.btnViewArt.classList.toggle('active', mode === 'art');
-        dom.btnViewVideo.classList.toggle('active', mode === 'video');
+        if (dom.btnViewArt) dom.btnViewArt.classList.toggle('active', mode === 'art');
+        if (dom.btnViewVideo) dom.btnViewVideo.classList.toggle('active', mode === 'video');
 
         const artBox = document.getElementById('full-art-box');
         if (mode === 'video') {
@@ -3511,16 +3519,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 dom.fullVideoContainer.classList.add('active');
                 dom.fullVideoContainer.style.display = 'block';
             }
-            dockPcPlayer(true);
             player.setEngineMode('video');
+            dockPcPlayer(true);
         } else {
             if (dom.fullVideoContainer) {
                 dom.fullVideoContainer.classList.remove('active');
                 dom.fullVideoContainer.style.display = 'none';
             }
             if (artBox) artBox.style.display = 'flex';
-            dockPcPlayer(false);
             player.setEngineMode('audio');
+            dockPcPlayer(false);
         }
     }
 
