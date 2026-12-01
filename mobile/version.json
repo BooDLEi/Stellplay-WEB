@@ -1,7 +1,7 @@
 {
-  "otaVersion": 2026113002,
-  "otaReleaseDate": "2026-11-30",
-  "apkVersionName": "1.13.8",
+  "otaVersion": 2026120101,
+  "otaReleaseDate": "2026-12-01",
+  "apkVersionName": "1.13.9",
   "files": [
     "index.html",
     "assets/css/mobile.css",
@@ -71,23 +71,23 @@
     "assets/icons/members/mary.png"
   ],
   "apk": {
-    "versionCode": 22,
-    "versionName": "1.13.8",
+    "versionCode": 23,
+    "versionName": "1.13.9",
     "url": "https://github.com/BooDLEi/Stellplay-WEB/releases/latest/download/StellPlay-Mobile.apk",
-    "changelog": "v1.13.8 (OTA #2026113002): PC 앨범↔영상 모드 전환 시 듣던 곡·시점 유지 및 플레이바 진행 멈춤 버그 수정",
+    "changelog": "v1.13.9 (OTA #2026120101): 폴더블/가로 영상 전체화면 버튼 위치 수정, 신곡 제목 자동 정제 엔진 고도화 및 최신 커버 3곡(ERROR, 시간의 비·최종전쟁, Toxic till the end) 수록",
     "minRequiredVersionCode": 10,
     "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "41c82b73b94d6d2bd7d42d05770f4d27e9f4a684163f223323434ccbc93bf235",
-    "assets/css/mobile.css": "4709e215cba4cdea7afc6464b15f9b83aef772b53b96b1732d5dcc3b2456dfe6",
-    "assets/js/mobile-app.js": "245b29d5387d31b5fa2d27f83215b8ed77408d2be537a5a8bfe55fb509c4019e",
+    "index.html": "d838edf6d10eca0e31a0635522bb15e6568d3835aa9e5c315ae141e1c222665d",
+    "assets/css/mobile.css": "37d462b492d1114df4d3a8bccf31ed06cb3d906e0b254bca61a5a192a8e395a8",
+    "assets/js/mobile-app.js": "c387ad791a5ffac85650086dbdce81998222e17bdddda76f1fa6137ef418413b",
     "assets/js/mobile-player.js": "91c3d392344a9c5b6b2157564abb0c4f7b4f649cbcfbc5588ca3147691ba6044",
-    "assets/js/songs.js": "a100e60bafb086a7eb826ca4522dddc8b5e26bb734d1b0f4902608411d1fbf77",
+    "assets/js/songs.js": "fed1b4a246a67311ab2d50d49f1f31d6150b5b47eba2eec46b5b87acd2a725fe",
     "assets/js/storage.js": "4e992ec21d05cf9993943badf28d967de7b46de578552576a146316f59cdfff4",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
-    "songs-latest.json": "9d3f3c8e85146afedbe7fd7169b78d8dded8a52212e771c0a96d8f851c16fe0d",
-    "patchnotes_android.txt": "21ad7cc9d0f8eb0983a36def143bd0c502833631a53e23842f8f054b7c559f20",
+    "songs-latest.json": "7c751f386255b9a5f5457469cc01f103ced93ac096b27b9606af0aac14a3926b",
+    "patchnotes_android.txt": "bde3d629221dfac774f2e15f696c4c78e6b0589dbbfce39a1be23b19cb01a888",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
     "assets/icons/members/kanna.png": "84597dcdd8f2465714fc721423efddcce400fbb4b39d8091ea2921ed92f0048a",
@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "5b7a871c77bf23cfc04641da4996a763c7c876c55f99bb6afa48389e3c4f28e9",
+    "index.html": "e5490da501f75844ae9d590f9d9324652c591623aa2d3f4e7edae226eba4423a",
     "assets/css/style.css": "527262f7d47415da7851d052ddab37de329f75a2e4463d996eaf26f1992fda4a",
-    "assets/js/songs.js": "a100e60bafb086a7eb826ca4522dddc8b5e26bb734d1b0f4902608411d1fbf77",
+    "assets/js/songs.js": "fed1b4a246a67311ab2d50d49f1f31d6150b5b47eba2eec46b5b87acd2a725fe",
     "assets/js/storage.js": "dd260dc5402f336948b4ef9ce587fb71bae68c0b0b721774d57b79090e821361",
     "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
-    "assets/js/app.js": "31a51f4c828e5ce3336ac1d16534adb9b9384e3ba63d6ccf07782b38eef126d8",
-    "songs-latest.json": "9d3f3c8e85146afedbe7fd7169b78d8dded8a52212e771c0a96d8f851c16fe0d",
-    "patchnotes_pc.txt": "6eede8e480b87c7a1e8687662e2a6dc85ff5114fd1f4bc09065606f81473513b",
-    "patchnotes_web.txt": "20afd49e87f5334f651b40fc3cf9872f8d2b50a066b58ba54f2a4242aae2c2da",
+    "assets/js/app.js": "08282c2ef3d2a17143df63b97a32dbc749324d0ee4df0f61b9a6b382a397bbbb",
+    "songs-latest.json": "7c751f386255b9a5f5457469cc01f103ced93ac096b27b9606af0aac14a3926b",
+    "patchnotes_pc.txt": "b0dd2437d50aea1325dc9443e51da69f1836a081c235a2f9c2ad950383048fda",
+    "patchnotes_web.txt": "3fb31cd89526ec6919967427ba848f79b17619ed0623bc672955a02037e6557c",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -146,7 +146,7 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.13.8",
+  "webVersionName": "1.13.9",
   "nativeRequired": false,
   "nativeUpdateRequired": false
 }

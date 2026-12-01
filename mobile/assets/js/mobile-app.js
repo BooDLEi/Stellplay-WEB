@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.13.8';
-    const CURRENT_OTA_BUILD = 2026113002;
+    const CURRENT_APP_VERSION = '1.13.9';
+    const CURRENT_OTA_BUILD = 2026120101;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
@@ -5166,6 +5166,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function cleanAndKoreanizeTitle(title, rawTitle = '') {
         if (!title) return '';
+        if (_underlyingCleanAndKoreanizeTitle) {
+            return _underlyingCleanAndKoreanizeTitle(title, rawTitle || title);
+        }
         if (/Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(title) || /Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(rawTitle)) return '별이 시작되는 곳';
         if (/타상연화|打上花火|쏘아올린\s*불꽃/i.test(title) || /타상연화|打上花火|쏘아올린\s*불꽃/i.test(rawTitle)) return '打上花火 (타상연화)';
         if (/혁명도중|革命道中/i.test(title) || /혁명도중|革命道中/i.test(rawTitle)) return '革命道中 (혁명도중)';
@@ -5197,6 +5200,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             [/\bNana\s+Hanako\b/gi, '하나코 나나'],
             [/\bYuzuha\s+Riko\b/gi, '유즈하 리코'],
             [/\bRiko\s+Yuzuha\b/gi, '유즈하 리코'],
+            [/\bShizuki\s+Toa\b/gi, '시즈키 토아'],
+            [/\bCogane\s+Rang\b/gi, '코가네 랑'],
+            [/\bHanayo\s+Hiyori\b/gi, '하나요 히요리'],
+            [/\bTokino\s+Mary\b/gi, '토키노 메리'],
             [/\bStellive\b/gi, '스텔라이브'],
             [/\bMystic\b/gi, '미스틱'],
             [/\bEverlys\b/gi, '에버리스'],
@@ -5208,11 +5215,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         nameReplacements.forEach(([pattern, kor]) => {
             t = t.replace(pattern, kor);
         });
-
-        // Delegate to standard cleanAndKoreanizeTitle for complete Japanese/English/Korean standardization
-        if (_underlyingCleanAndKoreanizeTitle) {
-            return _underlyingCleanAndKoreanizeTitle(t, rawTitle);
-        }
 
         t = t.replace(/【(?:MV|Music Video|COVER|Cover|커버|스텔라이브|오피셜|공식|4K)[^】]*】/gi, '');
         t = t.replace(/\[(?:MV|Music Video|COVER|Cover|커버|스텔라이브|4K)[^\]]*\]/gi, '');
@@ -5624,7 +5626,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         if (nonSongKeywords.some(kw => rawTitleLower.includes(kw))) continue;
 
                         // 1. 한국어 표준 제목 정규화
-                        const cleanedTitle = cleanAndKoreanizeTitle(t.title || '');
+                        const cleanedTitle = cleanAndKoreanizeTitle(t.title || '', t.rawTitle || t.title || '');
 
                         // 2. 제목/업로더 등에서 멤버 자동 감지
                         const textToAnalyze = `${t.title || ''} ${t.rawTitle || ''} ${t.uploader || ''} ${t.channelTitle || ''}`;
@@ -7801,6 +7803,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (targetState) {
                 target.classList.add('video-fullscreen-active');
+                document.body.classList.add('video-fullscreen-mode');
                 if (window.AndroidBridge && typeof window.AndroidBridge.setFullscreenNative === 'function') {
                     try { window.AndroidBridge.setFullscreenNative(true); } catch (e) {}
                 } else {
@@ -7823,6 +7826,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             } else {
                 target.classList.remove('video-fullscreen-active');
+                document.body.classList.remove('video-fullscreen-mode');
                 if (window.AndroidBridge && typeof window.AndroidBridge.setFullscreenNative === 'function') {
                     try { window.AndroidBridge.setFullscreenNative(false); } catch (e) {}
                 } else {
@@ -9629,6 +9633,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 window.toggleVideoFullscreen(false);
             } else {
                 mVideoBox.classList.remove('video-fullscreen-active');
+                document.body.classList.remove('video-fullscreen-mode');
             }
             return true;
         }

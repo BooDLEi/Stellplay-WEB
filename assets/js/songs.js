@@ -211,6 +211,66 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-FQbUxtR2kuM",
+        "title": "ERROR",
+        "artist": "유즈하 리코",
+        "originalArtist": "niki",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "riko"
+        ],
+        "youtubeId": "FQbUxtR2kuM",
+        "duration": 235,
+        "sabi": {
+            "start": 58,
+            "end": 94,
+            "title": "후렴구: ERROR"
+        },
+        "publishedAt": "2026-11-30",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-2h-xow2kpDs",
+        "title": "時ノ雨、最終戦争 (시간의 비, 최종전쟁)",
+        "artist": "토키노 메리",
+        "originalArtist": "Orangestar",
+        "type": "cover",
+        "gen": "g4",
+        "members": [
+            "mary"
+        ],
+        "youtubeId": "2h-xow2kpDs",
+        "duration": 222,
+        "sabi": {
+            "start": 55,
+            "end": 90,
+            "title": "후렴구: 時ノ雨、最終戦争 (시간의 비, 최종전쟁)"
+        },
+        "publishedAt": "2026-11-29",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-rFOYNcD51S0",
+        "title": "Toxic till the end",
+        "artist": "아오쿠모 린",
+        "originalArtist": "로제 (ROSÉ)",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "rFOYNcD51S0",
+        "duration": 158,
+        "sabi": {
+            "start": 40,
+            "end": 75,
+            "title": "후렴구: Toxic till the end"
+        },
+        "publishedAt": "2026-11-28",
+        "mood": "groovy"
+    },
+    {
         "id": "stel-BWNQ5n8ONBk",
         "title": "별빛 걸음 (Starlight Step)",
         "artist": "시라유키 히나",
@@ -7969,6 +8029,8 @@ const JAPANESE_SONG_MAP = {
     '白日': ['白日', '백일'],
     '마리골드': ['マリーゴールド', '마리골드'],
     'マリーゴールド': ['マリーゴールド', '마리골드'],
+    '시간의 비, 최종전쟁': ['時ノ雨、最終戦争', '시간의 비, 최종전쟁'],
+    '時ノ雨、最終戦争': ['時ノ雨、最終戦争', '시간의 비, 최종전쟁'],
 };
 
 const ENGLISH_TITLES_SET = new Set([
@@ -7981,8 +8043,22 @@ const ENGLISH_TITLES_SET = new Set([
     'refrain', 'drowning', 'pale', 'question', 'identity', 'ego rock', 'king',
     'villain', 'w●rk', 'confrontation', 'alive 2', 'land of lola', 'dynamite',
     'dance the night away', 'catallena', '100% for you', 'loop in june',
-    'kick back', 'pretender', 'lemon', 'tomboy', 'joker', 'aizo'
+    'kick back', 'pretender', 'lemon', 'tomboy', 'joker', 'aizo',
+    'error', 'toxic till the end'
 ]);
+
+const _JS_MEMBER_TAIL_PAT =
+    '(?:시즈키\\s*토아|Shizuki\\s+Toa|코가네\\s*랑|Cogane\\s+Rang|하나요\\s*히요리|Hanayo\\s+Hiyori|토키노\\s*메리|Tokino\\s+Mary|' +
+    '사키하네\\s*후야|Sakihane\\s+Huya|호시미야\\s*후야|Hoshimiya\\s+Huya|아야츠노\\s*유니|Ayatsuno\\s+Yuni|' +
+    '아이리\\s*칸나|Airi\\s+Kanna|시라유키\\s*히나|Shirayuki\\s+Hina|네네코\\s*마시로|Neneko\\s+Mashiro|' +
+    '아카네\\s*리제|Akane\\s+Lize|아라하시\\s*타비|Arahashi\\s+Tabi|텐코\\s*시부키|Tenko\\s+Shibuki|' +
+    '아오쿠모\\s*린|Aokumo\\s+Rin|하나코\\s*나나|Hanako\\s+Nana|유즈하\\s*리코|Yuzuha\\s+Riko|' +
+    '스텔라이브|StelLive|ABYSS|Clich[eé]|Universe|Mystic|Everlys)';
+const _JS_RE_LEAD_PREFIX = new RegExp(`^${_JS_MEMBER_TAIL_PAT}(?:\\s*\\([^\\)]+\\))?(?:\\s*(?:x|X|&|,)\\s*${_JS_MEMBER_TAIL_PAT}(?:\\s*\\([^\\)]+\\))?)*\\s*(?:[\\|ㅣ:]|\\s-\\s)\\s*`, 'i');
+const _JS_RE_TAIL_MEMBER_SLASH = new RegExp(`\\s*[\\/\\|ㅣ]\\s*${_JS_MEMBER_TAIL_PAT}[\\s\\S]*$`, 'i');
+const _JS_RE_TAIL_MEMBER_DASH = new RegExp(`\\s+\\-\\s+${_JS_MEMBER_TAIL_PAT}[\\s\\S]*$`, 'i');
+const _JS_RE_TAIL_MEMBER_COVER = new RegExp(`\\s*${_JS_MEMBER_TAIL_PAT}\\s*(?:\\([^\\)]*\\)\\s*)?Cover.*$`, 'i');
+const _JS_RE_BRACKET_MEMBER = new RegExp(`(?:Cover|커버|MV|Official|Feat\\.|Prod\\.|4K|HD|Live|${_JS_MEMBER_TAIL_PAT})`, 'i');
 
 // 사전 컴파일된 일본어 곡 매핑 사전 (매 호출 RegExp 생성 방지)
 const JAPANESE_SONG_EXACT_MAP = new Map();
@@ -8016,35 +8092,41 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
     if (/CH4NGE|체인지/i.test(t) || /CH4NGE|체인지/i.test(rawTitle)) return saveCache('CH4NGE (체인지)');
     const raw = rawTitle ? rawTitle.trim() : '';
 
-    // 0. 유튜브 메타데이터 및 채널 접두어 제거
+    // 0. 유튜브 메타데이터, 선행 태그 및 채널/멤버 접두어 제거
     t = t.replace(/\s*-\s*YouTube$/i, '');
-    t = t.replace(/^(?:\[STELLIVE\]\s*(?:ABYSS|Universe|Cliché)?\s*[\-\|ㅣ]\s*)/i, '');
-    t = t.replace(/^(?:스텔라이브\s*\(StelLive\)\s*(?:Cliché|Universe)?\s*[\|Iㅣ]\s*|STELLIVE\s*\(스텔라이브\)\s*|StelLive\s*[\|ㅣ]\s*)/i, '');
+    for (let i = 0; i < 2; i++) {
+        t = t.replace(/^\s*[\[【\(]\s*(?:Official\s*(?:Audio|MV|Music\s*Video|Video)|4K|UHD|HD|MV|Live|Cover|3D\s*Live|3D\s*Cover)[^\]】\)]*[\]】\)]\s*/i, '');
+    }
+    t = t.replace(/^(?:\[STELLIVE\]\s*(?:ABYSS|Universe|Clich[eé])?\s*[\-\|ㅣ]\s*)/i, '');
+    t = t.replace(/^(?:스텔라이브\s*\(StelLive\)\s*(?:Clich[eé]|Universe)?\s*[\|Iㅣ]\s*|STELLIVE\s*\(스텔라이브\)\s*|StelLive\s*[\|ㅣ]\s*)/i, '');
     t = t.replace(/^(?:스텔라이브\s*\(STELLIVE\)\s*Universe\s*[\|ㅣ]\s*)/i, '');
+    t = t.replace(_JS_RE_LEAD_PREFIX, '');
 
-    // 1. [4K], 【MV】, (Live Cover) 등 각종 태그 및 잡음 제거
-    t = t.replace(/[\[【\(]\s*(?:4K|UHD|HD|MV|Live|Official|3D\s*Live)\s*[\]】\)]/gi, '');
-    t = t.replace(/\s*Official\s*(?:Music\s*Video|Video|MV)\s*$/gi, '');
+    // 1. 태그 및 커버/아티스트 크레딧 잡음 제거 (구체적 / 멤버 Cover 패턴을 단독 Cover보다 먼저 제거!)
+    t = t.replace(/[\s\|ㅣ/]*[\[【\(]\s*(?:4K|UHD|HD|MV|Live|Official|3D\s*Live)\s*[\]】\)]/gi, '');
+    t = t.replace(/[\/\|ㅣ\-]\s*[^\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|うたってみた|utattemita|Cover곡|커버|MV|Music\s*Video|Official\s*(?:MV|Audio|Video))[\s\S]*$/gi, '').trim();
+    t = t.replace(/(?<=[\]】」』\)])\s*[^\[\(\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|うたってみた|Cover곡|커버)[\s\S]*$/gi, '').trim();
+    t = t.replace(_JS_RE_TAIL_MEMBER_SLASH, '').trim();
+    t = t.replace(_JS_RE_TAIL_MEMBER_DASH, '').trim();
+    t = t.replace(_JS_RE_TAIL_MEMBER_COVER, '').trim();
+    t = t.replace(/\s*Official\s*(?:Music\s*Video|Audio|Video|MV)\s*$/gi, '');
     t = t.replace(/\s*(?:Music\s*Video|MV)\s*$/gi, '');
-    t = t.replace(/[\s\|ㅣ/]*[\[【\(]?(?:3D\s*)?(?:Live\s*)?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\]】\)]?.*$/gi, '');
-    t = t.replace(/\s*\(Feat\.[^\)]+\)/gi, '');
-
-    // 1-1. 아티스트 커버 후미 태그 안전 제거 (중첩 괄호 및 영문명 포함)
-    t = t.replace(/[\/\|ㅣ\-]\s*[^\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\s\S]*$/gi, '').trim();
-    t = t.replace(/(?<=[\]】」』\)])\s*[^\[\(\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\s\S]*$/gi, '').trim();
-    t = t.replace(/\s*(?:시즈키\s*토아|코가네\s*랑|하나요\s*히요리|토키노\s*메리|아야츠노\s*유니|아오쿠모\s*린|시라유키\s*히나|유즈하\s*리코|하나코\s*나나|텐코\s*시부키|아카네\s*리제|아라하시\s*타비|아이리\s*칸나|네네코\s*마시로)\s*Cover.*$/gi, '').trim();
+    t = t.replace(/[\s\|ㅣ/]*[\[【\(]?(?:3D\s*)?(?:Live\s*)?(?:Cover|불러보았다|歌ってみた|うたってみた|Cover곡|커버)[\]】\)]?.*$/gi, '').trim();
+    t = t.replace(/\s*\((?:Feat|Prod)\.[^\)]+\)/gi, '').trim();
 
     // 1-2. 스마트 정규식: Nested 일본어 인용구 추출
-    const mNested = t.match(/^([가-힣a-zA-Z0-9\s]+)\s*[\(\[][^\)\]]*?[「『]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!·・]+)[」』][^\)\]]*?[\)\]]$/);
+    const mNested = t.match(/^([가-힣a-zA-Z0-9\s,\.!\?]+)\s*[\(\[][^\)\]]*?[「『]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!·・、]+)[」』][^\)\]]*?[\)\]]$/);
     if (mNested) {
         return saveCache(`${mNested[2].trim()} (${mNested[1].trim()})`);
     }
 
-    // 1-3. 스마트 정규식: 괄호 내 일본어/원곡자 분리
-    const mBracket = t.match(/^([가-힣a-zA-Z0-9\s,\.!\?]+)\s*[\[【「『\(]([\s\S]+?)[\]】」』\)]$/);
-    if (mBracket) {
+    // 1-3. 스마트 정규식: 괄호 내 일본어/원곡자/OST 분리 및 원곡자 [대괄호] 자동 제거
+    for (let i = 0; i < 2; i++) {
+        const mBracket = t.match(/^(.+?)\s*(?:\[([^\[\]]+)\]|【([^【】]+)】|「([^「」]+)」|『([^『』]+)』|\(([^\(\)]+)\))$/);
+        if (!mBracket) break;
         const prefix = mBracket[1].trim();
-        const inside = mBracket[2].trim();
+        const openBracket = mBracket[2] !== undefined ? '[' : (mBracket[3] !== undefined ? '【' : (mBracket[4] !== undefined ? '「' : (mBracket[5] !== undefined ? '『' : '(')));
+        const inside = (mBracket[2] ?? mBracket[3] ?? mBracket[4] ?? mBracket[5] ?? mBracket[6] ?? '').trim();
         if (/OST/i.test(inside)) {
             return saveCache(`${prefix} (${inside})`);
         }
@@ -8060,6 +8142,11 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
             const japClean = japPart.replace(/^[「『'"“‘]+|[」』'"”’]+$/g, '').trim();
             return saveCache(/[가-힣]/.test(prefix) ? `${japClean} (${prefix})` : japClean);
         }
+        if (openBracket === '[' || openBracket === '【' || _JS_RE_BRACKET_MEMBER.test(inside)) {
+            t = prefix;
+            continue;
+        }
+        break;
     }
 
     // 2. 파이프 분리 (아티스트 | 곡제목)
@@ -8166,12 +8253,12 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
         }
     }
 
-    const mRev = t.match(/^([가-힣\s0-9]+)\s*[\(\[『【]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!]+)[\)\]』】]$/);
+    const mRev = t.match(/^([가-힣\s0-9,]+)\s*[\(\[『【]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!、,]+)[\)\]』】]$/);
     if (mRev) {
         return saveCache(`${mRev[2].trim()} (${mRev[1].trim()})`);
     }
 
-    const mStd = t.match(/^([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!]+)\s*\(([가-힣\s0-9]+)\)$/);
+    const mStd = t.match(/^([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!、,]+)\s*\(([가-힣\s0-9,]+)\)$/);
     if (mStd) {
         return saveCache(`${mStd[1].trim()} (${mStd[2].trim()})`);
     }
@@ -8308,7 +8395,7 @@ window.addCustomSong = addCustomSong;
 // ===================================================================
 const CURATED_MOOD_BY_YTID = {
     // upbeat (강렬·파워풀)
-    'liPEQZJLQh4': 'upbeat', '3Xf1Wt7Z-RY': 'upbeat', 'rKQptWhAvO0': 'upbeat',
+    'FQbUxtR2kuM': 'upbeat', 'liPEQZJLQh4': 'upbeat', '3Xf1Wt7Z-RY': 'upbeat', 'rKQptWhAvO0': 'upbeat',
     'MZNKiadMo3U': 'upbeat', 'OlJ-7k9Trm0': 'upbeat', 'Da77IyHlwao': 'upbeat',
     'j_RAn7yvq_0': 'upbeat', 'pgxzbTzvYdY': 'upbeat', 'GhHcaH6bAHQ': 'upbeat',
     'QXUxnxoOIOI': 'upbeat', 'hGzklPRul4w': 'upbeat', 'bJqdy8925Oc': 'upbeat',
@@ -8330,7 +8417,7 @@ const CURATED_MOOD_BY_YTID = {
     'OgwD6f_tdIY': 'upbeat', 'd_YvT_ULGkc': 'upbeat', 'h7l0Ho1Fjkg': 'upbeat',
 
     // chill (감성·힐링)
-    'SRMTyNLUnZY': 'chill', 'LmOl01G4DR4': 'chill', 'fXoGiuE6e-I': 'chill',
+    '2h-xow2kpDs': 'chill', 'SRMTyNLUnZY': 'chill', 'LmOl01G4DR4': 'chill', 'fXoGiuE6e-I': 'chill',
     'FzefgoF26Ac': 'chill', 'blFr5w6o2jQ': 'chill', 'uBtFoUXR9Qc': 'chill',
     'y1nUYj_D1Es': 'chill', '39_zaFVluAw': 'chill',
     'yRKJ5-vcMUI': 'chill', 'SUJm8SX87DY': 'chill', 'KmH0RhhenzE': 'chill',
@@ -8391,7 +8478,7 @@ const CURATED_MOOD_BY_YTID = {
     'L-GJ9pYICDM': 'bright', 'H4T4ihraPic': 'bright', 'f3bB5GgEZxw': 'bright',
 
     // groovy (리드미컬·그루비)
-    '8lD-6Xyq4Lg': 'groovy', 'Z5N_XqM9Nl8': 'groovy', 'TM-uVDKQxhg': 'groovy',
+    'rFOYNcD51S0': 'groovy', '8lD-6Xyq4Lg': 'groovy', 'Z5N_XqM9Nl8': 'groovy', 'TM-uVDKQxhg': 'groovy',
     '_pTBkDP1TE0': 'groovy', 'VuyZF2VYAfU': 'groovy', 'Qi_JLmXBFFo': 'groovy',
     'jHc5yW6iOPk': 'groovy', 'y-rdBQSrzSs': 'groovy', 'eHiPI6fybFo': 'groovy',
     'Zetk77I6_s8': 'groovy', 'Rkd03AguDJ4': 'groovy', 'YC-QnlIEbJU': 'groovy',

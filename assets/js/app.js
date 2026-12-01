@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.8';
-    const CURRENT_PC_OTA_BUILD = 2026113002;
+    const CURRENT_PC_VERSION = '1.13.9';
+    const CURRENT_PC_OTA_BUILD = 2026120101;
 
     // 커스텀 아티스트/그룹 탭 및 탭 색상 저장소 (모바일과 동일한 키 공유)
     const CUSTOM_GROUPS_STORAGE_KEY = 'stellplay_custom_artist_groups';
@@ -805,6 +805,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function cleanAndKoreanizeTitle(title, rawTitle = '') {
         if (!title) return '';
+        if (_underlyingCleanAndKoreanizeTitle) {
+            return _underlyingCleanAndKoreanizeTitle(title, rawTitle || title);
+        }
         if (/Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(title) || /Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(rawTitle)) return '별이 시작되는 곳';
         if (/타상연화|打上花火|쏘아올린\s*불꽃/i.test(title) || /타상연화|打上花火|쏘아올린\s*불꽃/i.test(rawTitle)) return '打上花火 (타상연화)';
         if (/혁명도중|革命道中/i.test(title) || /혁명도중|革命道中/i.test(rawTitle)) return '革命道中 (혁명도중)';
@@ -836,6 +839,10 @@ document.addEventListener('DOMContentLoaded', () => {
             [/\bNana\s+Hanako\b/gi, '하나코 나나'],
             [/\bYuzuha\s+Riko\b/gi, '유즈하 리코'],
             [/\bRiko\s+Yuzuha\b/gi, '유즈하 리코'],
+            [/\bShizuki\s+Toa\b/gi, '시즈키 토아'],
+            [/\bCogane\s+Rang\b/gi, '코가네 랑'],
+            [/\bHanayo\s+Hiyori\b/gi, '하나요 히요리'],
+            [/\bTokino\s+Mary\b/gi, '토키노 메리'],
             [/\bStellive\b/gi, '스텔라이브'],
             [/\bMystic\b/gi, '미스틱'],
             [/\bEverlys\b/gi, '에버리스'],
@@ -847,11 +854,6 @@ document.addEventListener('DOMContentLoaded', () => {
         nameReplacements.forEach(([pattern, kor]) => {
             t = t.replace(pattern, kor);
         });
-
-        // Delegate to standard cleanAndKoreanizeTitle for complete Japanese/English/Korean standardization
-        if (_underlyingCleanAndKoreanizeTitle) {
-            return _underlyingCleanAndKoreanizeTitle(t, rawTitle);
-        }
 
         t = t.replace(/【(?:MV|Music Video|COVER|Cover|커버|스텔라이브|오피셜|공식|4K)[^】]*】/gi, '');
         t = t.replace(/\[(?:MV|Music Video|COVER|Cover|커버|스텔라이브|4K)[^\]]*\]/gi, '');
@@ -6319,7 +6321,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ];
                         if (nonSongKeywords.some(kw => rawTitleLower.includes(kw))) continue;
 
-                        const cleanedTitle = cleanAndKoreanizeTitle(t.title || '');
+                        const cleanedTitle = cleanAndKoreanizeTitle(t.title || '', t.rawTitle || t.title || '');
                         const textToAnalyze = `${t.title || ''} ${t.rawTitle || ''} ${t.uploader || ''} ${t.channelTitle || ''}`;
                         let detected = detectMembersFromText(textToAnalyze);
                         if (detected.length === 0 && t.defaultMember && t.defaultMember !== 'group') {

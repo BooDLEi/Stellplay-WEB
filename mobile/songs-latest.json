@@ -1,8 +1,50 @@
 {
   "success": true,
-  "count": 101,
-  "updatedAt": "2026-11-27T05:30:00+00:00",
+  "count": 104,
+  "updatedAt": "2026-12-01T06:00:00+00:00",
   "tracks": [
+    {
+      "id": "FQbUxtR2kuM",
+      "title": "ERROR",
+      "rawTitle": "ERROR [ niki ] / 유즈하 리코 Yuzuha Riko cover",
+      "duration": 235,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-11-30",
+      "mood": "upbeat"
+    },
+    {
+      "id": "2h-xow2kpDs",
+      "title": "時ノ雨、最終戦争 (시간의 비, 최종전쟁)",
+      "rawTitle": "시간의 비, 최종전쟁 [時ノ雨、最終戦争 l Orangestar] / 토키노 메리 (Tokino Mary) Cover",
+      "duration": 222,
+      "uploader": "토키노 메리 TOKINO MARY",
+      "defaultMember": "mary",
+      "members": [
+        "mary"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-11-29",
+      "mood": "chill"
+    },
+    {
+      "id": "rFOYNcD51S0",
+      "title": "Toxic till the end",
+      "rawTitle": "Toxic till the end [로제 (ROSÉ)] / 아오쿠모 린 (Aokumo Rin) Cover",
+      "duration": 158,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-11-28",
+      "mood": "groovy"
+    },
     {
       "id": "BWNQ5n8ONBk",
       "title": "별빛 걸음 (Starlight Step)",
