@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.13.9';
-    const CURRENT_OTA_BUILD = 2026120101;
+    const CURRENT_APP_VERSION = '1.13.10';
+    const CURRENT_OTA_BUILD = 2026120102;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
@@ -778,22 +778,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                         dom.otaVersionText.style.color = isLive ? '#38bdf8' : 'var(--color-green)';
                     }
 
-                    // 새 APK 버전 출시 또는 필수 업데이트 필요 시 설정 내 APK 배너 표시
-                    const showApkBanner = !!(info.nativeUpdateRequired || info.isNewerApkAvailable);
-                    if (showApkBanner && dom.apkUpdateBanner) {
-                        dom.apkUpdateBanner.style.display = 'flex';
-                        if (dom.apkBannerTitle) {
-                            dom.apkBannerTitle.textContent = info.nativeUpdateRequired
-                                ? `네이티브 앱(APK) 필수 엔진 업데이트 v${info.latestApkName || ''}`
-                                : `새 정식 앱(APK) 출시 v${info.latestApkName || ''} (현재 v${nativeVer})`;
-                        }
-                        if (dom.apkUpdateChangelog) {
-                            dom.apkUpdateChangelog.textContent = info.latestApkChangelog || '새로운 기능 및 안정성 개선이 포함된 정식 앱 버전입니다.';
-                        }
-                        latestApkDownloadUrl = info.latestApkUrl || '';
-                    } else if (dom.apkUpdateBanner) {
+                    // 자동 APK 설치 배너는 노출하지 않고, 수동 설치 섹션만 유지
+                    if (dom.apkUpdateBanner) {
                         dom.apkUpdateBanner.style.display = 'none';
                     }
+                    latestApkDownloadUrl = info.latestApkUrl || '';
 
                     // 수동 버전 탐색 및 원할 때 직접 설치할 수 있는 APK 다운로드 섹션
                     if (dom.apkManualBox) {
@@ -818,11 +807,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         async function checkRemoteUpdateNotice() {
             try {
                 let localOta = CURRENT_OTA_BUILD;
-                let localApkCode = 0;
                 if (isNative && typeof window.AndroidBridge.getLiveUpdateInfo === 'function') {
                     const info = JSON.parse(window.AndroidBridge.getLiveUpdateInfo() || '{}');
                     localOta = Math.max(CURRENT_OTA_BUILD, Number(info.currentOtaVersion || 0));
-                    localApkCode = Number(info.installedApkCode || 0);
                 }
 
                 const url = isNative
@@ -832,7 +819,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (!res.ok) return;
                 const remote = await res.json();
                 const remoteOta = Number(remote.otaVersion || 0);
-                const remoteApkCode = Number(remote.apk?.versionCode || 0);
                 const remoteVerName = remote.webVersionName || remote.apk?.versionName || '';
                 const dismissedKey = localStorage.getItem('stellplay_dismissed_mobile_update') || '';
 
@@ -843,14 +829,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         remoteVerName ? `새로운 업데이트 v${remoteVerName}이 있습니다` : '새로운 업데이트가 있습니다',
                         `패치 #${remoteOta} 적용 가능 · 눌러서 바로 업데이트`,
                         '지금 적용'
-                    );
-                } else if (isNative && localApkCode > 0 && remoteApkCode > localApkCode && dismissedKey !== `apk:${remoteApkCode}`) {
-                    showMobileUpdateBanner(
-                        'apk',
-                        `apk:${remoteApkCode}`,
-                        `새 정식 앱 v${remote.apk?.versionName || ''} 출시`,
-                        '앱 엔진 및 기능 업데이트가 있습니다 · 눌러서 설치',
-                        '설치하기'
                     );
                 }
             } catch (_) {}
@@ -1310,11 +1288,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 플로팅 배너 - 지금 적용 버튼
         if (dom.btnReloadLiveUpdate) {
             dom.btnReloadLiveUpdate.addEventListener('click', async () => {
-                if (activeUpdateNotice && activeUpdateNotice.type === 'apk') {
-                    if (dom.liveUpdateToast) dom.liveUpdateToast.style.display = 'none';
-                    startApkInstallation();
-                    return;
-                }
                 if (activeUpdateNotice && activeUpdateNotice.type === 'ota-trigger') {
                     if (dom.liveUpdateToast) dom.liveUpdateToast.style.display = 'none';
                     if (isNative && typeof window.AndroidBridge.checkForUpdatesManual === 'function') {
@@ -1354,19 +1327,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             refreshUpdateDisplay();
 
-            if (data.status === 'apk_available') {
-                const dismissedKey = localStorage.getItem('stellplay_dismissed_mobile_update') || '';
-                const key = `apk:${data.latestApkCode || data.latestApkName || ''}`;
-                if (dismissedKey !== key) {
-                    showMobileUpdateBanner(
-                        'apk',
-                        key,
-                        `새 정식 앱 v${data.latestApkName || ''} 출시`,
-                        '앱 엔진 및 기능 업데이트가 있습니다 · 눌러서 설치',
-                        '설치하기'
-                    );
-                }
-            } else if (data.status === 'up_to_date') {
+            if (data.status === 'up_to_date') {
                 if (data.isNewerApkAvailable && !data.nativeUpdateRequired) {
                     showToast(`최신 패치 v${CURRENT_APP_VERSION} (#${data.otaVersion}) 적용됨`);
                 } else {
