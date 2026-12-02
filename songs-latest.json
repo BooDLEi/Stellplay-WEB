@@ -83,7 +83,7 @@
       "members": [
         "yuni"
       ],
-      "defaultType": "original",
+      "defaultType": "ost",
       "publishedAt": "2026-11-20",
       "mood": "bright"
     },
@@ -176,7 +176,7 @@
       "members": [
         "huya"
       ],
-      "defaultType": "cover",
+      "defaultType": "ost",
       "publishedAt": "2026-10-23",
       "mood": "emotional"
     },
@@ -399,7 +399,7 @@
       "members": [
         "lize"
       ],
-      "defaultType": "ost",
+      "defaultType": "cover",
       "publishedAt": "2026-09-26",
       "mood": "chill"
     },
@@ -1289,7 +1289,7 @@
       "members": [
         "nana"
       ],
-      "defaultType": "ost",
+      "defaultType": "cover",
       "publishedAt": "2026-03-22",
       "mood": "chill"
     },

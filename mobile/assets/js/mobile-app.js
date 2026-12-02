@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.13.10';
-    const CURRENT_OTA_BUILD = 2026120102;
+    const CURRENT_APP_VERSION = '1.13.11';
+    const CURRENT_OTA_BUILD = 2026120201;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
@@ -5626,9 +5626,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                             /(?:방구석\s*뮤지컬|3D\s*Live|4K\s*3D|3D\s*Cover|3D\s*라이브)/i.test(`${t.title || ''} ${t.rawTitle || ''}`) ||
                             (artistName.includes('마시로') && /(?:뮤지컬|지킬|웃는남자|킹키부츠)/i.test(`${t.title || ''} ${t.rawTitle || ''}`));
 
+                        const isCoverMarked = /(?<![a-zA-Z])(?:cover|covered|utattemita)(?![a-zA-Z])|커버|불러보았다|歌ってみた|うたってみた/i.test(`${t.title || ''} ${t.rawTitle || ''}`);
                         const isOst = !isLive && ((t.defaultType === 'ost') ||
-                            /(?<![a-zA-Z])(?:OST|O\.S\.T)(?![a-zA-Z])/i.test(`${t.title || ''} ${t.rawTitle || ''}`) ||
-                            (t.id && t.id.startsWith('ost-')));
+                            (t.id && t.id.startsWith('ost-')) ||
+                            (!isCoverMarked && /(?<![a-zA-Z])(?:OST|O\.S\.T)(?![a-zA-Z])/i.test(`${t.title || ''} ${t.rawTitle || ''}`)));
                         const trackType = isLive ? 'live' : (isOst ? 'ost' : (t.defaultType || 'cover'));
                         const origArtistText = isLive ? '3D 라이브' : (isOst ? '공식 OST' : (t.defaultType === 'original' ? '오리지널' : '커버곡'));
 

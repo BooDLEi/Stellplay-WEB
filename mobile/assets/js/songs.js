@@ -315,7 +315,7 @@ const DEFAULT_SONGS = [
         "title": "자그만 기적 (A Tiny Miracle)",
         "artist": "아야츠노 유니",
         "originalArtist": "호랑이 들어와요 2 OP (애니메이션 OST)",
-        "type": "original",
+        "type": "ost",
         "gen": "g1",
         "members": [
             "yuni"
@@ -444,7 +444,7 @@ const DEFAULT_SONGS = [
         "title": "Letters to me",
         "artist": "사키하네 후야",
         "originalArtist": "아카네 린 (이환 OST)",
-        "type": "cover",
+        "type": "ost",
         "gen": "g1",
         "members": [
             "huya"
@@ -789,7 +789,7 @@ const DEFAULT_SONGS = [
         "title": "여우의 별자리 (명조:워더링 웨이브 OST)",
         "artist": "아카네 리제",
         "originalArtist": "명조: 워더링 웨이브 OST (Cover)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g2",
         "members": [
             "lize"
@@ -2311,7 +2311,7 @@ const DEFAULT_SONGS = [
         "title": "One Last Kiss",
         "artist": "하나코 나나",
         "originalArtist": "우타다 히카루 (신 에반게리온 극장판 𝄇 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "nana"
@@ -2721,7 +2721,7 @@ const DEFAULT_SONGS = [
         "title": "Rain (강철의 연금술사 OST)",
         "artist": "하나코 나나",
         "originalArtist": "SID (강철의 연금술사 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "nana"
@@ -3805,7 +3805,7 @@ const DEFAULT_SONGS = [
         "title": "POP IN 2 (최애의 아이 OST)",
         "artist": "아야츠노 유니 x 아카네 리제 x 유즈하 리코",
         "originalArtist": "B-Komachi (최애의 아이 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "group",
         "members": [
             "yuni",
@@ -4175,7 +4175,7 @@ const DEFAULT_SONGS = [
         "title": "Summertime (이터널 리턴 OST)",
         "artist": "하나코 나나",
         "originalArtist": "caz (이터널 리턴 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "nana"
@@ -4625,7 +4625,7 @@ const DEFAULT_SONGS = [
         "title": "グランドエスケープ (그랜드 이스케이프)",
         "artist": "하나코 나나 (feat. Cliché)",
         "originalArtist": "RADWIMPS (날씨의 아이 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "nana",
@@ -4688,7 +4688,7 @@ const DEFAULT_SONGS = [
         "title": "Unbreakable Sphere (승리의 여신: 니케 OST)",
         "artist": "아오쿠모 린",
         "originalArtist": "Cosmograph (승리의 여신: 니케 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "rin"
@@ -6148,7 +6148,7 @@ const DEFAULT_SONGS = [
         "title": "여우비",
         "artist": "텐코 시부키",
         "originalArtist": "이선희 (내 여자친구는 구미호 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g3",
         "members": [
             "shibuki"
@@ -6308,7 +6308,7 @@ const DEFAULT_SONGS = [
         "title": "I Really Want to Stay At Your House",
         "artist": "시라유키 히나",
         "originalArtist": "사이버펑크: 엣지러너 OST",
-        "type": "ost",
+        "type": "cover",
         "gen": "g2",
         "members": [
             "hina"
@@ -6408,7 +6408,7 @@ const DEFAULT_SONGS = [
         "title": "逆光 (역광)",
         "artist": "아이리 칸나",
         "originalArtist": "Ado (원피스 필름 레드 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g1",
         "members": [
             "kanna"
@@ -7121,7 +7121,7 @@ const DEFAULT_SONGS = [
         "title": "地球儀 (지구본)",
         "artist": "아이리 칸나",
         "originalArtist": "요네즈 켄시 (그대들은 어떻게 살 것인가 OST)",
-        "type": "ost",
+        "type": "cover",
         "gen": "g1",
         "members": [
             "kanna"
@@ -7780,6 +7780,7 @@ function getAllSongs() {
 
     // 전곡 한국어 제목 자동 정제 및 날짜 정규화, 3D 라이브/OST 분류 기본 처리
     const OST_DETECTION_REGEX = /(?<![a-zA-Z])(?:OST|O\.S\.T)(?![a-zA-Z])/i;
+    const COVER_MARKER_REGEX = /(?<![a-zA-Z])(?:cover|covered|utattemita)(?![a-zA-Z])|커버|불러보았다|歌ってみた|うたってみた/i;
     const LIVE_MUSICAL_REGEX = /(?:방구석\s*뮤지컬|3D\s*Live|4K\s*3D|3D\s*Cover|3D\s*라이브|뮤지컬|지킬|웃는남자|킹키부츠)/i;
 
     all.forEach(song => {
@@ -7798,13 +7799,21 @@ function getAllSongs() {
                 LIVE_MUSICAL_REGEX.test(`${song.title || ''} ${song.rawTitle || ''}`) ||
                 (song.artist && song.artist.includes('마시로') && /(?:뮤지컬|지킬|웃는남자|킹키부츠)/i.test(`${song.title || ''} ${song.originalArtist || ''}`));
             
+            const metaText = `${song.title || ''} ${song.rawTitle || ''} ${song.originalArtist || ''}`;
+            const hasCoverMarker = COVER_MARKER_REGEX.test(metaText);
+            const hasOstMarker = OST_DETECTION_REGEX.test(metaText) || (song.id && song.id.startsWith('ost-'));
+            const isAutoDetectedEntry = !!(song.isAutoAdded || (song.id && song.id.startsWith('auto-')));
+
             if (isLive) {
                 song.type = 'live';
-            } else if (!song.type || song.type === 'cover' || song.type === 'ost') {
-                if (OST_DETECTION_REGEX.test(song.title || '') ||
-                    OST_DETECTION_REGEX.test(song.rawTitle || '') ||
-                    OST_DETECTION_REGEX.test(song.originalArtist || '') ||
-                    (song.id && song.id.startsWith('ost-'))) {
+            } else if (isAutoDetectedEntry) {
+                if (song.type === 'ost' && hasCoverMarker) {
+                    song.type = 'cover';
+                } else if (!song.type) {
+                    song.type = (hasOstMarker && !hasCoverMarker) ? 'ost' : 'cover';
+                }
+            } else if (!song.type) {
+                if (hasOstMarker && !hasCoverMarker) {
                     song.type = 'ost';
                 }
             }
