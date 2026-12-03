@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.11';
-    const CURRENT_PC_OTA_BUILD = 2026120201;
+    const CURRENT_PC_VERSION = '1.13.12';
+    const CURRENT_PC_OTA_BUILD = 2026120301;
 
     // 커스텀 아티스트/그룹 탭 및 탭 색상 저장소 (모바일과 동일한 키 공유)
     const CUSTOM_GROUPS_STORAGE_KEY = 'stellplay_custom_artist_groups';

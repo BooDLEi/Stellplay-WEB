@@ -927,7 +927,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-npwilOOckxY",
-        "title": "100% for You",
+        "title": "キミに100パーセント (너에게 100퍼센트)",
         "artist": "하나코 나나",
         "originalArtist": "커버곡",
         "type": "live",
@@ -940,7 +940,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 51,
             "end": 86,
-            "title": "후렴구: 100% for You"
+            "title": "후렴구: 너에게 100퍼센트"
         },
         "publishedAt": "2026-09-14",
         "mood": "bright"
@@ -1432,7 +1432,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "cliche-riko-villain-alert",
-        "title": "Villain Alert",
+        "title": "악당주의보",
         "artist": "유즈하 리코",
         "originalArtist": "오리지널 (1st EP Colorful Strokes)",
         "type": "original",
@@ -1982,7 +1982,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-tD9N1BhSrCI",
-        "title": "To You, My Light",
+        "title": "별을 쫓던 빛에게",
         "artist": "스텔라이브 (STELLIVE)",
         "originalArtist": "오리지널 (Original)",
         "type": "original",
@@ -1995,7 +1995,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 77,
             "end": 112,
-            "title": "후렴구: To You, My Light"
+            "title": "후렴구: 별을 쫓던 빛에게"
         },
         "publishedAt": "2026-05-08",
         "mood": "bright"
@@ -6365,7 +6365,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-gGQqeRJub3E",
-        "title": "HERO",
+        "title": "히어로",
         "artist": "아라하시 타비",
         "originalArtist": "커버 (Cover)",
         "type": "cover",
@@ -6378,7 +6378,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 69,
             "end": 104,
-            "title": "후렴구: HERO (LUCY)"
+            "title": "후렴구: 히어로 (LUCY)"
         },
         "publishedAt": "2024-06-11",
         "mood": "groovy"
@@ -7658,7 +7658,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-2jSW47-0smE",
-        "title": "at the end",
+        "title": "마지막으로",
         "artist": "이한울 (feat. 강지)",
         "originalArtist": "이한울",
         "type": "featuring",
@@ -7672,7 +7672,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 40,
             "end": 75,
-            "title": "후렴구: At the end"
+            "title": "후렴구: 마지막으로"
         },
         "publishedAt": "2021-04-13",
         "mood": "bright"
@@ -8192,13 +8192,19 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
         '봄꿈': '봄꿈',
         '내꺼 하는 법': '내꺼 하는 법',
         '호랑풍류가': '호랑풍류가 (나와 호랑이님 OST)',
-        '호랑풍류가 (나와 호랑이님 OST)': '호랑풍류가 (나와 호랑이님 OST)'
+        '호랑풍류가 (나와 호랑이님 OST)': '호랑풍류가 (나와 호랑이님 OST)',
+        'Villain Alert': '악당주의보',
+        'Villain Alert!': '악당주의보',
+        'To You, My Light': '별을 쫓던 빛에게',
+        'at the end': '마지막으로',
+        'At the end': '마지막으로'
     };
     if (KOREAN_EXACT[t]) return saveCache(KOREAN_EXACT[t]);
 
     const fullText = (t + ' ' + raw).trim();
     const fullLower = fullText.toLowerCase();
 
+    if (fullLower.includes('hero') && fullLower.includes('lucy')) return saveCache('히어로');
     if (fullLower.includes('loop in june')) return saveCache('Loop in June (명조:워더링 웨이브 OST)');
     if (fullLower.includes('confrontation') && fullText.includes('지킬')) return saveCache('Confrontation (지킬 앤 하이드 OST)');
     if (fullLower.includes('alive 2') && fullText.includes('지킬')) return saveCache('Alive 2 (지킬 앤 하이드 OST)');
@@ -8209,7 +8215,7 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
     if (fullLower.includes('dance the night away')) return saveCache('Dance The Night Away');
     if (fullLower.includes('dynamite') && (fullLower.includes('bts') || fullText.includes('방탄소년단'))) return saveCache('Dynamite');
     if (fullText.includes('까탈레나') || fullLower.includes('catallena')) return saveCache('까탈레나');
-    if (fullLower.includes('100% for you')) return saveCache('100% for You');
+    if (fullLower.includes('100% for you') || fullText.includes('キミに100パーセント') || fullText.includes('너에게 100퍼센트')) return saveCache('キミに100パーセント (너에게 100퍼센트)');
 
     if (fullLower.includes('deja vu') && fullLower.includes('olivia')) return saveCache('Deja vu');
     if (fullLower.includes('drivers license')) return saveCache('drivers license');

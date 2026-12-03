@@ -1,7 +1,7 @@
 {
-  "otaVersion": 2026120201,
-  "otaReleaseDate": "2026-12-02",
-  "apkVersionName": "1.13.11",
+  "otaVersion": 2026120301,
+  "otaReleaseDate": "2026-12-03",
+  "apkVersionName": "1.13.12",
   "files": [
     "index.html",
     "assets/css/mobile.css",
@@ -71,23 +71,23 @@
     "assets/icons/members/mary.png"
   ],
   "apk": {
-    "versionCode": 25,
-    "versionName": "1.13.11",
+    "versionCode": 26,
+    "versionName": "1.13.12",
     "url": "https://github.com/BooDLEi/Stellplay-WEB/releases/latest/download/StellPlay-Mobile.apk",
-    "changelog": "v1.13.11 (OTA #2026120201): 유니 자그만 기적 공식 OST 분류 수정 및 비공식 OST 커버곡(호랑풍류가 등) 커버곡 일괄 정비",
+    "changelog": "v1.13.12 (OTA #2026120301): 한국어 공식 곡 제목 복원 (악당주의보, 별을 쫓던 빛에게, 히어로, 마지막으로, 너에게 100퍼센트)",
     "minRequiredVersionCode": 10,
     "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "6b6d6d5fc390df169fa8331b776e967e4c9474bbc436d183ff8bdda2f91265e2",
+    "index.html": "cc49ff6a62ad18edeacd671ed53b9a1767df7669d7a4e85f8bcd8eb7642d8c05",
     "assets/css/mobile.css": "37d462b492d1114df4d3a8bccf31ed06cb3d906e0b254bca61a5a192a8e395a8",
-    "assets/js/mobile-app.js": "925a14a95d69e19373000d943ebc880c4233a728614e69a18f24fe7350e2b764",
+    "assets/js/mobile-app.js": "4f9d17803e40d2ba0860dfc21bc494d95c8c105099c01f13680de142ea62c82d",
     "assets/js/mobile-player.js": "91c3d392344a9c5b6b2157564abb0c4f7b4f649cbcfbc5588ca3147691ba6044",
-    "assets/js/songs.js": "b89a189ef08b21846b33719be14cc53b2f9ff772c8f309371e20ab53273d5549",
+    "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
     "assets/js/storage.js": "4e992ec21d05cf9993943badf28d967de7b46de578552576a146316f59cdfff4",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
-    "songs-latest.json": "119970645aa87e2e241b73c4b656e4c32a3f6cdda8031ccc8e027d1f219a3d1a",
-    "patchnotes_android.txt": "a99ebba50d76117ee2fd640ea2614dee92be38279c4d0e5189ce9602c06354c9",
+    "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
+    "patchnotes_android.txt": "511a1cbdfd6c4edfc5e0909b1f2f4dfa6009a53f5fa6b107911d683e45d46f2e",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
     "assets/icons/members/kanna.png": "84597dcdd8f2465714fc721423efddcce400fbb4b39d8091ea2921ed92f0048a",
@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "76065ec4f76c417ee5edf3d7f0bb7c9e9a0e6836d52f8afd7babfe8cfee46eca",
+    "index.html": "e47a53a04144d5b67d8f1095f9400e715bfc0418218cf20b304c713510751022",
     "assets/css/style.css": "527262f7d47415da7851d052ddab37de329f75a2e4463d996eaf26f1992fda4a",
-    "assets/js/songs.js": "b89a189ef08b21846b33719be14cc53b2f9ff772c8f309371e20ab53273d5549",
+    "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
     "assets/js/storage.js": "dd260dc5402f336948b4ef9ce587fb71bae68c0b0b721774d57b79090e821361",
     "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
-    "assets/js/app.js": "cccaaa349718015eb9e5cb2558fd2f566c40179d6e365237b21889d3d05ad554",
-    "songs-latest.json": "119970645aa87e2e241b73c4b656e4c32a3f6cdda8031ccc8e027d1f219a3d1a",
-    "patchnotes_pc.txt": "9a63600ed867b64235d169aa10cf1682595d2311194a7fd0f27018ba610ddd59",
-    "patchnotes_web.txt": "0f4f28c700fc03b7c7d90e7100425788109c877eae65f42fc0c9f5d8fc163c3f",
+    "assets/js/app.js": "ae1b5b732fa6d456cfa1810c66f16f742b0f481b81ded6992c0abb956135e4e6",
+    "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
+    "patchnotes_pc.txt": "fb4c46486202b23a3eb261e1195f07ce7640c49d8c06b16fc47a71d18d43cc9c",
+    "patchnotes_web.txt": "5158c5a874c8e7ff56262553b0b95109245058371dc81f694a450193b17ad9c3",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -146,7 +146,7 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.13.11",
+  "webVersionName": "1.13.12",
   "nativeRequired": false,
   "nativeUpdateRequired": false
 }
