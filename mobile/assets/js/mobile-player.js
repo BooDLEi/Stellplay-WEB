@@ -44,83 +44,92 @@ class MobilePlayer {
         this._lastSyncedQueueSig = null;
         this._hasStartedPlayback = false;
         this._nativeFallbackActive = false;
+        this.isNativeApp = !!window.AndroidBridge;
 
-        // PWA & 모바일 웹앱 백그라운드 재생 및 잠금화면 유지를 위한 무음 오디오 킵얼라이브 (16-bit 가청한계 이하 미세 디더링)
-        function createKeepAliveAudioBlob() {
-            try {
-                const sampleRate = 8000;
-                const numSeconds = 15;
-                const numSamples = sampleRate * numSeconds;
-                const buffer = new ArrayBuffer(44 + numSamples * 2);
-                const view = new DataView(buffer);
-
-                // RIFF Header
-                view.setUint32(0, 0x52494646, false); // "RIFF"
-                view.setUint32(4, 36 + numSamples * 2, true);
-                view.setUint32(8, 0x57415645, false); // "WAVE"
-                view.setUint32(12, 0x666d7420, false); // "fmt "
-                view.setUint32(16, 16, true);
-                view.setUint16(20, 1, true); // PCM
-                view.setUint16(22, 1, true); // mono
-                view.setUint32(24, sampleRate, true);
-                view.setUint32(28, sampleRate * 2, true);
-                view.setUint16(32, 2, true);
-                view.setUint16(34, 16, true);
-                view.setUint32(36, 0x64617461, false); // "data"
-                view.setUint32(40, numSamples * 2, true);
-
-                // 인간 귀에는 100% 무음이지만 iOS WebKit 절전 데몬을 영구 방지하는 20Hz 미세 파형
-                let offset = 44;
-                for (let i = 0; i < numSamples; i++) {
-                    const sample = Math.round(Math.sin((2 * Math.PI * 20 * i) / sampleRate));
-                    view.setInt16(offset, sample, true);
-                    offset += 2;
-                }
-
-                return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
-            } catch (e) {
-                return 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-            }
-        }
-
-        this.silentAudio = new Audio();
-        this.silentAudio.src = createKeepAliveAudioBlob();
-        this.silentAudio.loop = true;
-        this.silentAudio.volume = 0.02;
-        this.silentAudio.setAttribute('playsinline', '');
-        this.silentAudio.setAttribute('webkit-playsinline', '');
         this.isUserPaused = false;
         this.isAdPlaying = false;
         this.isAdShieldActive = false;
         this.audioCtx = null;
-        const initAudioContext = () => {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass && !this.audioCtx) {
-                    this.audioCtx = new AudioContextClass();
-                    const osc = this.audioCtx.createOscillator();
-                    const gain = this.audioCtx.createGain();
-                    gain.gain.value = 0.0001; // 청취 불가능한 극미세 무음 버퍼
-                    osc.frequency.value = 440;
-                    osc.connect(gain);
-                    gain.connect(this.audioCtx.destination);
-                    osc.start();
-                    if (this.audioCtx.state === 'suspended') {
-                        this.audioCtx.resume().catch(() => {});
-                    }
-                }
-            } catch (e) {}
-        };
 
-        // iOS WebKit / Android Chrome 오디오 잠금 해제 (User Gesture Unlocker)
-        const unlockAudio = () => {
-            try {
-                this.silentAudio.play().catch(() => {});
-                initAudioContext();
-            } catch (e) {}
-        };
-        window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
-        window.addEventListener('click', unlockAudio, { once: true });
+        if (this.isNativeApp) {
+            // Android APK 환경에서는 네이티브 MediaPlaybackService가 MediaSession 및 AudioFocus를 단독 관리하므로
+            // Chromium WebView의 무음 킵얼라이브 오디오 및 AudioContext(440Hz 오실레이터) 생성을 전면 차단
+            this.silentAudio = { play: () => Promise.resolve(), pause: () => {} };
+        } else {
+            // PWA & 모바일 웹앱 백그라운드 재생 및 잠금화면 유지를 위한 무음 오디오 킵얼라이브 (16-bit 가청한계 이하 미세 디더링)
+            function createKeepAliveAudioBlob() {
+                try {
+                    const sampleRate = 8000;
+                    const numSeconds = 15;
+                    const numSamples = sampleRate * numSeconds;
+                    const buffer = new ArrayBuffer(44 + numSamples * 2);
+                    const view = new DataView(buffer);
+
+                    // RIFF Header
+                    view.setUint32(0, 0x52494646, false); // "RIFF"
+                    view.setUint32(4, 36 + numSamples * 2, true);
+                    view.setUint32(8, 0x57415645, false); // "WAVE"
+                    view.setUint32(12, 0x666d7420, false); // "fmt "
+                    view.setUint32(16, 16, true);
+                    view.setUint16(20, 1, true); // PCM
+                    view.setUint16(22, 1, true); // mono
+                    view.setUint32(24, sampleRate, true);
+                    view.setUint32(28, sampleRate * 2, true);
+                    view.setUint16(32, 2, true);
+                    view.setUint16(34, 16, true);
+                    view.setUint32(36, 0x64617461, false); // "data"
+                    view.setUint32(40, numSamples * 2, true);
+
+                    // 인간 귀에는 100% 무음이지만 iOS WebKit 절전 데몬을 영구 방지하는 20Hz 미세 파형
+                    let offset = 44;
+                    for (let i = 0; i < numSamples; i++) {
+                        const sample = Math.round(Math.sin((2 * Math.PI * 20 * i) / sampleRate));
+                        view.setInt16(offset, sample, true);
+                        offset += 2;
+                    }
+
+                    return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+                } catch (e) {
+                    return 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                }
+            }
+
+            this.silentAudio = new Audio();
+            this.silentAudio.src = createKeepAliveAudioBlob();
+            this.silentAudio.loop = true;
+            this.silentAudio.volume = 0.02;
+            this.silentAudio.setAttribute('playsinline', '');
+            this.silentAudio.setAttribute('webkit-playsinline', '');
+
+            const initAudioContext = () => {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass && !this.audioCtx) {
+                        this.audioCtx = new AudioContextClass();
+                        const osc = this.audioCtx.createOscillator();
+                        const gain = this.audioCtx.createGain();
+                        gain.gain.value = 0.0001; // 청취 불가능한 극미세 무음 버퍼
+                        osc.frequency.value = 440;
+                        osc.connect(gain);
+                        gain.connect(this.audioCtx.destination);
+                        osc.start();
+                        if (this.audioCtx.state === 'suspended') {
+                            this.audioCtx.resume().catch(() => {});
+                        }
+                    }
+                } catch (e) {}
+            };
+
+            // iOS WebKit / Android Chrome 오디오 잠금 해제 (User Gesture Unlocker)
+            const unlockAudio = () => {
+                try {
+                    this.silentAudio.play().catch(() => {});
+                    initAudioContext();
+                } catch (e) {}
+            };
+            window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+            window.addEventListener('click', unlockAudio, { once: true });
+        }
 
         this._setupAudioListeners();
         this._setupMediaSession();
@@ -728,7 +737,7 @@ class MobilePlayer {
                 }
 
                 // 안드로이드 잠금화면 미디어 컨트롤러 탐색바 위치 동기화
-                if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && dur > 0 && cur <= dur) {
+                if (!this.isNativeApp && 'mediaSession' in navigator && navigator.mediaSession.setPositionState && dur > 0 && cur <= dur) {
                     try {
                         navigator.mediaSession.setPositionState({
                             duration: Math.max(1, dur),
@@ -878,6 +887,7 @@ class MobilePlayer {
     }
 
     _setupMediaSession() {
+        if (this.isNativeApp) return;
         if (!('mediaSession' in navigator)) return;
 
         navigator.mediaSession.setActionHandler('play', () => {
@@ -956,6 +966,7 @@ class MobilePlayer {
     }
 
     _updateMediaSessionMetadata() {
+        if (this.isNativeApp) return;
         if (!this.currentSong) return;
 
         const thumb = this.currentSong.thumbUrl || `https://img.youtube.com/vi/${this.currentSong.youtubeId}/hqdefault.jpg`;
@@ -978,6 +989,7 @@ class MobilePlayer {
     }
 
     _updateMediaSessionState() {
+        if (this.isNativeApp) return;
         if ('mediaSession' in navigator) {
             navigator.mediaSession.playbackState = this.isPlaying ? 'playing' : 'paused';
         }

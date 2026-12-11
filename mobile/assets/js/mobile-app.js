@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.13.14';
-    const CURRENT_OTA_BUILD = 2026121102;
+    const CURRENT_APP_VERSION = '1.13.15';
+    const CURRENT_OTA_BUILD = 2026121103;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
@@ -777,6 +777,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             : `v${displayAppVer} (#${otaVer} · 기본 번들 · 앱 엔진 v${nativeVer})`;
                         dom.otaVersionText.style.color = isLive ? '#38bdf8' : 'var(--color-green)';
                     }
+                    refreshNativeEngineStatus();
 
                     // 자동 APK 설치 배너는 노출하지 않고, 수동 설치 섹션만 유지
                     if (dom.apkUpdateBanner) {
@@ -831,6 +832,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                         '지금 적용'
                     );
                 }
+            } catch (_) {}
+        }
+
+        function refreshNativeEngineStatus() {
+            if (!isNative || typeof window.AndroidBridge?.getNativeEngineStatus !== 'function') return;
+            try {
+                const otaBox = document.getElementById('m-ota-info-text');
+                if (!otaBox) return;
+                let el = document.getElementById('m-native-engine-status');
+                if (!el) {
+                    el = document.createElement('div');
+                    el.id = 'm-native-engine-status';
+                    el.style.cssText = 'font-size:0.72rem; color:var(--text-muted); margin-top:4px; word-break:break-all;';
+                    otaBox.appendChild(el);
+                }
+                el.textContent = `네이티브 엔진: ${window.AndroidBridge.getNativeEngineStatus()}`;
             } catch (_) {}
         }
 
@@ -1325,7 +1342,23 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (dom.iconUpdateRefresh) dom.iconUpdateRefresh.classList.remove('spin-animation');
             if (!data) return;
 
-            refreshUpdateDisplay();
+            function refreshNativeEngineStatus() {
+            if (!isNative || typeof window.AndroidBridge?.getNativeEngineStatus !== 'function') return;
+            try {
+                const otaBox = document.getElementById('m-ota-info-text');
+                if (!otaBox) return;
+                let el = document.getElementById('m-native-engine-status');
+                if (!el) {
+                    el = document.createElement('div');
+                    el.id = 'm-native-engine-status';
+                    el.style.cssText = 'font-size:0.72rem; color:var(--text-muted); margin-top:4px; word-break:break-all;';
+                    otaBox.appendChild(el);
+                }
+                el.textContent = `네이티브 엔진: ${window.AndroidBridge.getNativeEngineStatus()}`;
+            } catch (_) {}
+        }
+
+        refreshUpdateDisplay();
 
             if (data.status === 'up_to_date') {
                 if (data.isNewerApkAvailable && !data.nativeUpdateRequired) {
@@ -1339,7 +1372,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
 
         window.onLiveUpdateApplied = function(data) {
-            refreshUpdateDisplay();
+            function refreshNativeEngineStatus() {
+            if (!isNative || typeof window.AndroidBridge?.getNativeEngineStatus !== 'function') return;
+            try {
+                const otaBox = document.getElementById('m-ota-info-text');
+                if (!otaBox) return;
+                let el = document.getElementById('m-native-engine-status');
+                if (!el) {
+                    el = document.createElement('div');
+                    el.id = 'm-native-engine-status';
+                    el.style.cssText = 'font-size:0.72rem; color:var(--text-muted); margin-top:4px; word-break:break-all;';
+                    otaBox.appendChild(el);
+                }
+                el.textContent = `네이티브 엔진: ${window.AndroidBridge.getNativeEngineStatus()}`;
+            } catch (_) {}
+        }
+
+        refreshUpdateDisplay();
             showMobileUpdateBanner(
                 'ota-reload',
                 `ota:${data.otaVersion}`,
@@ -9438,6 +9487,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 dom.sheetTotalDuration.textContent = formatTime(dur);
             }
             updatePlayerUI(song, e.detail.isOffline);
+            refreshNativeEngineStatus();
             if (state.activePlaylistDetailId === 'pl-history') {
                 openPlaylistDetail('pl-history');
             } else if (state.activeView === 'view-playlists' && dom.playlistsListContainer && dom.playlistsListContainer.style.display !== 'none') {
@@ -9469,6 +9519,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         window.addEventListener('mobileplayer:stateChanged', (e) => {
             updatePlayButtonUI(e.detail.isPlaying);
+            refreshNativeEngineStatus();
             if (sabiEditorState.isPreviewing) {
                 setSabiPreviewButtonState(e.detail.isPlaying);
             }

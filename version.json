@@ -1,7 +1,7 @@
 {
-  "otaVersion": 2026121102,
+  "otaVersion": 2026121103,
   "otaReleaseDate": "2026-12-11",
-  "apkVersionName": "1.13.14",
+  "apkVersionName": "1.13.15",
   "files": [
     "index.html",
     "assets/css/mobile.css",
@@ -71,23 +71,23 @@
     "assets/icons/members/mary.png"
   ],
   "apk": {
-    "versionCode": 28,
-    "versionName": "1.13.14",
+    "versionCode": 29,
+    "versionName": "1.13.15",
     "url": "https://github.com/BooDLEi/Stellplay-WEB/releases/latest/download/StellPlay-Mobile.apk",
-    "changelog": "v1.13.14 (OTA #2026121102): 유튜브 HTTP 403/속도 제한 우회 분할 Range 네이티브 스트리밍 엔진 도입 및 내장 yt-dlp(2026.12.06) 최신화로 백그라운드·상단바·위젯 재생 완전 복구",
+    "changelog": "v1.13.15 (OTA #2026121103): WebView·네이티브 미디어 세션 및 오디오 포커스 2중 충돌 완전 제거, 상단바 미디어 컨트롤러 응답성·스레드 분리 보강 및 네이티브 상태 진단 표시 추가",
     "minRequiredVersionCode": 10,
     "nativeRequired": true
   },
   "fileHashes": {
-    "index.html": "0be35ccf030591a0679add158fcc4c2ec563ec36f519e6a73f66e93f044e756c",
+    "index.html": "d5e5f68a877cc3fb2e43de79c806527ac54e0981ee3e079cadd0000db13819e1",
     "assets/css/mobile.css": "37d462b492d1114df4d3a8bccf31ed06cb3d906e0b254bca61a5a192a8e395a8",
-    "assets/js/mobile-app.js": "eee0d71c4a824ba292db6dfa50b8009de59d905b7fc3eb77badf49f9fa091602",
-    "assets/js/mobile-player.js": "35fced06b17d93edf83b3e4cc82f780cb294e983e050b9401c0d1c110d189f2a",
+    "assets/js/mobile-app.js": "eab3fa407817282774c5db91be41eca1089b23a5e22673f60212d36540471e50",
+    "assets/js/mobile-player.js": "4f3963dd6cfa77d5198d9c2f4f07884d5def0afccf0ef4021577a19155a9edeb",
     "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
     "assets/js/storage.js": "4e992ec21d05cf9993943badf28d967de7b46de578552576a146316f59cdfff4",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
     "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
-    "patchnotes_android.txt": "a7636cc8f04f26adc67b0aa02b053cf28e3476e5ec7aeaeebc352523d5703e44",
+    "patchnotes_android.txt": "5574e85dac168bae3bf1262785e27e3c3f86a686dc775de9a9740164a9a3d4d8",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
     "assets/icons/members/kanna.png": "84597dcdd8f2465714fc721423efddcce400fbb4b39d8091ea2921ed92f0048a",
@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "f831a4f81798728598c76434498def8a633a8583b027ae62a0b7e289df6273b1",
+    "index.html": "34c45dd167422a3c5dbd76f98c3db2d3806c7cc574f94cc960834b3fd840bdea",
     "assets/css/style.css": "527262f7d47415da7851d052ddab37de329f75a2e4463d996eaf26f1992fda4a",
     "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
     "assets/js/storage.js": "dd260dc5402f336948b4ef9ce587fb71bae68c0b0b721774d57b79090e821361",
     "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
-    "assets/js/app.js": "0a06bb8f8626b50a85ae7ec7cef1a4829a7db3cc28bca2805ea02a157386ef32",
+    "assets/js/app.js": "1ed983ce4dbf60bf41276518d091f7cd36136d848530c7741a0057810272d9df",
     "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
-    "patchnotes_pc.txt": "f4d2ab27c7b3405e57e99ae40b287dc589fab2d5fc8d2bbe40a45d7562994f94",
-    "patchnotes_web.txt": "a4b701fe9cd23cbefbfef6f8cfc142c0c63b86303d443c2ca37d475454bec543",
+    "patchnotes_pc.txt": "3a2355f788a7c6a0c431d268c376d05d5724b1870314defa591c459a293d9f9b",
+    "patchnotes_web.txt": "09427452d76f5d1e0636ca29443fd83b1049acc3a44c18eed3e6d9d5a04e1b3f",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -146,7 +146,7 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.13.14",
+  "webVersionName": "1.13.15",
   "nativeRequired": true,
   "nativeUpdateRequired": true
 }
