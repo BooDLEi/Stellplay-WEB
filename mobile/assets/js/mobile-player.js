@@ -43,6 +43,7 @@ class MobilePlayer {
         this._isRequestingWakeLock = false;
         this._lastSyncedQueueSig = null;
         this._hasStartedPlayback = false;
+        this._nativeFallbackActive = false;
 
         // PWA & 모바일 웹앱 백그라운드 재생 및 잠금화면 유지를 위한 무음 오디오 킵얼라이브 (16-bit 가청한계 이하 미세 디더링)
         function createKeepAliveAudioBlob() {
@@ -136,7 +137,7 @@ class MobilePlayer {
                     }
                     // 영상 모드 상태에서 앱이 백그라운드로 전환되거나 화면이 꺼질 때:
                     // 네이티브 오디오 서비스로 인수인계하여 백그라운드에서도 끊김 없이 연속 재생
-                    if (window.AndroidBridge && this.activeEngine === 'youtube') {
+                    if (window.AndroidBridge && this.activeEngine === 'youtube' && !this._nativeFallbackActive) {
                         const curSec = Math.floor(this.getCurrentTime() || 0);
                         this._handoverFromVideoToNative = true;
                         if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
@@ -407,7 +408,7 @@ class MobilePlayer {
                                 } else if (event.data === window.YT.PlayerState.PAUSED) {
                                     // 화면 잠금 또는 백그라운드 전환으로 인해 브라우저에 의해 일시정지되거나 사용자가 일시정지한 경우
                                     if (document.hidden && !this.isUserPaused) {
-                                        if (window.AndroidBridge && this.activeEngine === 'youtube') {
+                                        if (window.AndroidBridge && this.activeEngine === 'youtube' && this.playerViewMode === 'video' && !this._nativeFallbackActive) {
                                             const curSec = Math.floor(this.getCurrentTime() || 0);
                                             this._handoverFromVideoToNative = true;
                                             if (typeof window.AndroidBridge.setVideoModeNative === 'function') {
@@ -416,6 +417,16 @@ class MobilePlayer {
                                             if (typeof window.AndroidBridge.playIndexWithSeekNative === 'function') {
                                                 try { window.AndroidBridge.playIndexWithSeekNative(this.queueIndex, curSec); } catch (e) {}
                                             }
+                                            return;
+                                        }
+                                        if (window.AndroidBridge && this._nativeFallbackActive) {
+                                            this._nativeFallbackActive = false;
+                                            this.isPlaying = false;
+                                            this._releaseWakeLock();
+                                            try { this.silentAudio.pause(); } catch (e) {}
+                                            this._updateMediaSessionState();
+                                            this._stopYtTimer();
+                                            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
                                             return;
                                         }
                                         try { this.silentAudio.play().catch(() => {}); } catch (e) {}
@@ -956,6 +967,7 @@ class MobilePlayer {
     async playSong(song, isUserInitiated = true, options = {}) {
         if (!song) return;
         this._hasStartedPlayback = true;
+        this._nativeFallbackActive = false;
         this.currentSong = song;
 
         // iOS WebKit / Android: 비동기(await) 진입 전 사용자 터치 제스처 권한을 동기적으로 선점
@@ -1699,11 +1711,20 @@ class MobilePlayer {
     // ===================================================================
     playOnlineTrackFromNative(index) {
         if (!this.queue || this.queue.length === 0) return;
+        if (document.hidden) {
+            this.isPlaying = false;
+            this._nativeFallbackActive = false;
+            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', {
+                detail: { isPlaying: false }
+            }));
+            return;
+        }
         if (index < 0 || index >= this.queue.length) index = 0;
         this.queueIndex = index;
         const song = this.queue[index];
         this.currentSong = song;
         this.isPlaying = true;
+        this._nativeFallbackActive = true;
         if (window.StorageManager && this.currentSong && this.currentSong.id) {
             window.StorageManager.addToHistory(this.currentSong.id);
         }
@@ -1719,6 +1740,7 @@ class MobilePlayer {
 
     onNativeTrackChanged(index) {
         if (this.playerViewMode === 'video') return;
+        this._nativeFallbackActive = false;
         this.activeEngine = 'native';
         if (!this.queue || this.queue.length === 0) {
             this.syncFromNative();
