@@ -137,7 +137,23 @@ class MobilePlayer {
                     }
                     // 영상 모드 상태에서 앱이 백그라운드로 전환되거나 화면이 꺼질 때:
                     // 네이티브 오디오 서비스로 인수인계하여 백그라운드에서도 끊김 없이 연속 재생
-                    if (window.AndroidBridge && this.activeEngine === 'youtube' && !this._nativeFallbackActive) {
+                    if (window.AndroidBridge && this.activeEngine === 'youtube') {
+                        if (this._nativeFallbackActive) {
+                            this._nativeFallbackActive = false;
+                            this.isPlaying = false;
+                            if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
+                                try { this.ytPlayer.pauseVideo(); } catch (e) {}
+                            }
+                            try { this.silentAudio.pause(); } catch (e) {}
+                            if (typeof window.AndroidBridge.updatePlaybackState === 'function') {
+                                try {
+                                    const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
+                                    window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
+                                } catch (e) {}
+                            }
+                            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
+                            return;
+                        }
                         const curSec = Math.floor(this.getCurrentTime() || 0);
                         this._handoverFromVideoToNative = true;
                         if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
@@ -426,6 +442,12 @@ class MobilePlayer {
                                             try { this.silentAudio.pause(); } catch (e) {}
                                             this._updateMediaSessionState();
                                             this._stopYtTimer();
+                                            if (typeof window.AndroidBridge.updatePlaybackState === 'function') {
+                                                try {
+                                                    const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
+                                                    window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
+                                                } catch (e) {}
+                                            }
                                             window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
                                             return;
                                         }
@@ -442,6 +464,12 @@ class MobilePlayer {
                                     try { this.silentAudio.pause(); } catch (e) {}
                                     this._updateMediaSessionState();
                                     this._stopYtTimer();
+                                    if (window.AndroidBridge && typeof window.AndroidBridge.updatePlaybackState === 'function') {
+                                        try {
+                                            const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
+                                            window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
+                                        } catch (e) {}
+                                    }
                                     window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
                                 } else if (event.data === window.YT.PlayerState.ENDED) {
                                     this._releaseWakeLock();
