@@ -13,8 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.15';
-    const CURRENT_PC_OTA_BUILD = 2026121103;
+    const CURRENT_PC_VERSION = '1.13.16';
+    const CURRENT_PC_OTA_BUILD = 2026121701;
+
+    function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[ch]));
+    }
 
     // 커스텀 아티스트/그룹 탭 및 탭 색상 저장소 (모바일과 동일한 키 공유)
     const CUSTOM_GROUPS_STORAGE_KEY = 'stellplay_custom_artist_groups';
@@ -3036,12 +3046,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.addEventListener('stellplay:playlistsUpdated', () => {
+            const modalSelectPl = document.getElementById('modal-select-playlist');
+            if (modalSelectPl && modalSelectPl.classList.contains('open')) {
+                renderSelectPlaylistItems();
+            }
             if (state.activeView === 'playlists') {
-                if (state.currentPlaylistDetailId) {
-                    openPlaylistDetail(state.currentPlaylistDetailId);
-                } else {
-                    renderPlaylistsOverview();
+                const detailContainer = document.getElementById('playlist-detail-container');
+                const isDetailVisible = detailContainer && detailContainer.style.display !== 'none';
+                if (state.currentPlaylistDetailId && isDetailVisible) {
+                    const playlists = window.StorageManager.getPlaylists();
+                    if (playlists.some(p => p.id === state.currentPlaylistDetailId)) {
+                        openPlaylistDetail(state.currentPlaylistDetailId);
+                        return;
+                    }
                 }
+                renderPlaylistsOverview();
             }
         });
 
@@ -3143,7 +3162,22 @@ document.addEventListener('DOMContentLoaded', () => {
         // ESC 키 단축키로 홈화면/모달/대기열/재생창 복귀 및 계층적 닫기 (요구사항 6)
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' || e.keyCode === 27) {
-                // 1. 활성화된 모달 닫기
+                // 1. 활성화된 모달 닫기 (최상위 z-index 모달 우선)
+                const modalCreatePl = document.getElementById('modal-create-playlist');
+                if (modalCreatePl && modalCreatePl.classList.contains('open')) {
+                    closeCreateOrRenamePlaylistModal();
+                    return;
+                }
+                const modalSelectPl = document.getElementById('modal-select-playlist');
+                if (modalSelectPl && modalSelectPl.classList.contains('open')) {
+                    closeSelectPlaylistModal();
+                    return;
+                }
+                const modalPlAdd = document.getElementById('modal-playlist-add-tracks');
+                if (modalPlAdd && modalPlAdd.classList.contains('open')) {
+                    closePlaylistAddTracksModal();
+                    return;
+                }
                 if (dom.modalMoodDetail && dom.modalMoodDetail.classList.contains('open')) {
                     closeMoodModal();
                     return;
@@ -3151,11 +3185,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const modalSabi = document.getElementById('modal-sabi-editor');
                 if (modalSabi && modalSabi.classList.contains('open')) {
                     closeSabiEditor();
-                    return;
-                }
-                const modalSelectPl = document.getElementById('modal-select-playlist');
-                if (modalSelectPl && modalSelectPl.classList.contains('open')) {
-                    closeSelectPlaylistModal();
                     return;
                 }
                 if (dom.modalAddSong && dom.modalAddSong.classList.contains('open')) {
@@ -4122,6 +4151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5.1 인페이지 플레이리스트 탭 제어 (요구사항 14)
     // ===================================================================
     function renderPlaylistsOverview() {
+        state.currentPlaylistDetailId = null;
         const overview = document.getElementById('playlists-overview-container') || document.getElementById('playlists-overview-view');
         const detail = document.getElementById('playlist-detail-container') || document.getElementById('playlist-detail-view');
         const grid = document.getElementById('playlists-grid') || document.getElementById('playlists-grid-container');
@@ -4131,6 +4161,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const playlists = window.StorageManager.getPlaylists();
         const allSongs = window.getAllSongs ? window.getAllSongs() : [];
+        const songMap = new Map(allSongs.map(s => [s.id, s]));
 
         const countBadge = document.getElementById('tab-playlist-count-text');
         if (countBadge) countBadge.textContent = `${playlists.length}개`;
@@ -4148,28 +4179,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let html = '';
         playlists.forEach(pl => {
-            const firstSong = allSongs.find(s => pl.songIds && pl.songIds.includes(s.id));
+            const validSongs = (pl.songIds || []).map(id => songMap.get(id)).filter(Boolean);
+            const firstSong = validSongs[0];
+            const safeName = escapeHtml(pl.name);
             let coverHtml;
             if (firstSong) {
-                coverHtml = `<img src="https://img.youtube.com/vi/${firstSong.youtubeId}/mqdefault.jpg" alt="${pl.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`;
+                coverHtml = `<img src="https://img.youtube.com/vi/${firstSong.youtubeId}/mqdefault.jpg" alt="${safeName}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`;
             } else {
                 coverHtml = pl.isHistory
                     ? `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
                     : `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
             }
 
-            const countText = pl.isHistory ? `${(pl.songIds || []).length}곡 기록 (최근 100곡)` : `${(pl.songIds || []).length}곡 수록`;
+            const countText = pl.isHistory ? `${validSongs.length}곡 기록 (최근 100곡)` : `${validSongs.length}곡 수록`;
 
             html += `
-                <div class="playlist-card ${pl.isHistory ? 'playlist-card-history' : ''}" data-pl-id="${pl.id}">
+                <div class="playlist-card ${pl.isHistory ? 'playlist-card-history' : ''}" data-pl-id="${escapeHtml(pl.id)}">
                     <div class="playlist-card-cover">
                         ${coverHtml}
-                        <button class="playlist-card-play-btn" title="플레이리스트 바로 재생" onclick="event.stopPropagation(); playPlAction('${pl.id}')">
+                        <button class="playlist-card-play-btn" title="플레이리스트 바로 재생" onclick="event.stopPropagation(); playPlAction('${escapeHtml(pl.id)}')">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         </button>
                     </div>
                     <div class="playlist-card-info">
-                        <div class="playlist-card-title">${pl.name}</div>
+                        <div class="playlist-card-title">${safeName}</div>
                         <div class="playlist-card-count">${countText}</div>
                     </div>
                 </div>
@@ -4203,28 +4236,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const btnDelete = document.getElementById('btn-pl-detail-delete');
         const btnAddTracks = document.getElementById('btn-pl-detail-add-tracks');
+        const btnRename = document.getElementById('btn-pl-detail-rename');
         const btnClearHistory = document.getElementById('btn-pl-detail-clear-history');
 
         if (pl.isHistory) {
             if (btnAddTracks) btnAddTracks.style.display = 'none';
+            if (btnRename) btnRename.style.display = 'none';
             if (btnDelete) btnDelete.style.display = 'none';
             if (btnClearHistory) btnClearHistory.style.display = 'inline-flex';
         } else {
             if (btnAddTracks) btnAddTracks.style.display = 'inline-flex';
+            if (btnRename) btnRename.style.display = 'inline-flex';
             if (btnDelete) btnDelete.style.display = 'inline-flex';
             if (btnClearHistory) btnClearHistory.style.display = 'none';
         }
-
-        if (nameEl) nameEl.textContent = pl.name;
-        if (countEl) countEl.textContent = pl.isHistory ? `최근 감상 기록 총 ${(pl.songIds || []).length}곡 (최대 100곡)` : `총 ${(pl.songIds || []).length}곡 수록`;
 
         const allSongs = window.getAllSongs ? window.getAllSongs() : [];
         const songMap = new Map(allSongs.map(s => [s.id, s]));
         const plSongs = (pl.songIds || []).map(id => songMap.get(id)).filter(Boolean);
 
+        if (nameEl) nameEl.textContent = pl.name;
+        if (countEl) countEl.textContent = pl.isHistory ? `최근 감상 기록 총 ${plSongs.length}곡 (최대 100곡)` : `총 ${plSongs.length}곡 수록`;
+
         if (coverEl) {
             if (plSongs.length > 0) {
-                coverEl.innerHTML = `<img src="https://img.youtube.com/vi/${plSongs[0].youtubeId}/mqdefault.jpg" alt="${pl.name}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">`;
+                coverEl.innerHTML = `<img src="https://img.youtube.com/vi/${plSongs[0].youtubeId}/mqdefault.jpg" alt="${escapeHtml(pl.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">`;
             } else {
                 coverEl.innerHTML = pl.isHistory
                     ? `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
@@ -4282,14 +4318,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div class="track-col-info">
                             <div class="track-thumb-box">
-                                <img class="track-thumb-img" src="${thumbUrl}" alt="${song.title}" loading="lazy">
+                                <img class="track-thumb-img" src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy">
                                 <div class="track-thumb-play-overlay">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                                 </div>
                             </div>
                             <div class="track-title-meta">
-                                <span class="track-title-text">${song.title}</span>
-                                <span class="track-artist-text">${song.artist}</span>
+                                <span class="track-title-text">${escapeHtml(song.title)}</span>
+                                <span class="track-artist-text">${escapeHtml(song.artist)}</span>
                             </div>
                         </div>
                         <div>
@@ -4351,10 +4387,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (handle) {
                         handle.setAttribute('draggable', 'true');
                         handle.addEventListener('dragstart', (e) => {
-                            const fromIdx = parseInt(row.dataset.index, 10);
+                            const fromSongId = row.dataset.songId;
                             row.classList.add('dragging');
                             e.dataTransfer.effectAllowed = 'move';
-                            e.dataTransfer.setData('text/plain', String(fromIdx));
+                            e.dataTransfer.setData('text/plain', fromSongId || '');
                         });
                         handle.addEventListener('dragend', () => {
                             stopPlAutoScroll();
@@ -4405,12 +4441,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     row.addEventListener('drop', (e) => {
                         e.preventDefault();
                         stopPlAutoScroll();
+                        const insertAfter = row.classList.contains('drag-over-bottom');
                         row.classList.remove('drag-over-top', 'drag-over-bottom');
-                        const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
-                        const toIdx = parseInt(row.dataset.index, 10);
+                        const fromSongId = e.dataTransfer.getData('text/plain');
+                        const toSongId = row.dataset.songId;
 
-                        if (!isNaN(fromIdx) && !isNaN(toIdx) && fromIdx !== toIdx) {
-                            window.StorageManager.reorderPlaylistSongs(playlistId, fromIdx, toIdx);
+                        if (fromSongId && toSongId && fromSongId !== toSongId) {
+                            window.StorageManager.reorderPlaylistSongsById(playlistId, fromSongId, toSongId, insertAfter);
                             openPlaylistDetail(playlistId);
                         }
                     });
@@ -4483,15 +4520,94 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    let createPlModalMode = 'create';
+    let createPlModalTargetId = null;
+
+    function openCreateOrRenamePlaylistModal(mode = 'create', targetPlId = null) {
+        const modal = document.getElementById('modal-create-playlist');
+        const titleEl = document.getElementById('create-pl-modal-title');
+        const submitBtn = document.getElementById('btn-submit-create-playlist');
+        const input = document.getElementById('input-modal-playlist-name');
+        if (!modal || !input) return;
+
+        createPlModalMode = mode;
+        createPlModalTargetId = targetPlId;
+
+        if (mode === 'rename' && targetPlId) {
+            const playlists = window.StorageManager.getPlaylists(false);
+            const targetPl = playlists.find(p => p.id === targetPlId);
+            if (!targetPl) return;
+            if (titleEl) titleEl.textContent = '플레이리스트 이름 변경';
+            if (submitBtn) submitBtn.textContent = '변경하기';
+            input.value = targetPl.name || '';
+        } else {
+            if (titleEl) titleEl.textContent = '새 플레이리스트 만들기';
+            if (submitBtn) submitBtn.textContent = '만들기';
+            input.value = '';
+        }
+
+        modal.classList.add('open');
+        setTimeout(() => {
+            input.focus();
+            if (mode === 'rename') input.select();
+        }, 40);
+    }
+
+    function closeCreateOrRenamePlaylistModal() {
+        const modal = document.getElementById('modal-create-playlist');
+        if (modal) modal.classList.remove('open');
+        const input = document.getElementById('input-modal-playlist-name');
+        if (input) input.value = '';
+        createPlModalTargetId = null;
+    }
+
+    const modalCreatePlEl = document.getElementById('modal-create-playlist');
+    const btnCloseCreatePl = document.getElementById('btn-close-create-playlist');
+    const btnCancelCreatePl = document.getElementById('btn-cancel-create-playlist');
+    const formModalCreatePl = document.getElementById('form-modal-create-playlist');
+    if (btnCloseCreatePl) btnCloseCreatePl.addEventListener('click', closeCreateOrRenamePlaylistModal);
+    if (btnCancelCreatePl) btnCancelCreatePl.addEventListener('click', closeCreateOrRenamePlaylistModal);
+    if (modalCreatePlEl) {
+        modalCreatePlEl.addEventListener('click', (e) => {
+            if (e.target === modalCreatePlEl) closeCreateOrRenamePlaylistModal();
+        });
+    }
+    if (formModalCreatePl) {
+        formModalCreatePl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('input-modal-playlist-name');
+            const name = input ? input.value.trim() : '';
+            if (!name) return;
+
+            if (createPlModalMode === 'rename' && createPlModalTargetId) {
+                const targetId = createPlModalTargetId;
+                if (window.StorageManager.renamePlaylist(targetId, name)) {
+                    showToast(`플레이리스트 이름이 "${name}"(으)로 변경되었습니다.`);
+                    closeCreateOrRenamePlaylistModal();
+                    openPlaylistDetail(targetId);
+                }
+            } else {
+                window.StorageManager.createPlaylist(name);
+                showToast(`플레이리스트 "${name}"가 생성되었습니다.`);
+                closeCreateOrRenamePlaylistModal();
+                renderPlaylistsOverview();
+            }
+        });
+    }
+
+    const btnPlDetailRename = document.getElementById('btn-pl-detail-rename');
+    if (btnPlDetailRename) {
+        btnPlDetailRename.addEventListener('click', () => {
+            if (state.currentPlaylistDetailId && state.currentPlaylistDetailId !== 'pl-history') {
+                openCreateOrRenamePlaylistModal('rename', state.currentPlaylistDetailId);
+            }
+        });
+    }
+
     const btnCreatePlaylistTrigger = document.getElementById('btn-create-playlist-tab') || document.getElementById('btn-create-playlist-trigger');
     if (btnCreatePlaylistTrigger) {
         btnCreatePlaylistTrigger.addEventListener('click', () => {
-            const name = prompt('새 플레이리스트의 이름을 입력해주세요:');
-            if (name && name.trim()) {
-                window.StorageManager.createPlaylist(name.trim());
-                showToast(`플레이리스트 "${name.trim()}"가 생성되었습니다.`);
-                renderPlaylistsOverview();
-            }
+            openCreateOrRenamePlaylistModal('create', null);
         });
     }
 
@@ -4520,6 +4636,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         if (confirm('해당 플레이리스트를 삭제하시겠습니까?')) {
+            state.currentPlaylistDetailId = null;
             window.StorageManager.deletePlaylist(playlistId);
             showToast('플레이리스트가 삭제되었습니다.');
             renderPlaylistsOverview();
@@ -4583,9 +4700,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const q = (plAddSearchQuery || '').trim().toLowerCase();
 
         return allSongs.filter(song => {
-            // 유형 필터
-            if (plAddTypeFilter !== 'all' && song.type !== plAddTypeFilter) {
-                return false;
+            // 유형 필터 (피처링 & OST 통합 지원)
+            if (plAddTypeFilter !== 'all') {
+                if (plAddTypeFilter === 'featuring') {
+                    if (song.type !== 'featuring' && song.type !== 'ost') return false;
+                } else if (song.type !== plAddTypeFilter) {
+                    return false;
+                }
             }
 
             // 멤버/기수 필터
@@ -4859,42 +4980,87 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================================================================
     let pendingSongIdsForPlaylist = [];
 
-    function openSelectPlaylistModal(songIds) {
-        pendingSongIdsForPlaylist = songIds || [];
-        const modal = document.getElementById('modal-select-playlist');
+    function renderSelectPlaylistItems() {
         const container = document.getElementById('select-playlist-items');
-        if (!modal || !container) return;
+        const countLabel = document.getElementById('select-playlist-count-label');
+        if (!container) return;
 
-        const playlists = window.StorageManager.getPlaylists(false);
-        if (playlists.length === 0) {
-            container.innerHTML = '<div style="padding: 12px; color: var(--text-muted); font-size: 0.85rem;">기존 플레이리스트가 없습니다. 위에서 새로 만들어보세요!</div>';
-        } else {
-            let html = '';
-            playlists.forEach(pl => {
-                html += `
-                    <div class="select-pl-item" data-pl-id="${pl.id}">
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.92rem;">${pl.name}</div>
-                            <div style="font-size: 0.78rem; color: var(--text-muted);">${(pl.songIds || []).length}곡 수록</div>
-                        </div>
-                        <button class="btn-primary" style="padding: 5px 12px; font-size: 0.8rem;">이 목록에 담기</button>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
+        // 항상 최신 플레이리스트 목록 조회 (사용자 생성 플리를 상단에 우선 배치)
+        if (window.StorageManager && window.StorageManager._memCache) {
+            window.StorageManager._memCache.playlists = null;
+        }
+        const rawPlaylists = window.StorageManager.getPlaylists(false);
+        const defaultIds = new Set(['pl-originals', 'pl-chill']);
+        const customPlaylists = rawPlaylists.filter(p => !defaultIds.has(p.id));
+        const builtinPlaylists = rawPlaylists.filter(p => defaultIds.has(p.id));
+        const playlists = [...customPlaylists, ...builtinPlaylists];
 
-            container.querySelectorAll('.select-pl-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    const plId = item.dataset.plId;
-                    window.StorageManager.addSongsToPlaylist(plId, pendingSongIdsForPlaylist);
-                    showToast(`선택한 ${pendingSongIdsForPlaylist.length}곡이 플레이리스트에 추가되었습니다!`);
-                    closeSelectPlaylistModal();
-                    clearSongSelection();
-                    if (state.activeView === 'playlists') renderPlaylistsOverview();
-                });
-            });
+        if (countLabel) {
+            countLabel.textContent = `기존 플레이리스트 선택 (${playlists.length}개):`;
         }
 
+        if (playlists.length === 0) {
+            container.innerHTML = '<div style="padding: 12px; color: var(--text-muted); font-size: 0.85rem;">기존 플레이리스트가 없습니다. 위에서 새로 만들어보세요!</div>';
+            return;
+        }
+
+        const allSongs = window.getAllSongs ? window.getAllSongs() : [];
+        const validSongIds = new Set(allSongs.map(s => s.id));
+        const singleTargetId = pendingSongIdsForPlaylist.length === 1 ? pendingSongIdsForPlaylist[0] : null;
+
+        let html = '';
+        playlists.forEach(pl => {
+            const validCount = (pl.songIds || []).filter(id => validSongIds.has(id)).length;
+            const alreadyHas = singleTargetId ? (pl.songIds || []).includes(singleTargetId) : false;
+            html += `
+                <div class="select-pl-item" data-pl-id="${escapeHtml(pl.id)}">
+                    <div class="select-pl-item-info">
+                        <div class="select-pl-item-title">${escapeHtml(pl.name)}${alreadyHas ? '<span class="select-pl-item-badge">✓ 이미 수록됨</span>' : ''}</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted);">${validCount}곡 수록</div>
+                    </div>
+                    <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 0.8rem; flex-shrink: 0; white-space: nowrap;">${alreadyHas ? '수록됨' : '이 목록에 담기'}</button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('.select-pl-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const plId = item.dataset.plId;
+                const targetPl = playlists.find(p => p.id === plId);
+                const plTitle = targetPl ? targetPl.name : '플레이리스트';
+                const totalReq = pendingSongIdsForPlaylist.length;
+                const addedCount = window.StorageManager.addSongsToPlaylist(plId, pendingSongIdsForPlaylist);
+
+                if (addedCount === 0) {
+                    showToast(`이미 "${plTitle}"에 수록되어 있습니다.`);
+                } else if (addedCount < totalReq) {
+                    showToast(`"${plTitle}"에 ${addedCount}곡 추가되었습니다 (중복 ${totalReq - addedCount}곡 제외).`);
+                } else {
+                    showToast(`"${plTitle}"에 ${addedCount}곡이 추가되었습니다!`);
+                }
+
+                closeSelectPlaylistModal();
+                clearSongSelection();
+                if (state.activeView === 'playlists') {
+                    const detailContainer = document.getElementById('playlist-detail-container');
+                    const isDetailVisible = detailContainer && detailContainer.style.display !== 'none';
+                    if (state.currentPlaylistDetailId && isDetailVisible) {
+                        openPlaylistDetail(state.currentPlaylistDetailId);
+                    } else {
+                        renderPlaylistsOverview();
+                    }
+                }
+            });
+        });
+    }
+
+    function openSelectPlaylistModal(songIds) {
+        pendingSongIdsForPlaylist = Array.isArray(songIds) ? songIds : [];
+        const modal = document.getElementById('modal-select-playlist');
+        if (!modal) return;
+
+        renderSelectPlaylistItems();
         modal.classList.add('open');
     }
     window.openSelectPlaylistModal = openSelectPlaylistModal;
@@ -4904,6 +5070,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (modal) modal.classList.remove('open');
         const nameInput = document.getElementById('input-quick-playlist-name');
         if (nameInput) nameInput.value = '';
+    }
+
+    const modalSelectPlBackdrop = document.getElementById('modal-select-playlist');
+    if (modalSelectPlBackdrop) {
+        modalSelectPlBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalSelectPlBackdrop) closeSelectPlaylistModal();
+        });
     }
 
     const btnCloseSelectPlaylist = document.getElementById('btn-close-select-playlist');
@@ -4922,7 +5095,15 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`새 플레이리스트 "${name}"에 ${pendingSongIdsForPlaylist.length}곡이 추가되었습니다!`);
             closeSelectPlaylistModal();
             clearSongSelection();
-            if (state.activeView === 'playlists') renderPlaylistsOverview();
+            if (state.activeView === 'playlists') {
+                const detailContainer = document.getElementById('playlist-detail-container');
+                const isDetailVisible = detailContainer && detailContainer.style.display !== 'none';
+                if (state.currentPlaylistDetailId && isDetailVisible) {
+                    openPlaylistDetail(state.currentPlaylistDetailId);
+                } else {
+                    renderPlaylistsOverview();
+                }
+            }
         });
     }
 

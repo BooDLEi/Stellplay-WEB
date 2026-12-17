@@ -108,8 +108,16 @@ const StorageManager = {
                     ];
                     localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(userLists));
                 } else {
-                    userLists = JSON.parse(data).filter(p => p && p.id !== 'pl-history');
-                    let healed = false;
+                    const rawParsed = JSON.parse(data);
+                    const parsedArr = Array.isArray(rawParsed) ? rawParsed : [];
+                    userLists = parsedArr
+                        .filter(p => p && typeof p === 'object' && p.id && p.id !== 'pl-history' && !p.isHistory)
+                        .map(p => ({
+                            ...p,
+                            name: String(p.name || '이름 없는 플레이리스트').trim() || '이름 없는 플레이리스트',
+                            songIds: Array.isArray(p.songIds) ? p.songIds.filter(Boolean) : []
+                        }));
+                    let healed = !Array.isArray(rawParsed);
                     userLists.forEach(p => {
                         if (p.id === 'pl-originals' && typeof p.name === 'string' && /^✨\s*/.test(p.name)) {
                             p.name = p.name.replace(/^✨\s*/, '').trim() || '스텔라이브 명곡 오리지널선';
@@ -129,7 +137,7 @@ const StorageManager = {
             if (includeHistory) {
                 return [this.getHistoryPlaylist(), ...userLists];
             }
-            return userLists;
+            return [...userLists];
         } catch (e) {
             if (includeHistory) return [this.getHistoryPlaylist()];
             return [];
@@ -192,9 +200,10 @@ const StorageManager = {
         const playlists = this.getPlaylists(false);
         const pl = playlists.find(p => p.id === playlistId);
         if (pl) {
+            if (!Array.isArray(pl.songIds)) pl.songIds = [];
             let addedCount = 0;
             newSongIds.forEach(id => {
-                if (!pl.songIds.includes(id)) {
+                if (id && !pl.songIds.includes(id)) {
                     pl.songIds.push(id);
                     addedCount++;
                 }
@@ -214,10 +223,17 @@ const StorageManager = {
         if (playlistId === 'pl-history') {
             return this.removeFromHistory(songId);
         }
+        if (playlistId === 'pl-favorites' || playlistId === 'card-playlist-favorites') {
+            if (this.isFavorite(songId)) {
+                this.toggleFavorite(songId);
+                return true;
+            }
+            return false;
+        }
         const playlists = this.getPlaylists(false);
         const pl = playlists.find(p => p.id === playlistId);
         if (pl) {
-            pl.songIds = pl.songIds.filter(id => id !== songId);
+            pl.songIds = (Array.isArray(pl.songIds) ? pl.songIds : []).filter(id => id !== songId);
             this._memCache.playlists = playlists;
             localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(playlists));
             window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
@@ -254,6 +270,42 @@ const StorageManager = {
             return true;
         }
         return false;
+    },
+
+    renamePlaylist(playlistId, newName) {
+        if (!playlistId || playlistId === 'pl-history') return false;
+        const trimmed = typeof newName === 'string' ? newName.trim() : '';
+        if (!trimmed) return false;
+        const playlists = this.getPlaylists(false);
+        const pl = playlists.find(p => p.id === playlistId);
+        if (!pl) return false;
+        pl.name = trimmed;
+        this._memCache.playlists = playlists;
+        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(playlists));
+        window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
+        this.triggerServerBackup();
+        return true;
+    },
+
+    reorderPlaylistSongsById(playlistId, fromSongId, toSongId, insertAfter = false) {
+        if (!playlistId || !fromSongId || !toSongId || fromSongId === toSongId) return false;
+        const playlists = this.getPlaylists(false);
+        const pl = playlists.find(p => p.id === playlistId);
+        if (!pl || !Array.isArray(pl.songIds)) return false;
+        const fromIdx = pl.songIds.indexOf(fromSongId);
+        if (fromIdx === -1 || !pl.songIds.includes(toSongId)) return false;
+        const [moved] = pl.songIds.splice(fromIdx, 1);
+        const targetIdx = pl.songIds.indexOf(toSongId);
+        if (targetIdx === -1) {
+            pl.songIds.splice(fromIdx, 0, moved);
+            return false;
+        }
+        pl.songIds.splice(targetIdx + (insertAfter ? 1 : 0), 0, moved);
+        this._memCache.playlists = playlists;
+        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(playlists));
+        window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
+        this.triggerServerBackup();
+        return true;
     },
 
     // --- 최근 재생 기록 (History, 최대 100곡) ---
@@ -703,7 +755,7 @@ const StorageManager = {
         try {
             const payload = {
                 favorites: this.getFavorites(),
-                playlists: this.getPlaylists(),
+                playlists: this.getPlaylists(false),
                 history: this.getHistory(),
                 settings: this.getSettings(),
                 customSabis: this.getCustomSabis(),
@@ -733,13 +785,43 @@ const StorageManager = {
 
             let needReload = false;
 
-            // 1. 플레이리스트 복원 / 병합
+            // 1. 플레이리스트 복원 / 병합 (개인 커스텀 플리 보존)
             if (Array.isArray(data.playlists) && data.playlists.length > 0) {
-                const local = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
-                if (!local || JSON.parse(local).length <= 2) {
-                    localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(data.playlists));
-                    this._memCache.playlists = null;
-                    needReload = true;
+                const serverPlaylists = data.playlists
+                    .filter(p => p && typeof p === 'object' && p.id && p.id !== 'pl-history' && !p.isHistory)
+                    .map(p => ({
+                        ...p,
+                        name: String(p.name || '이름 없는 플레이리스트').trim() || '이름 없는 플레이리스트',
+                        songIds: Array.isArray(p.songIds) ? p.songIds.filter(Boolean) : []
+                    }));
+                if (serverPlaylists.length > 0) {
+                    const localRaw = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
+                    if (!localRaw) {
+                        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(serverPlaylists));
+                        this._memCache.playlists = null;
+                        needReload = true;
+                    } else {
+                        let localArr = [];
+                        try {
+                            const parsedLocal = JSON.parse(localRaw);
+                            if (Array.isArray(parsedLocal)) localArr = parsedLocal;
+                        } catch (_) {}
+                        const defaultIds = new Set(['pl-originals', 'pl-chill']);
+                        const localOnlyDefaults = localArr.every(p => p && defaultIds.has(p.id));
+                        const serverHasCustom = serverPlaylists.some(p => !defaultIds.has(p.id));
+                        if (localOnlyDefaults && serverHasCustom) {
+                            const localIds = new Set(localArr.map(p => p && p.id).filter(Boolean));
+                            const merged = [...localArr];
+                            serverPlaylists.forEach(sp => {
+                                if (!localIds.has(sp.id)) {
+                                    merged.push(sp);
+                                }
+                            });
+                            localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(merged));
+                            this._memCache.playlists = null;
+                            needReload = true;
+                        }
+                    }
                 }
             }
 
