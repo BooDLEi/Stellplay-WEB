@@ -10,7 +10,53 @@ import os
 import re
 import json
 import time
-from datetime import datetime, timezone
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+
+KST = timezone(timedelta(hours=9))
+RSS_FEEDS = [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=PLLjd981H8qSN9PQ8-X6wINqBF1GjGxusy',
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=PLLjd981H8qSMGC4Nir0hD2Gj9n9PDUoHX',
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC2b4WRE5BZ6SIUWBeJU8rwg',  # 스텔라이브 공식
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UClbYIn9LDbbFZ9w2shX3K0g',  # 유니
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC0YQnenKBCu5sGb7H61n6HA',  # 후야
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC6YnTqZidFg4WUiXpiCtSSQ',  # 칸나
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC1afpiIuBDcjYlmruAa0HiA',  # 히나
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC_eeSpMBz8PG4ssdBPnP07g',  # 마시로
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UC7-m6jQLinZQWIbwm9W-1iw',  # 리제
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCAHVQ44O81aehLWfy9O6Elw',  # 타비
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCYxLMfeX1CbMBll9MsGlzmw',  # 시부키
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCQmcltnre6aG9SkDRYZqFIg',  # 린
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCcA21_PzN1EhNe7xS4MJGsQ',  # 나나
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCj0c1jUr91dTetIQP2pFeLA',  # 리코
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UClcSEuDF_g_6g4snw_nAavw',  # 토아
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCQ6LlsI7Bbj2yhSqLMI1gGA',  # 랑
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCHAr9pWGS30akL4MQCQT4uQ',  # 히요리
+    'https://www.youtube.com/feeds/videos.xml?channel_id=UCGSt1yNG5l-jpYRLpJ5oNtA',  # 메리
+]
+
+def fetch_rss_kst_dates():
+    ns = {'atom': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+    date_map = {}
+    for feed_url in RSS_FEEDS:
+        try:
+            req = urllib.request.Request(feed_url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                xml_bytes = resp.read()
+            root = ET.fromstring(xml_bytes)
+            for entry in root.findall('atom:entry', ns):
+                vid = entry.findtext('yt:videoId', default='', namespaces=ns)
+                pub = entry.findtext('atom:published', default='', namespaces=ns)
+                if vid and pub:
+                    try:
+                        kst_date = datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(KST).strftime('%Y-%m-%d')
+                        date_map[vid] = kst_date
+                    except Exception:
+                        date_map[vid] = pub[:10]
+        except Exception as e:
+            print(f"[RSS Date Lookup Skip] {feed_url}: {e}", file=sys.stderr)
+    return date_map
 
 # 콘솔 UTF-8 설정
 if hasattr(sys.stdout, 'reconfigure'):
@@ -46,8 +92,9 @@ OFFICIAL_SOURCES = [
     },
     # 스텔라이브 공식 채널
     {'category': 'original', 'defaultMember': 'group', 'url': 'https://www.youtube.com/@stellive_official/videos', 'limit': 6, 'isChannel': True},
-    # 1기 미스틱
+    # 1기 에버리스
     {'category': 'cover', 'defaultMember': 'yuni', 'url': 'https://www.youtube.com/@ayatsunoyuni/videos', 'limit': 6, 'isChannel': True},
+    {'category': 'cover', 'defaultMember': 'huya', 'url': 'https://www.youtube.com/channel/UC0YQnenKBCu5sGb7H61n6HA/videos', 'limit': 6, 'isChannel': True},
     {'category': 'cover', 'defaultMember': 'tabi', 'url': 'https://www.youtube.com/@arahashitabi/videos', 'limit': 6, 'isChannel': True},
     # 2기 유니버스
     {'category': 'cover', 'defaultMember': 'lize', 'url': 'https://www.youtube.com/@akanelize/videos', 'limit': 6, 'isChannel': True},
@@ -88,7 +135,10 @@ MEMBER_KEYWORDS = {
 }
 
 JAPANESE_SONG_MAP = {
-    '타상연화': ('打上花火', '쏘아올린 불꽃'),
+    '타상연화': ('打上花火', '타상연화'),
+    'uchiage hanabi': ('打上花火', '타상연화'),
+    '혁명도중': ('革命道中', '혁명도중'),
+    '革命道中': ('革命道中', '혁명도중'),
     '제육감': ('第六感', '제육감'),
     'sixth sense': ('第六感', '제육감'),
     '第六感': ('第六感', '제육감'),
@@ -213,8 +263,8 @@ JAPANESE_SONG_MAP = {
     '涙が乾くまで': ('涙が乾くまで', '눈물이 마르지 않아'),
     '스파클': ('スパークル', '스파클'),
     'スパークル': ('スパークル', '스파클'),
-    '쏘아올린 불꽃': ('打上花火', '쏘아올린 불꽃'),
-    '打上花火': ('打上花火', '쏘아올린 불꽃'),
+    '쏘아올린 불꽃': ('打上花火', '타상연화'),
+    '打上花火': ('打上花火', '타상연화'),
     '마로니에': ('マロニエ', '마로니에'),
     'マロニエ': ('マロニエ', '마로니에'),
     '메피스토': ('メフィスト', '메피스토'),
@@ -245,6 +295,8 @@ JAPANESE_SONG_MAP = {
     '白日': ('白日', '백일'),
     '마리골드': ('マリーゴールド', '마리골드'),
     'マリーゴールド': ('マリーゴールド', '마리골드'),
+    '시간의 비, 최종전쟁': ('時ノ雨、最終戦争', '시간의 비, 최종전쟁'),
+    '時ノ雨、最終戦争': ('時ノ雨、最終戦争', '시간의 비, 최종전쟁'),
 }
 
 ENGLISH_TITLES_SET = {
@@ -257,8 +309,18 @@ ENGLISH_TITLES_SET = {
     'refrain', 'drowning', 'pale', 'question', 'identity', 'ego rock', 'king',
     'villain', 'w●rk', 'confrontation', 'alive 2', 'land of lola', 'dynamite',
     'dance the night away', 'catallena', '100% for you', 'loop in june',
-    'kick back', 'pretender', 'lemon', 'tomboy', 'joker', 'aizo'
+    'kick back', 'pretender', 'lemon', 'tomboy', 'joker', 'aizo',
+    'error', 'toxic till the end'
 }
+
+_PY_MEMBER_TAIL_PAT = (
+    r'(?:시즈키\s*토아|Shizuki\s+Toa|코가네\s*랑|Cogane\s+Rang|하나요\s*히요리|Hanayo\s+Hiyori|토키노\s*메리|Tokino\s+Mary|'
+    r'사키하네\s*후야|Sakihane\s+Huya|호시미야\s*후야|Hoshimiya\s+Huya|아야츠노\s*유니|Ayatsuno\s+Yuni|'
+    r'아이리\s*칸나|Airi\s+Kanna|시라유키\s*히나|Shirayuki\s+Hina|네네코\s*마시로|Neneko\s+Mashiro|'
+    r'아카네\s*리제|Akane\s+Lize|아라하시\s*타비|Arahashi\s+Tabi|텐코\s*시부키|Tenko\s+Shibuki|'
+    r'아오쿠모\s*린|Aokumo\s+Rin|하나코\s*나나|Hanako\s+Nana|유즈하\s*리코|Yuzuha\s+Riko|'
+    r'스텔라이브|StelLive|ABYSS|Clich[eé]|Universe|Mystic|Everlys)'
+)
 
 def clean_title(title, raw_title=''):
     if not title:
@@ -274,36 +336,42 @@ def clean_title(title, raw_title=''):
     if re.search(r'ch4nge|체인지', f"{t} {raw}", re.IGNORECASE):
         return 'CH4NGE (체인지)'
 
-    # 0. 유튜브 메타데이터 및 채널 접두어 제거
+    # 0. 유튜브 메타데이터, 선행 태그 및 채널/멤버 접두어 제거
     t = re.sub(r'\s*-\s*YouTube$', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'^(?:\[STELLIVE\]\s*(?:ABYSS|Universe|Cliché)?\s*[\-\|ㅣ]\s*)', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'^(?:스텔라이브\s*\(StelLive\)\s*(?:Cliché|Universe)?\s*[\|Iㅣ]\s*|STELLIVE\s*\(스텔라이브\)\s*|StelLive\s*[\|ㅣ]\s*)', '', t, flags=re.IGNORECASE)
+    for _ in range(2):
+        t = re.sub(r'^\s*[\[【\(]\s*(?:Official\s*(?:Audio|MV|Music\s*Video|Video)|4K|UHD|HD|MV|Live|Cover|3D\s*Live|3D\s*Cover)[^\]】\)]*[\]】\)]\s*', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'^(?:\[STELLIVE\]\s*(?:ABYSS|Universe|Clich[eé])?\s*[\-\|ㅣ]\s*)', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'^(?:스텔라이브\s*\(StelLive\)\s*(?:Clich[eé]|Universe)?\s*[\|Iㅣ]\s*|STELLIVE\s*\(스텔라이브\)\s*|StelLive\s*[\|ㅣ]\s*)', '', t, flags=re.IGNORECASE)
     t = re.sub(r'^(?:스텔라이브\s*\(STELLIVE\)\s*Universe\s*[\|ㅣ]\s*)', '', t, flags=re.IGNORECASE)
+    t = re.sub(rf'^{_PY_MEMBER_TAIL_PAT}(?:\s*\([^\)]+\))?\s*(?:\s*(?:x|X|&|,)\s*{_PY_MEMBER_TAIL_PAT}(?:\s*\([^\)]+\))?)*\s*(?:[\|ㅣ:]|\s-\s)\s*', '', t, flags=re.IGNORECASE)
 
-    # 1. 태그 및 잡음 제거
-    t = re.sub(r'\[\s*(?:4K|UHD|HD|MV|Live|Official|3D\s*Live)\s*\]', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'【\s*(?:4K|UHD|HD|MV|Live|Official)\s*】', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'\(\s*(?:4K|UHD|HD|MV|Live|Official)\s*\)', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'\s*Official\s*(?:Music\s*Video|Video|MV)\s*$', '', t, flags=re.IGNORECASE)
+    # 1. 태그 및 커버/아티스트 크레딧 잡음 제거 (구체적 / 멤버 Cover 패턴을 단독 Cover보다 먼저 제거!)
+    t = re.sub(r'[\s\|ㅣ/]*[\[【\(]\s*(?:4K|UHD|HD|MV|Live|Official|3D\s*Live)\s*[\]】\)]', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'[\/\|ㅣ\-]\s*[^\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|うたってみた|utattemita|Cover곡|커버|MV|Music\s*Video|Official\s*(?:MV|Audio|Video))[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(r'(?<=[\]】」』\)])\s*[^\[\(\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|うたってみた|Cover곡|커버)[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(rf'\s*[\/\|ㅣ]\s*{_PY_MEMBER_TAIL_PAT}[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(rf'\s+\-\s+{_PY_MEMBER_TAIL_PAT}[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(rf'\s*{_PY_MEMBER_TAIL_PAT}\s*(?:\([^\)]*\)\s*)?Cover.*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(r'\s*Official\s*(?:Music\s*Video|Audio|Video|MV)\s*$', '', t, flags=re.IGNORECASE)
     t = re.sub(r'\s*(?:Music\s*Video|MV)\s*$', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'[\/\|ㅣ\-]\s*[^\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
-    t = re.sub(r'(?<=[\]】」』\)])\s*[^\[\(\]】」』\/\|ㅣ\-]*?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\s\S]*$', '', t, flags=re.IGNORECASE).strip()
-    t = re.sub(r'[\s\|ㅣ/]*[\[【\(]?(?:3D\s*)?(?:Live\s*)?(?:Cover|불러보았다|歌ってみた|Cover곡|커버)[\]】\)]?.*$', '', t, flags=re.IGNORECASE).strip()
-    t = re.sub(r'\s*(?:시즈키\s*토아|코가네\s*랑|하나요\s*히요리|토키노\s*메리|아야츠노\s*유니|아오쿠모\s*린|시라유키\s*히나|유즈하\s*리코|하나코\s*나나|텐코\s*시부키|아카네\s*리제|아라하시\s*타비|아이리\s*칸나|네네코\s*마시로)\s*Cover.*$', '', t, flags=re.IGNORECASE).strip()
-    t = re.sub(r'\s*\(Feat\.[^\)]+\)', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(r'[\s\|ㅣ/]*[\[【\(]?(?:3D\s*)?(?:Live\s*)?(?:Cover|불러보았다|歌ってみた|うたってみた|Cover곡|커버)[\]】\)]?.*$', '', t, flags=re.IGNORECASE).strip()
+    t = re.sub(r'\s*\((?:Feat|Prod)\.[^\)]+\)', '', t, flags=re.IGNORECASE).strip()
 
-    # 스마트 정규식 A: Nested 일본어 인용구 추출 (예: '아 프리오리 (Mrs. GREEN APPLE 「ア・プリオリ」)' -> 'ア・プリオリ (아 프리오리)')
-    m_nested = re.search(r'^([가-힣a-zA-Z0-9\s]+)\s*[\(\[][^\)\]]*?[「『]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!·・]+)[」』][^\)\]]*?[\)\]]$', t)
+    # 스마트 정규식 A: Nested 일본어 인용구 추출
+    m_nested = re.search(r'^([가-힣a-zA-Z0-9\s,\.!\?]+)\s*[\(\[][^\)\]]*?[「『]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!·・、]+)[」』][^\)\]]*?[\)\]]$', t)
     if m_nested:
         kor = m_nested.group(1).strip()
         jap = m_nested.group(2).strip()
         return f"{jap} ({kor})"
 
-    # 스마트 정규식 B: 괄호 내 일본어/원곡자 분리 (예: '제육감 [第六感 l Reol]' -> '第六感 (제육감)', '호랑풍류가 [나와 호랑이님 OST]' -> '호랑풍류가 (나와 호랑이님 OST)')
-    m_bracket = re.search(r'^([가-힣a-zA-Z0-9\s,\.!\?]+)\s*[\[【「『\(]([\s\S]+?)[\]】」』\)]$', t)
-    if m_bracket:
+    # 스마트 정규식 B: 괄호 내 일본어/원곡자/OST 분리 및 원곡자 [대괄호] 제거
+    for _ in range(2):
+        m_bracket = re.search(r'^(.+?)\s*(?:\[([^\[\]]+)\]|【([^【】]+)】|「([^「」]+)」|『([^『』]+)』|\(([^\(\)]+)\))$', t)
+        if not m_bracket:
+            break
         prefix = m_bracket.group(1).strip()
-        inside = m_bracket.group(2).strip()
+        bracket_ch = '[' if m_bracket.group(2) is not None else ('【' if m_bracket.group(3) is not None else ('「' if m_bracket.group(4) is not None else ('『' if m_bracket.group(5) is not None else '(')))
+        inside = (m_bracket.group(2) or m_bracket.group(3) or m_bracket.group(4) or m_bracket.group(5) or m_bracket.group(6) or '').strip()
         if re.search(r'(?i)OST', inside):
             return f"{prefix} ({inside})"
         parts = [p.strip() for p in re.split(r'[\/\|lIㅣ:\-]', inside) if p.strip()]
@@ -316,8 +384,11 @@ def clean_title(title, raw_title=''):
             jap_clean = re.sub(r'^[「『\'"“‘]+|[」』\'"”’]+$', '', jap_part).strip()
             if re.search(r'[가-힣]', prefix):
                 return f"{jap_clean} ({prefix})"
-            else:
-                return jap_clean
+            return jap_clean
+        if bracket_ch in '[【' or re.search(rf'(?:Cover|커버|MV|Official|Feat\.|Prod\.|4K|HD|Live|{_PY_MEMBER_TAIL_PAT})', inside, re.IGNORECASE):
+            t = prefix
+            continue
+        break
 
     # 2. 파이프 분리 (아티스트 | 곡제목)
     pipe_match = re.match(r'^[^\|ㅣ]+[\|ㅣ]\s*[\'‘"“]([^\'’"”]+)[\'’"”]', t)
@@ -340,7 +411,11 @@ def clean_title(title, raw_title=''):
         '하나 (夏拏)': '하나',
         'HANA': '하나',
         '최종화 (最終花)': '최종화',
-        '최종화 (Acoustic Ver.)': '최종화',
+        '최종화 (Acoustic Ver.)': '최종화 (Acoustic Ver.)',
+        '내꺼 하는 법 (Aiobahn Remix)': '내꺼 하는 법 (Aiobahn Remix)',
+        '여로 (Live Clip)': '여로 (Live Clip)',
+        '끝나지 않은 노래': '끝나지 않은 노래',
+        '꿈의 카니발': '꿈의 카니발',
         '最終花 (최종화)': '최종화',
         'Wish Me Luck [A journey] - WONPIL(DAY6)': '행운을 빌어 줘',
         '「명일방주: 엔드필드」 리노 EP - 미랫빛 라이더 Mirairo Rider': '미랫빛 라이더',
@@ -353,6 +428,11 @@ def clean_title(title, raw_title=''):
         '내꺼 하는 법': '내꺼 하는 법',
         '호랑풍류가': '호랑풍류가 (나와 호랑이님 OST)',
         '호랑풍류가 (나와 호랑이님 OST)': '호랑풍류가 (나와 호랑이님 OST)',
+        'Villain Alert': '악당주의보',
+        'Villain Alert!': '악당주의보',
+        'To You, My Light': '별을 쫓던 빛에게',
+        'at the end': '마지막으로',
+        'At the end': '마지막으로',
     }
     if t in korean_exact:
         return korean_exact[t]
@@ -360,6 +440,7 @@ def clean_title(title, raw_title=''):
     full_text = f"{t} {raw}".strip()
     full_lower = full_text.lower()
 
+    if 'hero' in full_lower and 'lucy' in full_lower: return '히어로'
     # 특정 OST 및 뮤지컬 곡
     if 'loop in june' in full_lower: return 'Loop in June (명조:워더링 웨이브 OST)'
     if 'confrontation' in full_lower and '지킬' in full_text: return 'Confrontation (지킬 앤 하이드 OST)'
@@ -372,7 +453,7 @@ def clean_title(title, raw_title=''):
     if 'dance the night away' in full_lower: return 'Dance The Night Away'
     if 'dynamite' in full_lower and ('bts' in full_lower or '방탄소년단' in full_text): return 'Dynamite'
     if '까탈레나' in full_text or 'catallena' in full_lower: return '까탈레나'
-    if '100% for you' in full_lower: return '100% for You'
+    if '100% for you' in full_lower or 'キミに100パーセント' in full_text or '너에게 100퍼센트' in full_text: return 'キミに100パーセント (너에게 100퍼센트)'
 
     # 대표 영어 및 일본어 특별 타이틀 정규화
     if 'deja vu' in full_lower and 'olivia' in full_lower: return 'Deja vu'
@@ -423,18 +504,18 @@ def clean_title(title, raw_title=''):
             return f"{orig_jap} ({kor_trans})"
 
     # '한글 (일본어)' 형태인 경우 -> '일본어 (한글)'로 역전 정규화!
-    m_rev = re.match(r'^([가-힣\s0-9]+)\s*[\(\[『【]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!]+)[\)\]』】]$', t)
+    m_rev = re.match(r'^([가-힣\s0-9,]+)\s*[\(\[『【]([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!、,]+)[\)\]』】]$', t)
     if m_rev:
         return f"{m_rev.group(2).strip()} ({m_rev.group(1).strip()})"
 
     # 이미 '일본어 (한글)' 형태인 경우 정규화 유지
-    m_std = re.match(r'^([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!]+)\s*\(([가-힣\s0-9]+)\)$', t)
+    m_std = re.match(r'^([\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\s0-9\.\-!、,]+)\s*\(([가-힣\s0-9,]+)\)$', t)
     if m_std:
         return f"{m_std.group(1).strip()} ({m_std.group(2).strip()})"
 
-    # 한국어 곡 뒤에 영어 부제가 붙어 있는 경우: '한국어 (English)' -> 순수 한국어만 보존
-    m_kor_eng = re.match(r'^([가-힣\s0-9]+)\s*\([a-zA-Z\s0-9\.\-!]+\)$', t)
-    if m_kor_eng:
+    # 한국어 곡 뒤에 영어 부제가 붙어 있는 경우: '한국어 (English)' -> 순수 한국어만 보존 (단, Remix/Acoustic/Ver./Version/Live 보존)
+    m_kor_eng = re.match(r'^([가-힣\s0-9]+)\s*\(([a-zA-Z\s0-9\.\-!]+)\)$', t)
+    if m_kor_eng and not re.search(r'(?:Remix|Acoustic|Ver\.|Version|Live)', m_kor_eng.group(2), re.IGNORECASE):
         return m_kor_eng.group(1).strip()
 
     # 트레일링 아티스트 태그 '제목 - 아티스트' 분리 처리
@@ -477,8 +558,10 @@ def detect_members(text):
                 break
     return detected
 
-def fetch_tracks():
+def fetch_tracks(existing_dates=None, rss_dates=None):
     import re
+    existing_dates = existing_dates or {}
+    rss_dates = rss_dates or {}
     tracks = []
     seen_ids = set()
 
@@ -508,7 +591,7 @@ def fetch_tracks():
                         continue
                     raw_title = sanitize_metadata_string(entry.get('title', ''), 200)
                     dur = entry.get('duration') or 0
-                    uploader = sanitize_metadata_string(entry.get('uploader', ''), 100)''
+                    uploader = sanitize_metadata_string(entry.get('uploader', ''), 100)
 
                     BANNED_NON_SONG_IDS = {
                         'W5KthC3ZWsE', 'F1Z0uUObYao', 'GEkkL_4cCFU', 'gGZtkYpZ65U',
@@ -546,10 +629,12 @@ def fetch_tracks():
                     if not members:
                         members = [default_member]
 
-                    is_ost = bool(re.search(r'(?<![a-zA-Z])(?:OST|O\.S\.T)(?![a-zA-Z])', f"{raw_title} {c_title}", re.IGNORECASE))
+                    cover_marker_regex = re.compile(r'(?<![a-zA-Z])(?:cover|covered|utattemita)(?![a-zA-Z])|커버|불러보았다|歌ってみた|うたってみた', re.IGNORECASE)
+                    is_cover_marked = bool(cover_marker_regex.search(f"{raw_title} {c_title}"))
+                    is_ost = (not is_cover_marked) and bool(re.search(r'(?<![a-zA-Z])(?:OST|O\.S\.T)(?![a-zA-Z])', f"{raw_title} {c_title}", re.IGNORECASE))
                     final_type = 'ost' if is_ost else category
 
-                    tracks.append({
+                    track_obj = {
                         'id': vid,
                         'title': c_title or raw_title,
                         'rawTitle': raw_title,
@@ -558,7 +643,15 @@ def fetch_tracks():
                         'defaultMember': members[0] if len(members) == 1 else 'group',
                         'members': members,
                         'defaultType': final_type
-                    })
+                    }
+                    pub_date = rss_dates.get(vid) or existing_dates.get(vid)
+                    if not pub_date:
+                        u_date = entry.get('upload_date')
+                        if u_date and len(str(u_date)) == 8:
+                            pub_date = f"{str(u_date)[:4]}-{str(u_date)[4:6]}-{str(u_date)[6:]}"
+                    if pub_date:
+                        track_obj['publishedAt'] = pub_date
+                    tracks.append(track_obj)
         except Exception as e:
             print(f"Error fetching {url}: {e}", file=sys.stderr)
 
@@ -569,7 +662,19 @@ def main():
     output_path = os.path.join(root_dir, 'songs-latest.json')
 
     print(f"Target file: {output_path}")
-    tracks = fetch_tracks()
+    existing_dates = {}
+    if os.path.exists(output_path):
+        try:
+            with open(output_path, 'r', encoding='utf-8') as f:
+                old_data = json.load(f)
+            for ot in old_data.get('tracks', []):
+                if ot.get('id') and ot.get('publishedAt'):
+                    existing_dates[ot['id']] = ot['publishedAt']
+        except Exception as e:
+            print(f"[Existing Date Load Error] {e}", file=sys.stderr)
+    rss_dates = fetch_rss_kst_dates()
+    print(f"Loaded {len(rss_dates)} exact KST dates from YouTube RSS feeds, {len(existing_dates)} existing dates.")
+    tracks = fetch_tracks(existing_dates=existing_dates, rss_dates=rss_dates)
     print(f"Fetched total {len(tracks)} tracks.")
 
     canonical_titles = {
@@ -589,7 +694,11 @@ def main():
         'F7kdEX0VRss': 'Dance The Night Away',
         'y-rdBQSrzSs': 'Dynamite',
         'qv_VVUJOt0M': '까탈레나',
-        'npwilOOckxY': '100% for You',
+        'npwilOOckxY': 'キミに100パーセント (너에게 100퍼센트)',
+        'P_oxx3_VpIY': '악당주의보',
+        'tD9N1BhSrCI': '별을 쫓던 빛에게',
+        'gGQqeRJub3E': '히어로',
+        '2jSW47-0smE': '마지막으로',
         '-RrbCkl3YJo': 'メルト (멜트)',
         'LxqwR1KE81o': 'アカシア (아카시아)',
         'KmH0RhhenzE': 'deja vu',
@@ -647,12 +756,12 @@ def main():
                 t['members'] = ['rang']
                 t['defaultMember'] = 'rang'
                 t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-16'
+                t['publishedAt'] = '2026-10-15'
             elif tid == 'MZNKiadMo3U':
                 t['members'] = ['toa']
                 t['defaultMember'] = 'toa'
                 t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-16'
+                t['publishedAt'] = '2026-10-15'
 
     top_map = {t['id']: t for t in tracks if t.get('id') in top_order}
     others = [t for t in tracks if t.get('id') not in top_order]

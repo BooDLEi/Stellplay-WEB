@@ -211,6 +211,173 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-y8IsPXkhjwM",
+        "title": "Burning Line",
+        "artist": "유즈하 리코 × 사키하네 후야",
+        "originalArtist": "이터널 리턴 Super Masters 공식 OST",
+        "type": "ost",
+        "gen": "group",
+        "members": [
+            "riko",
+            "huya"
+        ],
+        "youtubeId": "y8IsPXkhjwM",
+        "duration": 234,
+        "sabi": {
+            "start": 58,
+            "end": 93,
+            "title": "후렴구: Burning Line"
+        },
+        "publishedAt": "2026-12-21",
+        "mood": "intense"
+    },
+    {
+        "id": "stel-P030aTaTgyY",
+        "title": "APPETITE",
+        "artist": "토키노 메리",
+        "originalArtist": "명조: 워더링 웨이브 안나 공식 협업 OST",
+        "type": "ost",
+        "gen": "g4",
+        "members": [
+            "mary"
+        ],
+        "youtubeId": "P030aTaTgyY",
+        "duration": 175,
+        "sabi": {
+            "start": 43,
+            "end": 78,
+            "title": "후렴구: APPETITE"
+        },
+        "publishedAt": "2026-12-21",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-FyfWg4CLLJE",
+        "title": "FANFARE!",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "오리지널 (Our Little Christmas)",
+        "type": "original",
+        "gen": "group",
+        "members": [
+            "yuni",
+            "huya",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi",
+            "shibuki",
+            "rin",
+            "nana",
+            "riko",
+            "toa",
+            "rang",
+            "hiyori",
+            "mary"
+        ],
+        "youtubeId": "FyfWg4CLLJE",
+        "duration": 166,
+        "sabi": {
+            "start": 41,
+            "end": 76,
+            "title": "후렴구: FANFARE!"
+        },
+        "publishedAt": "2026-12-21",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-UwtJiwxKfGU",
+        "title": "Christmas just makes me happy",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "오리지널 (Our Little Christmas)",
+        "type": "original",
+        "gen": "group",
+        "members": [
+            "yuni",
+            "huya",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi",
+            "shibuki",
+            "rin",
+            "nana",
+            "riko",
+            "toa",
+            "rang",
+            "hiyori",
+            "mary"
+        ],
+        "youtubeId": "UwtJiwxKfGU",
+        "duration": 215,
+        "sabi": {
+            "start": 53,
+            "end": 88,
+            "title": "후렴구: Christmas just makes me happy"
+        },
+        "publishedAt": "2026-12-21",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-uZELKBLxx5k",
+        "title": "紅蓮華 (홍련화)",
+        "artist": "토키노 메리",
+        "originalArtist": "LiSA",
+        "type": "cover",
+        "gen": "g4",
+        "members": [
+            "mary"
+        ],
+        "youtubeId": "uZELKBLxx5k",
+        "duration": 237,
+        "sabi": {
+            "start": 59,
+            "end": 94,
+            "title": "후렴구: 紅蓮華 (홍련화)"
+        },
+        "publishedAt": "2026-12-16",
+        "mood": "intense"
+    },
+    {
+        "id": "stel-wdoM12AJtpk",
+        "title": "야라라라",
+        "artist": "아카네 리제",
+        "originalArtist": "ABM",
+        "type": "cover",
+        "gen": "g2",
+        "members": [
+            "lize"
+        ],
+        "youtubeId": "wdoM12AJtpk",
+        "duration": 155,
+        "sabi": {
+            "start": 38,
+            "end": 73,
+            "title": "후렴구: 야라라라"
+        },
+        "publishedAt": "2026-12-13",
+        "mood": "intense"
+    },
+    {
+        "id": "stel-TCPva25tZg8",
+        "title": "ねむるまち (잠드는 거리)",
+        "artist": "하나코 나나",
+        "originalArtist": "くじら (feat. yama)",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "nana"
+        ],
+        "youtubeId": "TCPva25tZg8",
+        "duration": 198,
+        "sabi": {
+            "start": 49,
+            "end": 84,
+            "title": "후렴구: ねむるまち (잠드는 거리)"
+        },
+        "publishedAt": "2026-12-12",
+        "mood": "chill"
+    },
+    {
         "id": "stel-FQbUxtR2kuM",
         "title": "ERROR",
         "artist": "유즈하 리코",
@@ -440,10 +607,30 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-v2qdpBGHUrE",
+        "title": "オツキミリサイタル (달맞이 리사이틀)",
+        "artist": "네네코 마시로",
+        "originalArtist": "IA / 진 (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "mashiro"
+        ],
+        "youtubeId": "v2qdpBGHUrE",
+        "duration": 227,
+        "sabi": {
+            "start": 56,
+            "end": 91,
+            "title": "후렴구: オツキミリサイタル (달맞이 리사이틀)"
+        },
+        "publishedAt": "2026-10-25",
+        "mood": "bright"
+    },
+    {
         "id": "stel-SRMTyNLUnZY",
         "title": "Letters to me",
         "artist": "사키하네 후야",
-        "originalArtist": "아카네 린 (이환 OST)",
+        "originalArtist": "이환 공식 협업 OST",
         "type": "ost",
         "gen": "g1",
         "members": [
@@ -486,7 +673,7 @@ const DEFAULT_SONGS = [
         "artist": "텐코 시부키",
         "originalArtist": "アイナ・ジ・エンド (AiNA THE END)",
         "type": "cover",
-        "gen": "cliche",
+        "gen": "g3",
         "members": [
             "shibuki"
         ],
@@ -529,7 +716,7 @@ const DEFAULT_SONGS = [
         "artist": "유즈하 리코",
         "originalArtist": "Giga",
         "type": "cover",
-        "gen": "cliche",
+        "gen": "g3",
         "members": [
             "riko"
         ],
@@ -542,6 +729,46 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-10-19",
         "mood": "groovy"
+    },
+    {
+        "id": "stel-VjLC811FeTc",
+        "title": "おじゃま虫 (방해쟁이)",
+        "artist": "네네코 마시로",
+        "originalArtist": "DECO*27 (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "mashiro"
+        ],
+        "youtubeId": "VjLC811FeTc",
+        "duration": 225,
+        "sabi": {
+            "start": 56,
+            "end": 91,
+            "title": "후렴구: おじゃま虫 (방해쟁이)"
+        },
+        "publishedAt": "2026-10-18",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-ObfmBcrG6D4",
+        "title": "愛の詩 (사랑의 시)",
+        "artist": "네네코 마시로",
+        "originalArtist": "LamazeP (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "mashiro"
+        ],
+        "youtubeId": "ObfmBcrG6D4",
+        "duration": 227,
+        "sabi": {
+            "start": 56,
+            "end": 91,
+            "title": "후렴구: 愛の詩 (사랑의 시)"
+        },
+        "publishedAt": "2026-10-17",
+        "mood": "dreamy"
     },
     {
         "id": "stel-rKQptWhAvO0",
@@ -600,7 +827,7 @@ const DEFAULT_SONGS = [
             "end": 95,
             "title": "후렴구: 호랑풍류가"
         },
-        "publishedAt": "2026-10-16",
+        "publishedAt": "2026-10-15",
         "mood": "bright"
     },
     {
@@ -620,7 +847,7 @@ const DEFAULT_SONGS = [
             "end": 80,
             "title": "후렴구: 제육감"
         },
-        "publishedAt": "2026-10-16",
+        "publishedAt": "2026-10-15",
         "mood": "upbeat"
     },
     {
@@ -642,46 +869,6 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-10-12",
         "mood": "upbeat"
-    },
-    {
-        "id": "stel-kNzGpNEdBqw",
-        "title": "オーバーライド (오버라이드)",
-        "artist": "아야츠노 유니",
-        "originalArtist": "吉田夜世 (요시다 야세이)",
-        "type": "cover",
-        "gen": "g1",
-        "members": [
-            "yuni"
-        ],
-        "youtubeId": "kNzGpNEdBqw",
-        "duration": 139,
-        "sabi": {
-            "start": 32,
-            "end": 72,
-            "title": "후렴구: 오버라이드"
-        },
-        "publishedAt": "2026-10-09",
-        "mood": "cute"
-    },
-    {
-        "id": "stel-Qi_JLmXBFFo",
-        "title": "不可幸力 (불가행력)",
-        "artist": "아오쿠모 린",
-        "originalArtist": "Vaundy",
-        "type": "cover",
-        "gen": "g3",
-        "members": [
-            "rin"
-        ],
-        "youtubeId": "Qi_JLmXBFFo",
-        "duration": 201,
-        "sabi": {
-            "start": 42,
-            "end": 82,
-            "title": "후렴구: 불가행력"
-        },
-        "publishedAt": "2026-09-30",
-        "mood": "chill"
     },
     {
         "id": "stel-fXoGiuE6e-I",
@@ -722,6 +909,46 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-10-11",
         "mood": "cute"
+    },
+    {
+        "id": "stel-kNzGpNEdBqw",
+        "title": "オーバーライド (오버라이드)",
+        "artist": "아야츠노 유니",
+        "originalArtist": "吉田夜世 (요시다 야세이)",
+        "type": "cover",
+        "gen": "g1",
+        "members": [
+            "yuni"
+        ],
+        "youtubeId": "kNzGpNEdBqw",
+        "duration": 139,
+        "sabi": {
+            "start": 32,
+            "end": 72,
+            "title": "후렴구: 오버라이드"
+        },
+        "publishedAt": "2026-10-09",
+        "mood": "cute"
+    },
+    {
+        "id": "stel-Qi_JLmXBFFo",
+        "title": "不可幸力 (불가행력)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "Vaundy",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "Qi_JLmXBFFo",
+        "duration": 201,
+        "sabi": {
+            "start": 42,
+            "end": 82,
+            "title": "후렴구: 불가행력"
+        },
+        "publishedAt": "2026-09-30",
+        "mood": "chill"
     },
     {
         "id": "stel-OlJ-7k9Trm0",
@@ -788,8 +1015,8 @@ const DEFAULT_SONGS = [
         "id": "stel-FzefgoF26Ac",
         "title": "여우의 별자리 (명조:워더링 웨이브 OST)",
         "artist": "아카네 리제",
-        "originalArtist": "명조: 워더링 웨이브 OST (Cover)",
-        "type": "cover",
+        "originalArtist": "명조: 워더링 웨이브 선약 방송국 EP 3.7 공식 OST",
+        "type": "ost",
         "gen": "g2",
         "members": [
             "lize"
@@ -987,12 +1214,32 @@ const DEFAULT_SONGS = [
         "mood": "bright"
     },
     {
+        "id": "stel-WpdA5SeBras",
+        "title": "LAST STARDUST",
+        "artist": "하나코 나나",
+        "originalArtist": "Aimer (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "nana"
+        ],
+        "youtubeId": "WpdA5SeBras",
+        "duration": 317,
+        "sabi": {
+            "start": 79,
+            "end": 114,
+            "title": "후렴구: LAST STARDUST"
+        },
+        "publishedAt": "2026-09-10",
+        "mood": "intense"
+    },
+    {
         "id": "tabi-plover",
         "title": "千鳥 (물떼새)",
         "artist": "아라하시 타비",
         "originalArtist": "Yorushika (ヨルシカ)",
         "type": "cover",
-        "gen": "g1",
+        "gen": "g2",
         "members": [
             "tabi"
         ],
@@ -1030,8 +1277,8 @@ const DEFAULT_SONGS = [
         "id": "feat-lize-sync100",
         "title": "SYNC 100%",
         "artist": "PLATiNA :: LAB / Mayo (feat. 아카네 리제)",
-        "originalArtist": "PLATiNA :: LAB",
-        "type": "featuring",
+        "originalArtist": "PLATiNA :: LAB DLC 공식 수록곡",
+        "type": "ost",
         "gen": "g2",
         "members": [
             "lize"
@@ -1172,7 +1419,7 @@ const DEFAULT_SONGS = [
         "artist": "네네코 마시로 & 텐코 시부키",
         "originalArtist": "콧치노 켄토",
         "type": "cover",
-        "gen": "g2",
+        "gen": "group",
         "members": [
             "mashiro",
             "shibuki"
@@ -1230,13 +1477,14 @@ const DEFAULT_SONGS = [
     {
         "id": "duet-riko-shibuki-you",
         "title": "君じゃなきゃダメみたい (네가 아니면 안 될 것 같아)",
-        "artist": "유즈하 리코 & 텐코 시부키",
+        "artist": "유즈하 리코 × 텐코 시부키 × 하나코 나나",
         "originalArtist": "오오이시 마사요시 (노자키군 OP)",
         "type": "live",
         "gen": "g3",
         "members": [
             "riko",
-            "shibuki"
+            "shibuki",
+            "nana"
         ],
         "youtubeId": "xhBUCzzfcw8",
         "duration": 234,
@@ -1272,8 +1520,8 @@ const DEFAULT_SONGS = [
         "id": "stel-wu2a0AeQOCc",
         "title": "미랫빛 라이더",
         "artist": "아카네 리제",
-        "originalArtist": "명일방주: 엔드필드 EP",
-        "type": "cover",
+        "originalArtist": "명일방주: 엔드필드 리노 EP 공식 협업 OST",
+        "type": "ost",
         "gen": "g2",
         "members": [
             "lize"
@@ -1591,6 +1839,52 @@ const DEFAULT_SONGS = [
         "mood": "chill"
     },
     {
+        "id": "stel-_BrWJ31tzYs",
+        "title": "BLACKHOLE",
+        "artist": "유니버스 (Universe 2기생)",
+        "originalArtist": "IVE (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi"
+        ],
+        "youtubeId": "_BrWJ31tzYs",
+        "duration": 234,
+        "sabi": {
+            "start": 58,
+            "end": 93,
+            "title": "후렴구: BLACKHOLE"
+        },
+        "publishedAt": "2026-06-25",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-imggwZXeePQ",
+        "title": "学園天国 (학원천국)",
+        "artist": "유니버스 (Universe 2기생)",
+        "originalArtist": "Finger 5 (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi"
+        ],
+        "youtubeId": "imggwZXeePQ",
+        "duration": 165,
+        "sabi": {
+            "start": 41,
+            "end": 76,
+            "title": "후렴구: 学園天国 (학원천국)"
+        },
+        "publishedAt": "2026-06-24",
+        "mood": "upbeat"
+    },
+    {
         "id": "stel-_pTBkDP1TE0",
         "title": "Loveit?",
         "artist": "하나코 나나",
@@ -1629,6 +1923,26 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-06-20",
         "mood": "groovy"
+    },
+    {
+        "id": "stel-2Vbktv5zLgc",
+        "title": "ホシアイ (호시아이)",
+        "artist": "텐코 시부키",
+        "originalArtist": "이토 카시타로 (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "shibuki"
+        ],
+        "youtubeId": "2Vbktv5zLgc",
+        "duration": 285,
+        "sabi": {
+            "start": 71,
+            "end": 106,
+            "title": "후렴구: ホシアイ (호시아이)"
+        },
+        "publishedAt": "2026-06-13",
+        "mood": "chill"
     },
     {
         "id": "stel-heart-score",
@@ -1774,12 +2088,77 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-tZQOhC9Ktas",
+        "title": "POP/STARS",
+        "artist": "Nerissa Ravencroft × 아오쿠모 린",
+        "originalArtist": "K/DA (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "tZQOhC9Ktas",
+        "duration": 196,
+        "sabi": {
+            "start": 49,
+            "end": 84,
+            "title": "후렴구: POP/STARS"
+        },
+        "publishedAt": "2026-06-06",
+        "mood": "groovy"
+    },
+    {
+        "id": "stel-So0ba8NuUq0",
+        "title": "神のまにまに (신의 뜻대로)",
+        "artist": "클리셰 (Cliché 3기생)",
+        "originalArtist": "레루리리 (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "shibuki",
+            "rin",
+            "nana",
+            "riko"
+        ],
+        "youtubeId": "So0ba8NuUq0",
+        "duration": 259,
+        "sabi": {
+            "start": 64,
+            "end": 99,
+            "title": "후렴구: 神のまにまに (신의 뜻대로)"
+        },
+        "publishedAt": "2026-06-05",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-aACJnJRuCLs",
+        "title": "かわいいだけじゃだめですか？ (귀엽기만 하면 안 되나요?)",
+        "artist": "아야츠노 유니 × 시라유키 히나 × 아오쿠모 린",
+        "originalArtist": "CUTIE STREET (3D 라이브)",
+        "type": "live",
+        "gen": "group",
+        "members": [
+            "yuni",
+            "hina",
+            "rin"
+        ],
+        "youtubeId": "aACJnJRuCLs",
+        "duration": 256,
+        "sabi": {
+            "start": 64,
+            "end": 99,
+            "title": "후렴구: かわいいだけじゃだめですか？ (귀엽기만 하면 안 되나요?)"
+        },
+        "publishedAt": "2026-06-04",
+        "mood": "bright"
+    },
+    {
         "id": "duet-yuni-rin-ego-rock",
         "title": "エゴロック (에고 록)",
         "artist": "아야츠노 유니 & 아오쿠모 린",
         "originalArtist": "Surii (すりぃ)",
         "type": "live",
-        "gen": "g3",
+        "gen": "group",
         "members": [
             "rin",
             "yuni"
@@ -1795,12 +2174,94 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-BXAuMEpIJjw",
+        "title": "雑魚 (잡어)",
+        "artist": "텐코 시부키 × 네네코 마시로",
+        "originalArtist": "히이라기 마그네타이트 (3D 라이브)",
+        "type": "live",
+        "gen": "group",
+        "members": [
+            "shibuki",
+            "mashiro"
+        ],
+        "youtubeId": "BXAuMEpIJjw",
+        "duration": 215,
+        "sabi": {
+            "start": 53,
+            "end": 88,
+            "title": "후렴구: 雑魚 (잡어)"
+        },
+        "publishedAt": "2026-06-03",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-Rn7Vns5RJIk",
+        "title": "ねぇねぇねぇ。 (있잖아 있잖아 있잖아.)",
+        "artist": "시라유키 히나 × 아오쿠모 린",
+        "originalArtist": "피노키오피 (3D 라이브)",
+        "type": "live",
+        "gen": "group",
+        "members": [
+            "hina",
+            "rin"
+        ],
+        "youtubeId": "Rn7Vns5RJIk",
+        "duration": 215,
+        "sabi": {
+            "start": 53,
+            "end": 88,
+            "title": "후렴구: ねぇねぇねぇ。 (있잖아 있잖아 있잖아.)"
+        },
+        "publishedAt": "2026-06-01",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-52c6CGaZBD8",
+        "title": "ダンスロボットダンス (댄스 로봇 댄스)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "나유탄 성인 (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "52c6CGaZBD8",
+        "duration": 197,
+        "sabi": {
+            "start": 49,
+            "end": 84,
+            "title": "후렴구: ダンスロボットダンス (댄스 로봇 댄스)"
+        },
+        "publishedAt": "2026-05-31",
+        "mood": "upbeat"
+    },
+    {
+        "id": "stel-L_QZzYfB9Ro",
+        "title": "여우비",
+        "artist": "텐코 시부키",
+        "originalArtist": "이선희 (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "shibuki"
+        ],
+        "youtubeId": "L_QZzYfB9Ro",
+        "duration": 247,
+        "sabi": {
+            "start": 61,
+            "end": 96,
+            "title": "후렴구: 여우비"
+        },
+        "publishedAt": "2026-05-29",
+        "mood": "chill"
+    },
+    {
         "id": "duet-mashiro-riko-not-devil",
         "title": "デビルじゃないもん (악마가 아닌걸)",
         "artist": "유즈하 리코 & 네네코 마시로",
         "originalArtist": "DECO*27 x 피노키오피",
         "type": "cover",
-        "gen": "g2",
+        "gen": "group",
         "members": [
             "mashiro",
             "riko"
@@ -1831,6 +2292,26 @@ const DEFAULT_SONGS = [
             "start": 65,
             "end": 100,
             "title": "후렴구: Mrs. GREEN APPLE - 춘"
+        },
+        "publishedAt": "2026-05-27",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-MiDetUXu1hw",
+        "title": "かくれんぼ (숨바꼭질)",
+        "artist": "텐코 시부키",
+        "originalArtist": "AliA (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "shibuki"
+        ],
+        "youtubeId": "MiDetUXu1hw",
+        "duration": 306,
+        "sabi": {
+            "start": 76,
+            "end": 111,
+            "title": "후렴구: かくれんぼ (숨바꼭질)"
         },
         "publishedAt": "2026-05-27",
         "mood": "chill"
@@ -1874,6 +2355,26 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-05-23",
         "mood": "upbeat"
+    },
+    {
+        "id": "stel-4-m0OyXFbQ4",
+        "title": "メルト (멜트)",
+        "artist": "시라유키 히나",
+        "originalArtist": "supercell (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina"
+        ],
+        "youtubeId": "4-m0OyXFbQ4",
+        "duration": 265,
+        "sabi": {
+            "start": 66,
+            "end": 101,
+            "title": "후렴구: メルト (멜트)"
+        },
+        "publishedAt": "2026-05-22",
+        "mood": "bright"
     },
     {
         "id": "stel-bRa_zAaaCCE",
@@ -1943,8 +2444,8 @@ const DEFAULT_SONGS = [
         "id": "stel-NGyCzUHjorI",
         "title": "불꽃",
         "artist": "아오쿠모 린 & 하나코 나나",
-        "originalArtist": "아오쿠모 린 & 하나코 나나 (Original)",
-        "type": "original",
+        "originalArtist": "2026 대한민국 이스포츠 리그 (이터널 리턴 공식 주제가)",
+        "type": "ost",
         "gen": "g3",
         "members": [
             "rin",
@@ -2389,6 +2890,46 @@ const DEFAULT_SONGS = [
         "mood": "cute"
     },
     {
+        "id": "stel-jFF_fNhYua0",
+        "title": "여로 (Live Clip)",
+        "artist": "아라하시 타비",
+        "originalArtist": "오리지널 (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "tabi"
+        ],
+        "youtubeId": "jFF_fNhYua0",
+        "duration": 202,
+        "sabi": {
+            "start": 50,
+            "end": 85,
+            "title": "후렴구: 여로 (Live Clip)"
+        },
+        "publishedAt": "2026-03-06",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-PwxagSVntS4",
+        "title": "純恋愛のインゴット (순연애의 잉곳)",
+        "artist": "아라하시 타비",
+        "originalArtist": "tuki. (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "tabi"
+        ],
+        "youtubeId": "PwxagSVntS4",
+        "duration": 249,
+        "sabi": {
+            "start": 62,
+            "end": 97,
+            "title": "후렴구: 純恋愛のインゴット (순연애의 잉곳)"
+        },
+        "publishedAt": "2026-03-02",
+        "mood": "chill"
+    },
+    {
         "id": "stel-LOpOiL7S_0I",
         "title": "しわ (주름)",
         "artist": "아카네 리제",
@@ -2611,6 +3152,66 @@ const DEFAULT_SONGS = [
         "mood": "groovy"
     },
     {
+        "id": "stel-PcM0MCXeWgE",
+        "title": "Yin and Yang",
+        "artist": "하나코 나나",
+        "originalArtist": "TEAM ZICO × Crush",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "nana"
+        ],
+        "youtubeId": "PcM0MCXeWgE",
+        "duration": 132,
+        "sabi": {
+            "start": 33,
+            "end": 68,
+            "title": "후렴구: Yin and Yang"
+        },
+        "publishedAt": "2026-02-10",
+        "mood": "groovy"
+    },
+    {
+        "id": "stel-2Wr4WCH1leY",
+        "title": "世界は恋に落ちている (세계는 사랑에 빠져있어)",
+        "artist": "시라유키 히나",
+        "originalArtist": "CHiCO with HoneyWorks (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina"
+        ],
+        "youtubeId": "2Wr4WCH1leY",
+        "duration": 319,
+        "sabi": {
+            "start": 79,
+            "end": 114,
+            "title": "후렴구: 世界は恋に落ちている (세계는 사랑에 빠져있어)"
+        },
+        "publishedAt": "2026-02-10",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-X5FVn2gCvQ0",
+        "title": "이 지금",
+        "artist": "시라유키 히나",
+        "originalArtist": "아이유 (IU) (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina"
+        ],
+        "youtubeId": "X5FVn2gCvQ0",
+        "duration": 179,
+        "sabi": {
+            "start": 44,
+            "end": 79,
+            "title": "후렴구: 이 지금"
+        },
+        "publishedAt": "2026-02-06",
+        "mood": "bright"
+    },
+    {
         "id": "stel-sekai-group",
         "title": "セカイ (세카이)",
         "artist": "스텔라이브 (STELLIVE)",
@@ -2675,6 +3276,46 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2026-01-31",
         "mood": "groovy"
+    },
+    {
+        "id": "stel-_4Pv7kBbT-4",
+        "title": "ファンサ (팬서비스)",
+        "artist": "시라유키 히나",
+        "originalArtist": "HoneyWorks (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina"
+        ],
+        "youtubeId": "_4Pv7kBbT-4",
+        "duration": 251,
+        "sabi": {
+            "start": 62,
+            "end": 97,
+            "title": "후렴구: ファンサ (팬서비스)"
+        },
+        "publishedAt": "2026-01-29",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-bohC14KnON0",
+        "title": "Alice in 冷凍庫 (앨리스 인 냉동고)",
+        "artist": "시라유키 히나",
+        "originalArtist": "Orangestar (3D 라이브)",
+        "type": "live",
+        "gen": "g2",
+        "members": [
+            "hina"
+        ],
+        "youtubeId": "bohC14KnON0",
+        "duration": 273,
+        "sabi": {
+            "start": 68,
+            "end": 103,
+            "title": "후렴구: Alice in 冷凍庫 (앨리스 인 냉동고)"
+        },
+        "publishedAt": "2026-01-27",
+        "mood": "dreamy"
     },
     {
         "id": "stel-lBtlpVXmbYY",
@@ -2922,7 +3563,7 @@ const DEFAULT_SONGS = [
         "artist": "하나코 나나 & 시라유키 히나",
         "originalArtist": "BIG Naughty",
         "type": "cover",
-        "gen": "g3",
+        "gen": "group",
         "members": [
             "nana",
             "hina"
@@ -3159,6 +3800,26 @@ const DEFAULT_SONGS = [
         "mood": "bright"
     },
     {
+        "id": "stel-tKKyDS5lJkA",
+        "title": "裸の勇者 (벌거벗은 용사)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "Vaundy (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "tKKyDS5lJkA",
+        "duration": 207,
+        "sabi": {
+            "start": 51,
+            "end": 86,
+            "title": "후렴구: 裸の勇者 (벌거벗은 용사)"
+        },
+        "publishedAt": "2025-11-10",
+        "mood": "intense"
+    },
+    {
         "id": "stel-Ip25Jhh5zU0",
         "title": "IRIS OUT",
         "artist": "유즈하 리코",
@@ -3197,6 +3858,46 @@ const DEFAULT_SONGS = [
         },
         "publishedAt": "2025-11-09",
         "mood": "upbeat"
+    },
+    {
+        "id": "stel-v8uHfZ1jLWo",
+        "title": "スイートマジック (스위트 매직)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "Junky (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "v8uHfZ1jLWo",
+        "duration": 216,
+        "sabi": {
+            "start": 54,
+            "end": 89,
+            "title": "후렴구: スイートマジック (스위트 매직)"
+        },
+        "publishedAt": "2025-11-09",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-gnS4fR3H-As",
+        "title": "モエチャッカファイア (차가운상어아가씨)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "弌誠 (3D 라이브)",
+        "type": "live",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "gnS4fR3H-As",
+        "duration": 158,
+        "sabi": {
+            "start": 39,
+            "end": 74,
+            "title": "후렴구: モエチャッカファイア (차가운상어아가씨)"
+        },
+        "publishedAt": "2025-11-07",
+        "mood": "groovy"
     },
     {
         "id": "stel-dxsiVSbpm8k",
@@ -3381,6 +4082,26 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-D0DBLDv_HJM",
+        "title": "JANE DOE",
+        "artist": "하나코 나나",
+        "originalArtist": "체인소맨 OST (Cover)",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "nana"
+        ],
+        "youtubeId": "D0DBLDv_HJM",
+        "duration": 236,
+        "sabi": {
+            "start": 59,
+            "end": 94,
+            "title": "후렴구: JANE DOE"
+        },
+        "publishedAt": "2025-10-15",
+        "mood": "chill"
+    },
+    {
         "id": "stel-c_xvBZNKa9g",
         "title": "オドループ (오도루프)",
         "artist": "하나코 나나",
@@ -3505,7 +4226,7 @@ const DEFAULT_SONGS = [
         "title": "DIVE 2 FIGHT",
         "artist": "아카네 리제",
         "originalArtist": "라이엇 게임즈 2XKO 공식 주제가",
-        "type": "featuring",
+        "type": "ost",
         "gen": "g2",
         "members": [
             "lize"
@@ -3990,7 +4711,7 @@ const DEFAULT_SONGS = [
         "artist": "네네코 마시로 x 강지",
         "originalArtist": "커버 (Cover)",
         "type": "cover",
-        "gen": "g2",
+        "gen": "group",
         "members": [
             "mashiro",
             "kangji"
@@ -4174,8 +4895,8 @@ const DEFAULT_SONGS = [
         "id": "stel-i5ZEIsWt0Fk",
         "title": "Summertime (이터널 리턴 OST)",
         "artist": "하나코 나나",
-        "originalArtist": "caz (이터널 리턴 OST)",
-        "type": "cover",
+        "originalArtist": "이터널 리턴 시즌 8 공식 협업 OST",
+        "type": "ost",
         "gen": "g3",
         "members": [
             "nana"
@@ -4519,8 +5240,8 @@ const DEFAULT_SONGS = [
         "id": "stel-obS6uOy8vGs",
         "title": "룰라라! 룰루랄라!",
         "artist": "유즈하 리코",
-        "originalArtist": "유즈하 리코 (Original)",
-        "type": "original",
+        "originalArtist": "명조: 워더링 웨이브 선약 방송국 EP 2.3 샤콘 공식 OST",
+        "type": "ost",
         "gen": "g3",
         "members": [
             "riko"
@@ -4687,8 +5408,8 @@ const DEFAULT_SONGS = [
         "id": "stel-zVNbcnSQrCU",
         "title": "Unbreakable Sphere (승리의 여신: 니케 OST)",
         "artist": "아오쿠모 린",
-        "originalArtist": "Cosmograph (승리의 여신: 니케 OST)",
-        "type": "cover",
+        "originalArtist": "승리의 여신: 니케 2.5주년 공식 협업 OST",
+        "type": "ost",
         "gen": "g3",
         "members": [
             "rin"
@@ -5170,10 +5891,10 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-lXB628gwlzs",
-        "title": "夢のカーニバル (꿈의 카니발)",
+        "title": "꿈의 카니발",
         "artist": "아오쿠모 린",
-        "originalArtist": "커버 (Cover)",
-        "type": "cover",
+        "originalArtist": "명조: 워더링 웨이브 공식 협업 OST",
+        "type": "ost",
         "gen": "g3",
         "members": [
             "rin"
@@ -5183,7 +5904,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 68,
             "end": 103,
-            "title": "후렴구: 꿈의 카니발 (Grand Feast"
+            "title": "후렴구: 꿈의 카니발"
         },
         "publishedAt": "2025-01-23",
         "mood": "bright"
@@ -5701,10 +6422,10 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-DrZMMirj4zo",
-        "title": "終わらない歌 (끝나지 않는 노래)",
+        "title": "끝나지 않은 노래",
         "artist": "아카네 리제",
-        "originalArtist": "커버 (Cover)",
-        "type": "cover",
+        "originalArtist": "명조: 워더링 웨이브 1.3 EP 공식 협업 OST",
+        "type": "ost",
         "gen": "g2",
         "members": [
             "lize"
@@ -5714,7 +6435,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 88,
             "end": 123,
-            "title": "후렴구: An Unfinished Song ("
+            "title": "후렴구: 끝나지 않은 노래"
         },
         "publishedAt": "2024-10-22",
         "mood": "upbeat"
@@ -6264,6 +6985,26 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-VLOeGwI_xgk",
+        "title": "Frozen Eclipse (Japanese Version)",
+        "artist": "아이리 칸나",
+        "originalArtist": "에픽세븐 (Epic Seven) 공식 OST",
+        "type": "ost",
+        "gen": "g1",
+        "members": [
+            "kanna"
+        ],
+        "youtubeId": "VLOeGwI_xgk",
+        "duration": 215,
+        "sabi": {
+            "start": 53,
+            "end": 88,
+            "title": "후렴구: Frozen Eclipse (Japanese Version)"
+        },
+        "publishedAt": "2024-07-06",
+        "mood": "intense"
+    },
+    {
         "id": "mashiro-dance-robot",
         "title": "ダンスロボットダンス (댄스 로봇 댄스)",
         "artist": "네네코 마시로",
@@ -6773,7 +7514,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-iCCqSFvz9kM",
-        "title": "최종화",
+        "title": "최종화 (Acoustic Ver.)",
         "artist": "아이리 칸나",
         "originalArtist": "오리지널 (Original)",
         "type": "original",
@@ -6786,7 +7527,7 @@ const DEFAULT_SONGS = [
         "sabi": {
             "start": 86,
             "end": 121,
-            "title": "후렴구: 아이리 칸나(Airi Kanna) |"
+            "title": "후렴구: 최종화 (Acoustic Ver.)"
         },
         "publishedAt": "2024-03-03",
         "mood": "upbeat"
@@ -6834,6 +7575,31 @@ const DEFAULT_SONGS = [
             "title": "후렴구: 은하수를 건너 빛나는 우리"
         },
         "publishedAt": "2024-02-24",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-d6MyuSLx4pY",
+        "title": "Starry Way",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "오리지널 (Milky Way Single)",
+        "type": "original",
+        "gen": "group",
+        "members": [
+            "kanna",
+            "yuni",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi"
+        ],
+        "youtubeId": "d6MyuSLx4pY",
+        "duration": 188,
+        "sabi": {
+            "start": 47,
+            "end": 82,
+            "title": "후렴구: Starry Way"
+        },
+        "publishedAt": "2024-02-21",
         "mood": "bright"
     },
     {
@@ -6937,6 +7703,26 @@ const DEFAULT_SONGS = [
         "mood": "upbeat"
     },
     {
+        "id": "stel-8z-2uO9Cg2c",
+        "title": "내꺼 하는 법 (Aiobahn Remix)",
+        "artist": "아야츠노 유니",
+        "originalArtist": "오리지널 (Aiobahn Remix)",
+        "type": "original",
+        "gen": "g1",
+        "members": [
+            "yuni"
+        ],
+        "youtubeId": "8z-2uO9Cg2c",
+        "duration": 148,
+        "sabi": {
+            "start": 37,
+            "end": 72,
+            "title": "후렴구: 내꺼 하는 법 (Aiobahn Remix)"
+        },
+        "publishedAt": "2024-01-31",
+        "mood": "upbeat"
+    },
+    {
         "id": "stel-bdapY46xR7A",
         "title": "ただ君に晴れ (그저 네게 맑아라)",
         "artist": "시라유키 히나",
@@ -6980,8 +7766,8 @@ const DEFAULT_SONGS = [
         "id": "stel-h7l0Ho1Fjkg",
         "title": "Stranger",
         "artist": "아카네 리제",
-        "originalArtist": "커버 (Cover)",
-        "type": "cover",
+        "originalArtist": "오리지널 (Fan Gift Song)",
+        "type": "original",
         "gen": "g2",
         "members": [
             "lize"
@@ -8095,6 +8881,7 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
     };
 
     let t = title.trim();
+    if (t === '여로 (Live Clip)' || t === '최종화 (Acoustic Ver.)' || t === '내꺼 하는 법 (Aiobahn Remix)') return saveCache(t);
     if (/Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(t) || /Where\s*Stars\s*Begin|별이\s*시작되는\s*곳/i.test(rawTitle)) return saveCache('별이 시작되는 곳');
     if (/타상연화|打上花火|쏘아올린\s*불꽃/i.test(t) || /타상연화|打上花火|쏘아올린\s*불꽃/i.test(rawTitle)) return saveCache('打上花火 (타상연화)');
     if (/혁명도중|革命道中/i.test(t) || /혁명도중|革命道中/i.test(rawTitle)) return saveCache('革命道中 (혁명도중)');
@@ -8180,7 +8967,11 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
         '하나 (夏拏)': '하나',
         'HANA': '하나',
         '최종화 (最終花)': '최종화',
-        '최종화 (Acoustic Ver.)': '최종화',
+        '최종화 (Acoustic Ver.)': '최종화 (Acoustic Ver.)',
+        '내꺼 하는 법 (Aiobahn Remix)': '내꺼 하는 법 (Aiobahn Remix)',
+        '여로 (Live Clip)': '여로 (Live Clip)',
+        '끝나지 않은 노래': '끝나지 않은 노래',
+        '꿈의 카니발': '꿈의 카니발',
         '最終花 (최종화)': '최종화',
         'Wish Me Luck [A journey] - WONPIL(DAY6)': '행운을 빌어 줘',
         '「명일방주: 엔드필드」 리노 EP - 미랫빛 라이더 Mirairo Rider': '미랫빛 라이더',
@@ -8280,7 +9071,10 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
 
     const mKorEng = t.match(/^([가-힣\s0-9]+)\s*\([a-zA-Z\s0-9\.\-!]+\)$/);
     if (mKorEng) {
-        return saveCache(mKorEng[1].trim());
+        const engInside = t.match(/\(([a-zA-Z\s0-9\.\-!]+)\)$/);
+        if (!engInside || !/(?:Remix|Acoustic|Ver\.|Version|Live)/i.test(engInside[1])) {
+            return saveCache(mKorEng[1].trim());
+        }
     }
 
     if (t.includes(' - ')) {

@@ -1,6 +1,6 @@
 {
-  "otaVersion": 2026121701,
-  "otaReleaseDate": "2026-12-17",
+  "otaVersion": 2026122201,
+  "otaReleaseDate": "2026-12-22",
   "apkVersionName": "1.13.15",
   "files": [
     "index.html",
@@ -79,15 +79,15 @@
     "nativeRequired": true
   },
   "fileHashes": {
-    "index.html": "01ef33c383378662dafd8decc9e88e39db39a1a51bbd53d179b0d7685acfe993",
+    "index.html": "399360ab4c0e30b53a761c77fc511910f441b65ac8de440b39ff2b3de2c5b77d",
     "assets/css/mobile.css": "37d462b492d1114df4d3a8bccf31ed06cb3d906e0b254bca61a5a192a8e395a8",
-    "assets/js/mobile-app.js": "4c0b71527ee34cc2d8ffa3a5ebe15201c96c91f30a7048a19862f1e482f212f4",
+    "assets/js/mobile-app.js": "d8e07b3a0af5ad3e07f36c795617f05f08b298a8f9e059a7f15077cb3b50d4d7",
     "assets/js/mobile-player.js": "4f3963dd6cfa77d5198d9c2f4f07884d5def0afccf0ef4021577a19155a9edeb",
-    "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
+    "assets/js/songs.js": "8fb50be2fadd72df69e88157f4bf90296caa09b2a9ae56fccf9d0c2d20e8e837",
     "assets/js/storage.js": "4e992ec21d05cf9993943badf28d967de7b46de578552576a146316f59cdfff4",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
-    "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
-    "patchnotes_android.txt": "a1f68accca22ec87cedbc7b8d826de39b9daa8f271eb4d4450c9a1b8c49cbfed",
+    "songs-latest.json": "5534b7cb606e0e3fa34d19bb307f5c6e90a2f3e7d88775bebff8526382714479",
+    "patchnotes_android.txt": "1b753b4266e6bfd15e0c10a5d879c736f7839ec4954c6719cb7c52ce5c582f0a",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
     "assets/icons/members/kanna.png": "84597dcdd8f2465714fc721423efddcce400fbb4b39d8091ea2921ed92f0048a",
@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "4323fba00cd41bc0a64680b066ad7816b291d19e7a6647c3c5f4b19b24e847d5",
+    "index.html": "1d8c65ed3ab50a84b37d95ac7b602d2aeeae3772bbca9600cbd7c921b1a54537",
     "assets/css/style.css": "36e5c7a6c735d94f775559271604190180b570caac08fd66b6f89b84a9ad0c0b",
-    "assets/js/songs.js": "ba31cdba3eee1be4021fdaaab3218adfb975ecd1d4d9008fa704dc2f527e1ad1",
+    "assets/js/songs.js": "8fb50be2fadd72df69e88157f4bf90296caa09b2a9ae56fccf9d0c2d20e8e837",
     "assets/js/storage.js": "3a94eea5d647b89f81c79a1da17e1e9db96d63684501ecb96f1e10734b5cd560",
     "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
-    "assets/js/app.js": "f54976d98095911a06918b1e4dfcce138124e23f0a428b7f4738ddf2b6dc5cf9",
-    "songs-latest.json": "698c842b2e64036a16b5a9a5915d204c523dc8a30dffac04c6f2ab0307427544",
-    "patchnotes_pc.txt": "521a83fa0448b5a59f56f2892b84d94213f39bfbfed63c1e54dc37d4f62324ea",
-    "patchnotes_web.txt": "249a23677df96e74dc5119683a8c5d967cbfbb3fab767ff6d59f24ea81a335d9",
+    "assets/js/app.js": "3f8ff1375644b0362947bfbc60424efc2c92a4766615821229fccde637d39d29",
+    "songs-latest.json": "5534b7cb606e0e3fa34d19bb307f5c6e90a2f3e7d88775bebff8526382714479",
+    "patchnotes_pc.txt": "efd19441c3977d02f0fcc4544baba0e0683fc4700db0c57215d56703cb2437a0",
+    "patchnotes_web.txt": "190f5a07e36916344e9f75165d7b80cd7f3c4bdb1e9418766501435a8b444150",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -146,6 +146,6 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.13.16",
+  "webVersionName": "1.13.17",
   "nativeRequired": true
 }
