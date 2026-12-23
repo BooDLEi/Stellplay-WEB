@@ -211,6 +211,26 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-vPYXOD9Q-Ek",
+        "title": "생명의 꽃",
+        "artist": "아카네 리제",
+        "originalArtist": "아주르 프로밀리아 미나모토 치요 공식 협업 OST",
+        "type": "ost",
+        "gen": "g2",
+        "members": [
+            "lize"
+        ],
+        "youtubeId": "vPYXOD9Q-Ek",
+        "duration": 155,
+        "sabi": {
+            "start": 38,
+            "end": 73,
+            "title": "후렴구: 생명의 꽃"
+        },
+        "publishedAt": "2026-12-22",
+        "mood": "intense"
+    },
+    {
         "id": "stel-y8IsPXkhjwM",
         "title": "Burning Line",
         "artist": "유즈하 리코 × 사키하네 후야",

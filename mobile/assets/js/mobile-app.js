@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.13.17';
-    const CURRENT_OTA_BUILD = 2026122201;
+    const CURRENT_APP_VERSION = '1.13.18';
+    const CURRENT_OTA_BUILD = 2026122301;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;

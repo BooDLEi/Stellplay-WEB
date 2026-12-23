@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.17';
-    const CURRENT_PC_OTA_BUILD = 2026122201;
+    const CURRENT_PC_VERSION = '1.13.18';
+    const CURRENT_PC_OTA_BUILD = 2026122301;
 
     function escapeHtml(str) {
         return String(str ?? '').replace(/[&<>"']/g, (ch) => ({

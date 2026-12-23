@@ -1,8 +1,22 @@
 {
   "success": true,
-  "count": 135,
-  "updatedAt": "2026-12-22T01:25:00+00:00",
+  "count": 136,
+  "updatedAt": "2026-12-23T01:28:00+00:00",
   "tracks": [
+    {
+      "id": "vPYXOD9Q-Ek",
+      "title": "생명의 꽃",
+      "rawTitle": "생명의 꽃 [아주르 프로밀리아 OST / 미나모토 치요]ㅣ아카네 리제(Akane Lize)【COVER】",
+      "duration": 155,
+      "uploader": "아카네 리제 AKANE LIZE",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-12-22",
+      "mood": "intense"
+    },
     {
       "id": "y8IsPXkhjwM",
       "title": "Burning Line",
