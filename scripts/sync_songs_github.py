@@ -9,6 +9,7 @@ import sys
 import os
 import re
 import json
+import hashlib
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -662,18 +663,33 @@ def main():
     output_path = os.path.join(root_dir, 'songs-latest.json')
 
     print(f"Target file: {output_path}")
+    existing_tracks = []
     existing_dates = {}
     if os.path.exists(output_path):
         try:
             with open(output_path, 'r', encoding='utf-8') as f:
                 old_data = json.load(f)
-            for ot in old_data.get('tracks', []):
+            existing_tracks = old_data.get('tracks', []) if isinstance(old_data, dict) else []
+            for ot in existing_tracks:
                 if ot.get('id') and ot.get('publishedAt'):
                     existing_dates[ot['id']] = ot['publishedAt']
         except Exception as e:
             print(f"[Existing Date Load Error] {e}", file=sys.stderr)
+    existing_ids = {ot.get('id') for ot in existing_tracks if ot.get('id')}
+
+    # Also skip tracks that are already curated in DEFAULT_SONGS (assets/js/songs.js)
+    default_yt_ids = set()
+    songs_js_path = os.path.join(root_dir, 'assets', 'js', 'songs.js')
+    if os.path.exists(songs_js_path):
+        try:
+            with open(songs_js_path, 'r', encoding='utf-8') as f:
+                songs_js_txt = f.read()
+            default_yt_ids = set(re.findall(r'"youtubeId"\s*:\s*"([a-zA-Z0-9_-]{11})"', songs_js_txt))
+        except Exception as e:
+            print(f"[DEFAULT_SONGS Load Skip] {e}", file=sys.stderr)
+
     rss_dates = fetch_rss_kst_dates()
-    print(f"Loaded {len(rss_dates)} exact KST dates from YouTube RSS feeds, {len(existing_dates)} existing dates.")
+    print(f"Loaded {len(rss_dates)} exact KST dates from YouTube RSS feeds, {len(existing_tracks)} existing tracks, {len(default_yt_ids)} curated DEFAULT_SONGS.")
     tracks = fetch_tracks(existing_dates=existing_dates, rss_dates=rss_dates)
     print(f"Fetched total {len(tracks)} tracks.")
 
@@ -763,25 +779,55 @@ def main():
                 t['defaultType'] = 'cover'
                 t['publishedAt'] = '2026-10-15'
 
-    top_map = {t['id']: t for t in tracks if t.get('id') in top_order}
-    others = [t for t in tracks if t.get('id') not in top_order]
-    tracks = [top_map[tid] for tid in top_order if tid in top_map] + others
+    newly_discovered = [
+        t for t in tracks
+        if t.get('id') and t['id'] not in existing_ids and t['id'] not in default_yt_ids
+    ]
+
+    if existing_tracks and not newly_discovered:
+        print("No new tracks found; preserving existing songs-latest.json and OTA hashes.")
+        return
+
+    merged_tracks = (newly_discovered + existing_tracks)[:150] if existing_tracks else tracks
 
     payload = {
         'success': True,
-        'count': len(tracks),
+        'count': len(merged_tracks),
         'updatedAt': datetime.now(timezone.utc).isoformat(),
-        'tracks': tracks
+        'tracks': merged_tracks
     }
 
-    with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
+    serialized_bytes = serialized.replace('\r\n', '\n').encode('utf-8')
+    new_sha256 = hashlib.sha256(serialized_bytes).hexdigest()
+
+    with open(output_path, 'wb') as f:
+        f.write(serialized_bytes)
 
     mobile_output_path = os.path.join(root_dir, 'mobile', 'songs-latest.json')
-    with open(mobile_output_path, 'w', encoding='utf-8') as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    with open(mobile_output_path, 'wb') as f:
+        f.write(serialized_bytes)
 
-    print(f"Successfully generated {output_path} and {mobile_output_path} with {len(tracks)} tracks.")
+    # Keep OTA manifest SHA-256 hashes strictly synchronized with songs-latest.json
+    for vrel in ('version.json', os.path.join('mobile', 'version.json')):
+        vpath = os.path.join(root_dir, vrel)
+        if not os.path.exists(vpath):
+            continue
+        try:
+            with open(vpath, 'r', encoding='utf-8') as f:
+                vdata = json.load(f)
+            if isinstance(vdata.get('fileHashes'), dict):
+                vdata['fileHashes']['songs-latest.json'] = new_sha256
+            if isinstance(vdata.get('pcFileHashes'), dict):
+                vdata['pcFileHashes']['songs-latest.json'] = new_sha256
+            vbytes = (json.dumps(vdata, ensure_ascii=False, indent=2)).replace('\r\n', '\n').encode('utf-8')
+            with open(vpath, 'wb') as f:
+                f.write(vbytes)
+            print(f"Updated SHA-256 hash for songs-latest.json in {vrel}: {new_sha256[:12]}...")
+        except Exception as e:
+            print(f"[Manifest Hash Update Error] {vrel}: {e}", file=sys.stderr)
+
+    print(f"Successfully merged {len(newly_discovered)} new track(s); total {len(merged_tracks)} tracks in {output_path} and {mobile_output_path}.")
 
 if __name__ == '__main__':
     main()

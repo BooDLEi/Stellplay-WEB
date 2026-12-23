@@ -1,134 +1,95 @@
 {
   "success": true,
-  "count": 81,
-  "updatedAt": "2026-12-22T09:43:10.187029+00:00",
+  "count": 135,
+  "updatedAt": "2026-12-22T01:25:00+00:00",
   "tracks": [
     {
-      "id": "LmOl01G4DR4",
-      "title": "타상연화",
-      "rawTitle": "타상연화『打上花火』[DAOKO × 요네즈켄시] | 시라유키 히나 x 아오쿠모 린 Cover 스",
-      "duration": 290,
-      "uploader": "시라유키 히나 SHIRAYUKI HINA",
-      "defaultMember": "hina",
+      "id": "y8IsPXkhjwM",
+      "title": "Burning Line",
+      "rawTitle": "Burning Line [이터널리턴 Super Masters OST] l 유즈하 리코(Yuzuha Riko) x 사키하네 후야(Sakihane Huya)",
+      "duration": 234,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "group",
       "members": [
-        "hina",
-        "rin"
+        "riko",
+        "huya"
       ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-21"
+      "defaultType": "ost",
+      "publishedAt": "2026-12-21",
+      "mood": "intense"
     },
     {
-      "id": "3Xf1Wt7Z-RY",
-      "title": "혁명도중",
-      "rawTitle": "혁명도중 [革命道中 / アイナ・ジ・エンド] / 텐코 시부키 (Tenko Shibuki) cover",
-      "duration": 197,
-      "uploader": "텐코 시부키 TENKO SHIBUKI",
-      "defaultMember": "shibuki",
+      "id": "P030aTaTgyY",
+      "title": "APPETITE",
+      "rawTitle": "「APPETITE」『명조: 워더링 웨이브 / 안나 OST』 / 토키노 메리 (Tokino Mary) Cover",
+      "duration": 175,
+      "uploader": "토키노 메리 TOKINO MARY",
+      "defaultMember": "mary",
       "members": [
-        "shibuki"
+        "mary"
       ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-20"
+      "defaultType": "ost",
+      "publishedAt": "2026-12-21",
+      "mood": "upbeat"
     },
     {
-      "id": "EKEts5IShas",
-      "title": "별이 시작되는 곳",
-      "rawTitle": "[STELLIVE] ABYSS - Where Stars Begin",
-      "duration": 207,
+      "id": "FyfWg4CLLJE",
+      "title": "FANFARE!",
+      "rawTitle": "STELLIVE - FANFARE! [Official MV]",
+      "duration": 166,
       "uploader": "스텔라이브 STELLIVE OFFICIAL",
       "defaultMember": "group",
       "members": [
+        "yuni",
+        "huya",
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi",
+        "shibuki",
+        "rin",
+        "nana",
+        "riko",
         "toa",
         "rang",
         "hiyori",
         "mary"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-10-20"
+      "publishedAt": "2026-12-21",
+      "mood": "bright"
     },
     {
-      "id": "VuyZF2VYAfU",
-      "title": "CH4NGE (체인지)",
-      "rawTitle": "CH4NGE [Giga ft. KAF] / Yuzuha Riko cover",
-      "duration": 134,
-      "uploader": "유즈하 리코 YUZUHA RIKO",
-      "defaultMember": "riko",
-      "members": [
-        "riko"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-19"
-    },
-    {
-      "id": "rKQptWhAvO0",
-      "title": "東京テディベア (도쿄 테디베어)",
-      "rawTitle": "도쿄 테디베어 [東京テディベア l Neru] / 토키노 메리 (Tokino Mary) Cover",
-      "duration": 195,
-      "uploader": "토키노 메리 TOKINO MARY",
-      "defaultMember": "mary",
-      "members": [
-        "mary"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-16"
-    },
-    {
-      "id": "ouKcRBeyKbk",
-      "title": "ゆうれいになりたい (유령이 되고싶어)",
-      "rawTitle": "유령이 되고싶어 [ゆうれいになりたい / 유이카] / 하나요 히요리 (Hanayo Hiyori) Cover",
-      "duration": 243,
-      "uploader": "하나요 히요리 HANAYO HIYORI",
-      "defaultMember": "hiyori",
-      "members": [
-        "hiyori"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-16"
-    },
-    {
-      "id": "iAoU1UGPoXc",
-      "title": "호랑풍류가 (나와 호랑이님 OST)",
-      "rawTitle": "호랑풍류가 [나와 호랑이님 OST] / 코가네 랑 (Cogane Rang) Cover",
-      "duration": 253,
-      "uploader": "코가네 랑 COGANE RANG",
-      "defaultMember": "rang",
-      "members": [
-        "rang"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-15"
-    },
-    {
-      "id": "MZNKiadMo3U",
-      "title": "第六感 (제육감)",
-      "rawTitle": "제육감 [第六感 l Reol] / 시즈키 토아(Shizuki Toa) Cover",
-      "duration": 195,
-      "uploader": "시즈키 토아 SHIZUKI TOA",
-      "defaultMember": "toa",
-      "members": [
-        "toa"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-10-15"
-    },
-    {
-      "id": "P030aTaTgyY",
-      "title": "\"APPETITE\" (Wuthering Waves / Anna OST)",
-      "rawTitle": "\"APPETITE\" 『Wuthering Waves / Anna OST』 / Tokino Mary Cover",
-      "duration": 175,
-      "uploader": "토키노 메리 TOKINO MARY",
+      "id": "UwtJiwxKfGU",
+      "title": "Christmas just makes me happy",
+      "rawTitle": "Christmas just makes me happy",
+      "duration": 215,
+      "uploader": "StelLive - Topic",
       "defaultMember": "group",
       "members": [
+        "yuni",
+        "huya",
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi",
+        "shibuki",
         "rin",
+        "nana",
+        "riko",
+        "toa",
+        "rang",
+        "hiyori",
         "mary"
       ],
-      "defaultType": "cover",
-      "publishedAt": "2026-12-21"
+      "defaultType": "original",
+      "publishedAt": "2026-12-21",
+      "mood": "bright"
     },
     {
       "id": "uZELKBLxx5k",
-      "title": "紅蓮華",
-      "rawTitle": "Gurenge [紅蓮華 l LiSA] / Tokino Mary Cover",
+      "title": "紅蓮華 (홍련화)",
+      "rawTitle": "홍련화 [紅蓮華 l LiSA] / 토키노 메리 (Tokino Mary) Cover",
       "duration": 237,
       "uploader": "토키노 메리 TOKINO MARY",
       "defaultMember": "mary",
@@ -136,7 +97,8 @@
         "mary"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "mood": "intense"
     },
     {
       "id": "wdoM12AJtpk",
@@ -149,7 +111,8 @@
         "lize"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-13",
+      "mood": "intense"
     },
     {
       "id": "TCPva25tZg8",
@@ -162,12 +125,13 @@
         "nana"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-12-12"
+      "publishedAt": "2026-12-12",
+      "mood": "chill"
     },
     {
       "id": "FQbUxtR2kuM",
       "title": "ERROR",
-      "rawTitle": "ERROR [ niki ] / Yuzuha Riko cover",
+      "rawTitle": "ERROR [ niki ] / 유즈하 리코 Yuzuha Riko cover",
       "duration": 235,
       "uploader": "유즈하 리코 YUZUHA RIKO",
       "defaultMember": "riko",
@@ -175,7 +139,8 @@
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-30"
+      "publishedAt": "2026-11-30",
+      "mood": "upbeat"
     },
     {
       "id": "2h-xow2kpDs",
@@ -183,13 +148,13 @@
       "rawTitle": "시간의 비, 최종전쟁 [時ノ雨、最終戦争 l Orangestar] / 토키노 메리 (Tokino Mary) Cover",
       "duration": 222,
       "uploader": "토키노 메리 TOKINO MARY",
-      "defaultMember": "group",
+      "defaultMember": "mary",
       "members": [
-        "rang",
         "mary"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-29"
+      "publishedAt": "2026-11-29",
+      "mood": "chill"
     },
     {
       "id": "rFOYNcD51S0",
@@ -202,24 +167,54 @@
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-28"
+      "publishedAt": "2026-11-28",
+      "mood": "groovy"
+    },
+    {
+      "id": "BWNQ5n8ONBk",
+      "title": "별빛 걸음 (Starlight Step)",
+      "rawTitle": "Starlight Step (feat. Shirayuki Hina) - 아주르 프로밀리아 OST",
+      "duration": 210,
+      "uploader": "Azur Promilia - Topic",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-11-27",
+      "mood": "bright"
     },
     {
       "id": "QuPmTX-GcAU",
       "title": "HELP!!",
       "rawTitle": "HELP!! [Kobo Kanaeru] / 시즈키 토아 (Shizuki Toa) Cover",
-      "duration": 189,
+      "duration": 188,
       "uploader": "시즈키 토아 SHIZUKI TOA",
       "defaultMember": "toa",
       "members": [
         "toa"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-22"
+      "publishedAt": "2026-11-22",
+      "mood": "upbeat"
+    },
+    {
+      "id": "lae-GcDKZjo",
+      "title": "자그만 기적 (A Tiny Miracle)",
+      "rawTitle": "[Official Audio] 아야츠노 유니 - 자그만 기적 (A Tiny Miracle) ['호랑이 들어와요 2' OP]",
+      "duration": 81,
+      "uploader": "DanalEntertainment",
+      "defaultMember": "yuni",
+      "members": [
+        "yuni"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-11-20",
+      "mood": "bright"
     },
     {
       "id": "8lD-6Xyq4Lg",
-      "title": "발랄라이카",
+      "title": "발랄라이카 (BALALAIKA)",
       "rawTitle": "발랄라이카 [ BALALAIKA / 9Lana ] / 하나코 나나 COVER",
       "duration": 192,
       "uploader": "하나코 나나 HANAKO NANA",
@@ -228,37 +223,40 @@
         "nana"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-11"
+      "publishedAt": "2026-11-11",
+      "mood": "upbeat"
     },
     {
       "id": "Z5N_XqM9Nl8",
       "title": "BUMPA",
-      "rawTitle": "BUMPA [BIBI] - Neneko Mashiro Cover",
-      "duration": 217,
+      "rawTitle": "BUMPA [비비 (BIBI)] - 네네코 마시로 Cover",
+      "duration": 216,
       "uploader": "네네코 마시로 NENEKO MASHIRO",
       "defaultMember": "mashiro",
       "members": [
         "mashiro"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-08"
+      "publishedAt": "2026-11-08",
+      "mood": "dreamy"
     },
     {
       "id": "TM-uVDKQxhg",
       "title": "Loveit?",
       "rawTitle": "Loveit? [ biz×ZERA feat LOLUET ] / 유즈하 리코 Yuzuha Riko cover",
-      "duration": 156,
+      "duration": 155,
       "uploader": "유즈하 리코 YUZUHA RIKO",
       "defaultMember": "riko",
       "members": [
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-07"
+      "publishedAt": "2026-11-07",
+      "mood": "upbeat"
     },
     {
       "id": "liPEQZJLQh4",
-      "title": "ロストワンの号哭 (로스트원의 호곡)",
+      "title": "로스트원의 호곡 (ロストワンの号哭)",
       "rawTitle": "로스트원의 호곡 [ロストワンの号哭 / Neru]ㅣ아카네 리제(Akane Lize) 【COVER】",
       "duration": 217,
       "uploader": "아카네 리제 AKANE LIZE",
@@ -267,48 +265,245 @@
         "lize"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-11-06"
+      "publishedAt": "2026-11-06",
+      "mood": "upbeat"
     },
     {
       "id": "qNOFi7GzpfM",
-      "title": "ひとしずく×やま△ (괴도 F의 대본 ~사라진 다이아몬드의 수수께끼~)",
+      "title": "괴도 F의 대본 ~사라진 다이아몬드의 수수께끼~ (怪盗Fの台本〜消えたダイヤの謎〜)",
       "rawTitle": "괴도 F의 대본 ~사라진 다이아몬드의 수수께끼~ [ひとしずく×やま△] / 스텔라이브 (STELLIVE) Cover",
       "duration": 246,
       "uploader": "아오쿠모 린 AOKUMO RIN",
-      "defaultMember": "rin",
+      "defaultMember": "group",
       "members": [
-        "rin"
+        "yuni",
+        "huya",
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi",
+        "shibuki",
+        "rin",
+        "nana",
+        "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-10-31"
+      "publishedAt": "2026-10-31",
+      "mood": "upbeat"
+    },
+    {
+      "id": "v2qdpBGHUrE",
+      "title": "オツキミリサイタル (달맞이 리사이틀)",
+      "rawTitle": "IA - オツキミリサイタル 달맞이 리사이틀 / 네네코 마시로 (4K)",
+      "duration": 227,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-10-25",
+      "mood": "bright"
     },
     {
       "id": "SRMTyNLUnZY",
-      "title": "Letters to me [이환 OST / 아카네 린] l 사키하네 후야",
+      "title": "Letters to me",
       "rawTitle": "Letters to me [이환 OST / 아카네 린] l 사키하네 후야(Sakihane Huya) Cover",
       "duration": 250,
       "uploader": "사키하네 후야 SAKIHANE HUYA",
+      "defaultMember": "huya",
+      "members": [
+        "huya"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-10-23",
+      "mood": "emotional"
+    },
+    {
+      "id": "LmOl01G4DR4",
+      "title": "打上花火 (타상연화)",
+      "rawTitle": "타상연화『打上花火』[DAOKO × 요네즈켄시] | 시라유키 히나 x 아오쿠모 린 Cover",
+      "duration": 289,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
       "defaultMember": "group",
       "members": [
-        "huya",
-        "lize",
+        "hina",
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-10-23"
+      "publishedAt": "2026-10-21",
+      "mood": "upbeat"
+    },
+    {
+      "id": "3Xf1Wt7Z-RY",
+      "title": "革命道中 (혁명도중)",
+      "rawTitle": "혁명도중 [革命道中 / アイナ・ジ・エンド] / 텐코 시부키 (Tenko Shibuki) cover",
+      "duration": 197,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-20",
+      "mood": "upbeat"
+    },
+    {
+      "id": "EKEts5IShas",
+      "title": "별이 시작되는 곳",
+      "rawTitle": "[STELLIVE] ABYSS - 별이 시작되는 곳 (Where Stars Begin)",
+      "duration": 207,
+      "uploader": "스텔라이브 StelLive Official",
+      "defaultMember": "group",
+      "members": [
+        "toa",
+        "rang",
+        "hiyori",
+        "mary"
+      ],
+      "defaultType": "original",
+      "publishedAt": "2026-10-20",
+      "mood": "bright"
+    },
+    {
+      "id": "VuyZF2VYAfU",
+      "title": "CH4NGE (체인지)",
+      "rawTitle": "CH4NGE [Giga ft.可不] / 유즈하 리코 Yuzuha Riko cover",
+      "duration": 133,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-19",
+      "mood": "groovy"
+    },
+    {
+      "id": "VjLC811FeTc",
+      "title": "おじゃま虫 (방해쟁이)",
+      "rawTitle": "하츠네 미쿠 - おじゃま虫 방해쟁이 / 네네코 마시로 (4K)",
+      "duration": 225,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-10-18",
+      "mood": "bright"
+    },
+    {
+      "id": "ObfmBcrG6D4",
+      "title": "愛の詩 (사랑의 시)",
+      "rawTitle": "LamazeP - 愛の詩 사랑의 시 / 네네코 마시로 (4K)",
+      "duration": 227,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-10-17",
+      "mood": "dreamy"
+    },
+    {
+      "id": "rKQptWhAvO0",
+      "title": "東京テディベア (도쿄 테디베어)",
+      "rawTitle": "도쿄 테디베어 [東京テ디베어 l Neru] / 토키노 메리 (Tokino Mary) Cover",
+      "duration": 194,
+      "uploader": "토키노 메리 TOKINO MARY",
+      "defaultMember": "mary",
+      "members": [
+        "mary"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-16",
+      "mood": "upbeat"
+    },
+    {
+      "id": "ouKcRBeyKbk",
+      "title": "ゆうれいになりたい (유령이 되고싶어)",
+      "rawTitle": "유령이 되고싶어 [ゆうれいになりたい / 유이카] / 하나요 히요리 (Hanayo Hiyori) Cover",
+      "duration": 243,
+      "uploader": "하나요 히요리 HANAYO HIYORI",
+      "defaultMember": "hiyori",
+      "members": [
+        "hiyori"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-16",
+      "mood": "chill"
+    },
+    {
+      "id": "iAoU1UGPoXc",
+      "title": "호랑풍류가 (나와 호랑이님 OST)",
+      "rawTitle": "호랑풍류가 [나와 호랑이님 OST] / 코가네 랑 (Cogane Rang) Cover",
+      "duration": 253,
+      "uploader": "코가네 랑 COGANE RANG",
+      "defaultMember": "rang",
+      "members": [
+        "rang"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-15",
+      "mood": "bright"
+    },
+    {
+      "id": "MZNKiadMo3U",
+      "title": "第六感 (제육감)",
+      "rawTitle": "제육감 [第六感 l Reol] / 시즈키 토아(Shizuki Toa) Cover",
+      "duration": 195,
+      "uploader": "시즈키 토아 SHIZUKI TOA",
+      "defaultMember": "toa",
+      "members": [
+        "toa"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-15",
+      "mood": "upbeat"
     },
     {
       "id": "JLM7z8afU4s",
       "title": "ア・プリオリ (아 프리오리)",
       "rawTitle": "아 프리오리 (Mrs. GREEN APPLE 「ア・プリオリ」) / 아오쿠모 린(Aokumo Rin) Cover",
-      "duration": 207,
+      "duration": 206,
       "uploader": "아오쿠모 린 AOKUMO RIN",
       "defaultMember": "rin",
       "members": [
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "mood": "upbeat"
+    },
+    {
+      "id": "fXoGiuE6e-I",
+      "title": "Loop in June (명조:워더링 웨이브 OST)",
+      "rawTitle": "명조:워더링 웨이브 OST - Loop in June『솔라리스: 별을 쫓아서 Season 2』| 시라유키 히나",
+      "duration": 220,
+      "uploader": "시라유키 히나",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-10-11",
+      "mood": "bright"
+    },
+    {
+      "id": "bmFg-paLaMI",
+      "title": "ブレインロット (브레인 롯)",
+      "rawTitle": "브레인 롯 (도쿄 마나카) | 불러보았다 (나나 드라이브)",
+      "duration": 125,
+      "uploader": "하나코 나나",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-10-11",
+      "mood": "cute"
     },
     {
       "id": "kNzGpNEdBqw",
@@ -321,7 +516,8 @@
         "yuni"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-10-09"
+      "publishedAt": "2026-10-09",
+      "mood": "cute"
     },
     {
       "id": "Qi_JLmXBFFo",
@@ -334,7 +530,22 @@
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-30"
+      "publishedAt": "2026-09-30",
+      "mood": "chill"
+    },
+    {
+      "id": "OlJ-7k9Trm0",
+      "title": "Confrontation (지킬 앤 하이드 OST)",
+      "rawTitle": "마시로 - Confrontation 방구석 뮤지컬 [ 지킬 앤 하이드 ] (4k)",
+      "duration": 224,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-27",
+      "mood": "upbeat"
     },
     {
       "id": "Qngf5HNfl6Q",
@@ -348,20 +559,135 @@
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-27"
+      "publishedAt": "2026-09-27",
+      "mood": "chill"
+    },
+    {
+      "id": "Da77IyHlwao",
+      "title": "웃는남자 (뮤지컬 웃는남자 OST)",
+      "rawTitle": "마시로 - 웃는남자 방구석 뮤지컬 [ 웃는남자 ] (4k)",
+      "duration": 221,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-26",
+      "mood": "chill"
     },
     {
       "id": "FzefgoF26Ac",
       "title": "여우의 별자리 (명조:워더링 웨이브 OST)",
       "rawTitle": "여우의 별자리 「심월과 달의 노래」 (『명조워더링 웨이브』 OST)ㅣ아카네 리제(Akane Lize) 【COVER】",
-      "duration": 219,
+      "duration": 218,
       "uploader": "아카네 리제 AKANE LIZE",
       "defaultMember": "lize",
       "members": [
         "lize"
       ],
+      "defaultType": "ost",
+      "publishedAt": "2026-09-26",
+      "mood": "chill"
+    },
+    {
+      "id": "j_RAn7yvq_0",
+      "title": "Alive 2 (지킬 앤 하이드 OST)",
+      "rawTitle": "마시로 -  Alive 2  방구석 뮤지컬 [ 지킬 앤 하이드 ] (4k)",
+      "duration": 102,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-25",
+      "mood": "upbeat"
+    },
+    {
+      "id": "F7kdEX0VRss",
+      "title": "Dance The Night Away",
+      "rawTitle": "[4K] Dance The Night Away - TWICE(트와이스) / 하나코 나나 3D Cover",
+      "duration": 186,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-25",
+      "mood": "groovy"
+    },
+    {
+      "id": "jHc5yW6iOPk",
+      "title": "Land of Lola (킹키부츠 OST)",
+      "rawTitle": "마시로 - Land of Lola 방구석 뮤지컬 [ 킹키부츠 ] (4k)",
+      "duration": 215,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-24",
+      "mood": "upbeat"
+    },
+    {
+      "id": "y-rdBQSrzSs",
+      "title": "Dynamite",
+      "rawTitle": "[4K] Dynamite - BTS(방탄소년단) / 하나코 나나 3D Cover",
+      "duration": 200,
+      "uploader": "하나코 나나",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-21",
+      "mood": "groovy"
+    },
+    {
+      "id": "JsnnXkxNGQU",
+      "title": "ビバハピ (비바해피)",
+      "rawTitle": "비바해피 [ビバハピ / Mitchie M] l 에버리스 (EVERYS) Cover",
+      "duration": 210,
+      "uploader": "스텔라이브 StelLive Official",
+      "defaultMember": "group",
+      "members": [
+        "huya",
+        "yuni"
+      ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-26"
+      "publishedAt": "2026-09-20",
+      "mood": "cute"
+    },
+    {
+      "id": "qv_VVUJOt0M",
+      "title": "까탈레나",
+      "rawTitle": "[4K] Catallena - Orange Caramel / Hanako Nana 3D Cover",
+      "duration": 197,
+      "uploader": "하나코 나나",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-17",
+      "mood": "cute"
+    },
+    {
+      "id": "npwilOOckxY",
+      "title": "キミに100パーセント (너에게 100퍼센트)",
+      "rawTitle": "[4K] 100% for You / Hanako Nana 3D Cover",
+      "duration": 206,
+      "uploader": "하나코 나나",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-14",
+      "mood": "bright"
     },
     {
       "id": "blFr5w6o2jQ",
@@ -374,7 +700,8 @@
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-13"
+      "publishedAt": "2026-09-13",
+      "mood": "bright"
     },
     {
       "id": "Zetk77I6_s8",
@@ -384,29 +711,87 @@
       "uploader": "하나코 나나 HANAKO NANA",
       "defaultMember": "group",
       "members": [
-        "huya",
-        "nana"
+        "nana",
+        "huya"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-12"
+      "publishedAt": "2026-09-12",
+      "mood": "bright"
+    },
+    {
+      "id": "WpdA5SeBras",
+      "title": "LAST STARDUST",
+      "rawTitle": "[4K] LAST STARDUST - Aimer / 하나코 나나 3D Cover",
+      "duration": 317,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-10",
+      "mood": "intense"
     },
     {
       "id": "uBtFoUXR9Qc",
       "title": "千鳥 (물떼새)",
       "rawTitle": "Plover [Yorushika - Chidori] | Arahashi Tabi Cover",
-      "duration": 255,
+      "duration": 216,
       "uploader": "아라하시 타비 ARAHASHI TABI",
       "defaultMember": "tabi",
       "members": [
         "tabi"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-07"
+      "publishedAt": "2026-09-07",
+      "mood": "chill"
+    },
+    {
+      "id": "Rkd03AguDJ4",
+      "title": "飛行艇 (비행정)",
+      "rawTitle": "飛行艇 (비행정)",
+      "duration": 314,
+      "uploader": "하나코 나나",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-09-07",
+      "mood": "upbeat"
+    },
+    {
+      "id": "LcGrXP-xfHY",
+      "title": "SYNC 100%",
+      "rawTitle": "SYNC 100%",
+      "duration": 184,
+      "uploader": "PLATiNA :: LAB / Mayo (feat. 아카네 리제)",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-09-04",
+      "mood": "bright"
+    },
+    {
+      "id": "yuxa6o1_scc",
+      "title": "ライラック (라일락)",
+      "rawTitle": "Lilac - Mrs. GREEN APPLE / Yuzuha Riko cover",
+      "duration": 212,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-09-02",
+      "mood": "upbeat"
     },
     {
       "id": "zQp6ZZAT6ew",
       "title": "もしもし？ (모시모시?)",
-      "rawTitle": "mosi mosi? (楽音 / 사사네) / 텐코 시부키(Tenko Shibuki) cover",
+      "rawTitle": "mosi mosi? (楽音 / 사사네)  / 텐코 시부키(Tenko Shibuki) cover",
       "duration": 164,
       "uploader": "텐코 시부키 TENKO SHIBUKI",
       "defaultMember": "shibuki",
@@ -414,34 +799,22 @@
         "shibuki"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-02"
-    },
-    {
-      "id": "yuxa6o1_scc",
-      "title": "ライラック (라일락)",
-      "rawTitle": "Lilac - Mrs. GREEN APPLE / Yuzuha Riko cover",
-      "duration": 294,
-      "uploader": "유즈하 리코 YUZUHA RIKO",
-      "defaultMember": "riko",
-      "members": [
-        "riko"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-09-02"
+      "publishedAt": "2026-09-02",
+      "mood": "groovy"
     },
     {
       "id": "ekINzN4PQmo",
       "title": "아틀란티스 소녀",
       "rawTitle": "Atlantis Princess | Shirayuki Hina Cover",
-      "duration": 212,
+      "duration": 234,
       "uploader": "시라유키 히나 SHIRAYUKI HINA",
-      "defaultMember": "group",
+      "defaultMember": "hina",
       "members": [
-        "hina",
-        "rin"
+        "hina"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-01"
+      "publishedAt": "2026-09-01",
+      "mood": "chill"
     },
     {
       "id": "SiBzI2htX2o",
@@ -449,26 +822,27 @@
       "rawTitle": "구르는 바위, 네게 아침이 내린다 [결속밴드 / 転がる岩、君に朝が降る] - 네네코 마시로 Cover",
       "duration": 274,
       "uploader": "네네코 마시로 NENEKO MASHIRO",
-      "defaultMember": "group",
+      "defaultMember": "mashiro",
       "members": [
-        "mashiro",
-        "rin"
+        "mashiro"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-09-01"
+      "publishedAt": "2026-09-01",
+      "mood": "upbeat"
     },
     {
       "id": "nwqIoe_3zbE",
       "title": "High Hopes",
       "rawTitle": "High Hopes - Panic! At The Disco | Arahashi Tabi Cover",
-      "duration": 192,
+      "duration": 194,
       "uploader": "아라하시 타비 ARAHASHI TABI",
       "defaultMember": "tabi",
       "members": [
         "tabi"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-31"
+      "publishedAt": "2026-08-31",
+      "mood": "upbeat"
     },
     {
       "id": "8shKFjkHabo",
@@ -481,13 +855,14 @@
         "huya"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-31"
+      "publishedAt": "2026-08-31",
+      "mood": "chill"
     },
     {
       "id": "2qEGFmXROQ4",
-      "title": "はいよろこんで (콧치노 켄토 - 네, 기꺼이)",
+      "title": "はいよろこんで (네, 기꺼이)",
       "rawTitle": "콧치노 켄토 - 네, 기꺼이 [はいよろこんで / こっちのけんと]ㅣ네네코 마시로 x 텐코 시부키 Cover",
-      "duration": 164,
+      "duration": 182,
       "uploader": "네네코 마시로 NENEKO MASHIRO",
       "defaultMember": "group",
       "members": [
@@ -495,7 +870,22 @@
         "shibuki"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-29"
+      "publishedAt": "2026-08-29",
+      "mood": "cute"
+    },
+    {
+      "id": "rRMDL8lcSOY",
+      "title": "かくれんぼ (숨바꼭질)",
+      "rawTitle": "かくれんぼ (숨바꼭질)",
+      "duration": 308,
+      "uploader": "유즈하 리코",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-08-22",
+      "mood": "chill"
     },
     {
       "id": "YXIz7U42pgk",
@@ -508,7 +898,24 @@
         "nana"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-16"
+      "publishedAt": "2026-08-16",
+      "mood": "upbeat"
+    },
+    {
+      "id": "xhBUCzzfcw8",
+      "title": "君じゃなきゃダメみたい (네가 아니면 안 될 것 같아)",
+      "rawTitle": "君じゃなきゃダメみたい (네가 아니면 안 될 것 같아)",
+      "duration": 234,
+      "uploader": "유즈하 리코 × 텐코 시부키 × 하나코 나나",
+      "defaultMember": "group",
+      "members": [
+        "riko",
+        "shibuki",
+        "nana"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-08-11",
+      "mood": "bright"
     },
     {
       "id": "9S3if_u5n_Q",
@@ -521,7 +928,8 @@
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-11"
+      "publishedAt": "2026-08-11",
+      "mood": "chill"
     },
     {
       "id": "wu2a0AeQOCc",
@@ -533,12 +941,13 @@
       "members": [
         "lize"
       ],
-      "defaultType": "cover",
-      "publishedAt": "2026-08-10"
+      "defaultType": "ost",
+      "publishedAt": "2026-08-10",
+      "mood": "upbeat"
     },
     {
       "id": "gkmnG2pWzys",
-      "title": "喜劇 (희극 (Comedy))",
+      "title": "喜劇 (희극)",
       "rawTitle": "희극 (Comedy) [喜劇 / 호시노 겐] / 하나코 나나 COVER",
       "duration": 232,
       "uploader": "하나코 나나 HANAKO NANA",
@@ -547,13 +956,28 @@
         "nana"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-08-07"
+      "publishedAt": "2026-08-07",
+      "mood": "chill"
+    },
+    {
+      "id": "SeDPbIKzmmI",
+      "title": "ヒロイン育成計画 (히로인 육성계획)",
+      "rawTitle": "ヒロイン育成計画 (히로인 육성계획)",
+      "duration": 229,
+      "uploader": "유즈하 리코",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-08-04",
+      "mood": "chill"
     },
     {
       "id": "MhdJaaEhiHc",
       "title": "われら！ゴミ分別隊 (우리! 쓰레기 분리수거단)",
       "rawTitle": "We! The Waste Sorting Squad (Warera! Gomi Bunbetsudan) - Aokumo Rin x Yuzuha Riko Cover",
-      "duration": 138,
+      "duration": 194,
       "uploader": "유즈하 리코 YUZUHA RIKO",
       "defaultMember": "group",
       "members": [
@@ -561,11 +985,111 @@
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-07-31"
+      "publishedAt": "2026-07-31",
+      "mood": "groovy"
+    },
+    {
+      "id": "_g29-2fUPSA",
+      "title": "ポッピンキャンディ☆フィーバー! (팝핀 캔디☆피버!)",
+      "rawTitle": "ポッピンキャンディ☆フィーバー! (팝핀 캔디☆피버!)",
+      "duration": 213,
+      "uploader": "아오쿠모 린 x 유즈하 리코",
+      "defaultMember": "group",
+      "members": [
+        "rin",
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-07-28",
+      "mood": "cute"
+    },
+    {
+      "id": "ZYSQLv_L26Y",
+      "title": "Maid My Way",
+      "rawTitle": "아오쿠모 린(Aokumo Rin) | 'Maid My Way'",
+      "duration": 202,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "original",
+      "publishedAt": "2026-07-27",
+      "mood": "cute"
+    },
+    {
+      "id": "jvZRK7W7S9Y",
+      "title": "Hush Trap",
+      "rawTitle": "Hanako Nana | 'Hush Trap'",
+      "duration": 198,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "original",
+      "publishedAt": "2026-07-26",
+      "mood": "groovy"
+    },
+    {
+      "id": "nsZmnwC9ukE",
+      "title": "Berry Verry Strawberry",
+      "rawTitle": "Tenko Shibuki | Berry Verry Strawberry",
+      "duration": 210,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "original",
+      "publishedAt": "2026-07-25",
+      "mood": "cute"
+    },
+    {
+      "id": "P_oxx3_VpIY",
+      "title": "악당주의보",
+      "rawTitle": "Yuzuha Riko | 'Villain Alert'",
+      "duration": 208,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "original",
+      "publishedAt": "2026-07-24",
+      "mood": "bright"
+    },
+    {
+      "id": "Akx45HCYgf0",
+      "title": "セカイ (세카이)",
+      "rawTitle": "セカイ (세카이)",
+      "duration": 262,
+      "uploader": "유즈하 리코",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-07-21",
+      "mood": "bright"
+    },
+    {
+      "id": "CokAlegAnsM",
+      "title": "恋はまるで (사랑은 마치)",
+      "rawTitle": "恋はまるで (사랑은 마치)",
+      "duration": 139,
+      "uploader": "유즈하 리코",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-07-19",
+      "mood": "bright"
     },
     {
       "id": "dhudKbeIMJg",
-      "title": "サマータイムレコード (서머타임레코드)",
+      "title": "サマータイムレコード (서머타임 레코드)",
       "rawTitle": "서머타임레코드 [サマータイムレコード / じん] / 유즈하 리코 (Yuzuha Riko) cover",
       "duration": 276,
       "uploader": "유즈하 리코 YUZUHA RIKO",
@@ -574,50 +1098,54 @@
         "riko"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-07-15"
+      "publishedAt": "2026-07-15",
+      "mood": "bright"
     },
     {
       "id": "VITNdv2ZywY",
       "title": "Booo!",
       "rawTitle": "Booo! - TOKOTOKO l 사키하네 후야(Sakihane Huya) Cover",
-      "duration": 176,
+      "duration": 204,
       "uploader": "사키하네 후야 SAKIHANE HUYA",
       "defaultMember": "huya",
       "members": [
         "huya"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-07-07"
+      "publishedAt": "2026-07-07",
+      "mood": "cute"
     },
     {
       "id": "3Y7Ek6YSGPE",
       "title": "青緑 (청록)",
       "rawTitle": "Blue-Green [Blue Rock] - it's | Akane Lize 【COVER】",
-      "duration": 207,
+      "duration": 234,
       "uploader": "아카네 리제 AKANE LIZE",
       "defaultMember": "lize",
       "members": [
         "lize"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-07-04"
+      "publishedAt": "2026-07-04",
+      "mood": "upbeat"
     },
     {
       "id": "AH8sMk7otKU",
-      "title": "拝啓、少年よ",
+      "title": "拝啓、少年よ (삼가 아룁니다, 소년이여)",
       "rawTitle": "Dear Boy (拝啓、少年よ / Hump Back) / Tenko Shibuki cover",
-      "duration": 189,
+      "duration": 184,
       "uploader": "텐코 시부키 TENKO SHIBUKI",
       "defaultMember": "shibuki",
       "members": [
         "shibuki"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-06-29"
+      "publishedAt": "2026-06-29",
+      "mood": "groovy"
     },
     {
       "id": "y1nUYj_D1Es",
-      "title": "ヨルシカ (물떼새)",
+      "title": "千鳥 (물떼새)",
       "rawTitle": "물떼새(ヨルシカ - 千鳥) / 아오쿠모 린(Aokumo Rin) Cover",
       "duration": 252,
       "uploader": "아오쿠모 린 AOKUMO RIN",
@@ -626,7 +1154,42 @@
         "rin"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-06-28"
+      "publishedAt": "2026-06-28",
+      "mood": "chill"
+    },
+    {
+      "id": "_BrWJ31tzYs",
+      "title": "BLACKHOLE",
+      "rawTitle": "[4K] BLACKHOLE - IVE / 유니버스 (Universe) Cover",
+      "duration": 234,
+      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "defaultMember": "group",
+      "members": [
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-25",
+      "mood": "upbeat"
+    },
+    {
+      "id": "imggwZXeePQ",
+      "title": "学園天国 (학원천국)",
+      "rawTitle": "[4K] 학원천국 - フィンガー5 / 유니버스 (Universe) Cover",
+      "duration": 165,
+      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "defaultMember": "group",
+      "members": [
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-24",
+      "mood": "upbeat"
     },
     {
       "id": "_pTBkDP1TE0",
@@ -639,426 +1202,775 @@
         "nana"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-06-22"
+      "publishedAt": "2026-06-22",
+      "mood": "bright"
     },
     {
       "id": "39_zaFVluAw",
       "title": "夜もすがら君想ふ (밤새도록 널 생각해)",
       "rawTitle": "밤새도록 널 생각해[夜もすがら君想ふ] - TOKOTOKOㅣ아라하시 타비 Cover",
-      "duration": 241,
+      "duration": 238,
       "uploader": "아라하시 타비 ARAHASHI TABI",
       "defaultMember": "tabi",
       "members": [
         "tabi"
       ],
       "defaultType": "cover",
-      "publishedAt": "2026-06-20"
+      "publishedAt": "2026-06-20",
+      "mood": "groovy"
     },
     {
-      "id": "4nVjnxK4j0c",
-      "title": "행운을 빌어 줘",
-      "rawTitle": "Wish Me Luck [A journey] - WONPIL(DAY6) | Allahashi Tabi Cover",
-      "duration": 211,
-      "uploader": "아라하시 타비 ARAHASHI TABI",
-      "defaultMember": "tabi",
-      "members": [
-        "tabi"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-06-11"
-    },
-    {
-      "id": "FyfWg4CLLJE",
-      "title": "FANFARE!",
-      "rawTitle": "STELLIVE - FANFARE! [Official MV]",
-      "duration": 167,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "group"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "UwtJiwxKfGU",
-      "title": "Christmas just makes me happy",
-      "rawTitle": "Christmas just makes me happy",
-      "duration": 216,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "group"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "ZYSQLv_L26Y",
-      "title": "Maid My Way",
-      "rawTitle": "아오쿠모 린(Aokumo Rin) | 'Maid My Way'",
-      "duration": 200,
-      "uploader": "아오쿠모 린 AOKUMO RIN",
-      "defaultMember": "rin",
-      "members": [
-        "rin"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2026-07-27"
-    },
-    {
-      "id": "jvZRK7W7S9Y",
-      "title": "Hush Trap",
-      "rawTitle": "Hanako Nana | 'Hush Trap'",
-      "duration": 201,
-      "uploader": "하나코 나나 HANAKO NANA",
-      "defaultMember": "nana",
-      "members": [
-        "nana"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2026-07-26"
-    },
-    {
-      "id": "nsZmnwC9ukE",
-      "title": "Berry Verry Strawberry",
-      "rawTitle": "Tenko Shibuki | Berry Verry Strawberry",
-      "duration": 186,
+      "id": "2Vbktv5zLgc",
+      "title": "ホシアイ (호시아이)",
+      "rawTitle": "[4K] 호시아이(ホシアイ) / 텐코 시부키 3D Live Cover",
+      "duration": 285,
       "uploader": "텐코 시부키 TENKO SHIBUKI",
       "defaultMember": "shibuki",
       "members": [
         "shibuki"
       ],
-      "defaultType": "original",
-      "publishedAt": "2026-07-25"
-    },
-    {
-      "id": "P_oxx3_VpIY",
-      "title": "악당주의보",
-      "rawTitle": "Yuzuha Riko | 'Villain Alert'",
-      "duration": 187,
-      "uploader": "유즈하 리코 YUZUHA RIKO",
-      "defaultMember": "riko",
-      "members": [
-        "riko"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2026-07-24"
+      "defaultType": "live",
+      "publishedAt": "2026-06-13",
+      "mood": "chill"
     },
     {
       "id": "yiprl7-dU04",
       "title": "마음악보",
       "rawTitle": "스텔라이브 (STELLIVE) Universe | '마음악보'",
-      "duration": 225,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "duration": 230,
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
-        "group"
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-06-11"
+      "publishedAt": "2026-06-11",
+      "mood": "chill"
+    },
+    {
+      "id": "4nVjnxK4j0c",
+      "title": "행운을 빌어 줘",
+      "rawTitle": "Wish Me Luck [A journey] - WONPIL(DAY6) | Allahashi Tabi Cover",
+      "duration": 242,
+      "uploader": "아라하시 타비 ARAHASHI TABI",
+      "defaultMember": "tabi",
+      "members": [
+        "tabi"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-06-11",
+      "mood": "groovy"
+    },
+    {
+      "id": "_t4OxKtCHrg",
+      "title": "舞台に立って (무대에 서서)",
+      "rawTitle": "Standing on the Stage - YOASOBI | Akane Lize 【COVER】",
+      "duration": 211,
+      "uploader": "아카네 리제 AKANE LIZE",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-06-11",
+      "mood": "upbeat"
+    },
+    {
+      "id": "VTTQJNcmlD0",
+      "title": "またあした (내일 또 보자)",
+      "rawTitle": "내일 또 보자(またあした) - ふわりP | 시라유키 히나 Cover",
+      "duration": 333,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-06-10",
+      "mood": "chill"
+    },
+    {
+      "id": "f7uaxrWNIdE",
+      "title": "妄想アスパルテーム (망상 아스파탐)",
+      "rawTitle": "Delusional Aspartame | Nenko Mashiro Cover",
+      "duration": 150,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-06-10",
+      "mood": "cute"
+    },
+    {
+      "id": "zxVe7IxFbgU",
+      "title": "START",
+      "rawTitle": "START",
+      "duration": 222,
+      "uploader": "텐코 시부키",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-09",
+      "mood": "groovy"
+    },
+    {
+      "id": "pgxzbTzvYdY",
+      "title": "完全感覚Dreamer (완전감각 Dreamer)",
+      "rawTitle": "完全感覚Dreamer (완전감각 Dreamer)",
+      "duration": 252,
+      "uploader": "아오쿠모 린",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-07",
+      "mood": "upbeat"
+    },
+    {
+      "id": "tZQOhC9Ktas",
+      "title": "POP/STARS",
+      "rawTitle": "[4K] POP/STARS / Nerissa Ravencroft(네리사 레이븐크로프트) x 아오쿠모 린(Aokumo Rin) Cover",
+      "duration": 196,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-06",
+      "mood": "groovy"
+    },
+    {
+      "id": "So0ba8NuUq0",
+      "title": "神のまにまに (신의 뜻대로)",
+      "rawTitle": "[4K] 신의 뜻대로 [ 神のまにまにㅣれるりり] / 텐코 시부키 x 아오쿠모 린 x 하나코 나나 x 유즈하 리코 3D Live Cover",
+      "duration": 259,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "group",
+      "members": [
+        "shibuki",
+        "rin",
+        "nana",
+        "riko"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-05",
+      "mood": "bright"
+    },
+    {
+      "id": "aACJnJRuCLs",
+      "title": "かわいいだけじゃだめですか？ (귀엽기만 하면 안 되나요?)",
+      "rawTitle": "[4K] 귀엽기만 하면 안 되나요? (かわいいだけじゃだめですか？) / 아야츠노 유니 X 시라유키 히나 X 아오쿠모 린 Cover",
+      "duration": 256,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "group",
+      "members": [
+        "yuni",
+        "hina",
+        "rin"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-04",
+      "mood": "bright"
+    },
+    {
+      "id": "GhHcaH6bAHQ",
+      "title": "エゴロック (에고 록)",
+      "rawTitle": "エゴロック (에고 록)",
+      "duration": 174,
+      "uploader": "아야츠노 유니 & 아오쿠모 린",
+      "defaultMember": "group",
+      "members": [
+        "rin",
+        "yuni"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-03",
+      "mood": "upbeat"
+    },
+    {
+      "id": "BXAuMEpIJjw",
+      "title": "雑魚 (잡어)",
+      "rawTitle": "[4K] 잡어 [ 雑魚 (feat.亞北ネル) ] / 텐코 시부키 x 네네코 마시로 3D Live Cover",
+      "duration": 215,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "group",
+      "members": [
+        "shibuki",
+        "mashiro"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-03",
+      "mood": "upbeat"
+    },
+    {
+      "id": "Rn7Vns5RJIk",
+      "title": "ねぇねぇねぇ。 (있잖아 있잖아 있잖아.)",
+      "rawTitle": "[4K] 있잖아 있잖아 있잖아. (ねぇねぇねぇ。) / 시라유키 히나 x 아오쿠모 린 Cover",
+      "duration": 215,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "group",
+      "members": [
+        "hina",
+        "rin"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-06-01",
+      "mood": "upbeat"
+    },
+    {
+      "id": "52c6CGaZBD8",
+      "title": "ダンスロボットダンス (댄스 로봇 댄스)",
+      "rawTitle": "[4K] 댄스 로봇 댄스 (ダンスロボットダンス) / 아오쿠모 린(Aokumo Rin) Cover",
+      "duration": 197,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-05-31",
+      "mood": "upbeat"
+    },
+    {
+      "id": "L_QZzYfB9Ro",
+      "title": "여우비",
+      "rawTitle": "[4K] 여우비 / 텐코 시부키 3D Live Cover",
+      "duration": 247,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-05-29",
+      "mood": "chill"
+    },
+    {
+      "id": "xKA5wKYMFhM",
+      "title": "デビルじゃないもん (악마가 아닌걸)",
+      "rawTitle": "악마가 아닌걸 [DECO*27 x ピノキオピー] / 유즈하 리코 Yuzuha Riko x 네네코 마시로 Neneko Mashiro Cover",
+      "duration": 204,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "group",
+      "members": [
+        "mashiro",
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-28",
+      "mood": "cute"
+    },
+    {
+      "id": "yRKJ5-vcMUI",
+      "title": "春愁 (춘수)",
+      "rawTitle": "Mrs. GREEN APPLE - 춘수(春愁) | 시라유키 히나 Cover",
+      "duration": 186,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-27",
+      "mood": "chill"
+    },
+    {
+      "id": "MiDetUXu1hw",
+      "title": "かくれんぼ (숨바꼭질)",
+      "rawTitle": "[4K] 숨바꼭질 [ かくれんぼㅣAliA ] / 텐코 시부키 3D Live Cover",
+      "duration": 306,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-05-27",
+      "mood": "chill"
+    },
+    {
+      "id": "SUJm8SX87DY",
+      "title": "drivers license",
+      "rawTitle": "drivers license - Olivia Rodrigo / Hanako Nana COVER",
+      "duration": 245,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-24",
+      "mood": "chill"
+    },
+    {
+      "id": "L-pn_xrqQkQ",
+      "title": "Hollowness",
+      "rawTitle": "Hollowness - 「 美波」ㅣAkane Lize 【COVER】",
+      "duration": 321,
+      "uploader": "아카네 리제 AKANE LIZE",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-23",
+      "mood": "upbeat"
+    },
+    {
+      "id": "4-m0OyXFbQ4",
+      "title": "メルト (멜트)",
+      "rawTitle": "[4K] Melt (メルト/supercell ) / 시라유키 히나 3D Live Cover",
+      "duration": 265,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-05-22",
+      "mood": "bright"
+    },
+    {
+      "id": "bRa_zAaaCCE",
+      "title": "おねがいダーリン (부탁해 달링)",
+      "rawTitle": "Onegai Darling \"Onegai Darling\" (ONE - Nanahoshi Orchestra) - Ayatsuno Yuni Cover",
+      "duration": 195,
+      "uploader": "아야츠노 유니 AYATSUNO YUNI",
+      "defaultMember": "group",
+      "members": [
+        "yuni",
+        "nana"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-21",
+      "mood": "cute"
     },
     {
       "id": "XR81lQrRceg",
       "title": "유성우",
       "rawTitle": "스텔라이브 (StelLive) Cliché | '유성우'",
-      "duration": 210,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "duration": 216,
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
-        "group"
+        "shibuki",
+        "rin",
+        "nana",
+        "riko"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-05-19"
+      "publishedAt": "2026-05-19",
+      "mood": "bright"
+    },
+    {
+      "id": "xwuVYaJYERo",
+      "title": "わたしに花束 (나에게 꽃다발)",
+      "rawTitle": "나에게 꽃다발 [わたしに花束 - Ado] / 텐코 시부키(Tenko Shibuki) cover",
+      "duration": 228,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-18",
+      "mood": "groovy"
+    },
+    {
+      "id": "NGyCzUHjorI",
+      "title": "불꽃",
+      "rawTitle": "불꽃",
+      "duration": 175,
+      "uploader": "아오쿠모 린 & 하나코 나나",
+      "defaultMember": "group",
+      "members": [
+        "rin",
+        "nana"
+      ],
+      "defaultType": "ost",
+      "publishedAt": "2026-05-13",
+      "mood": "upbeat"
+    },
+    {
+      "id": "KmH0RhhenzE",
+      "title": "deja vu",
+      "rawTitle": "Deja vu (Olivia Rodrigo) | I Covered [Nana Drive]",
+      "duration": 218,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-10",
+      "mood": "bright"
     },
     {
       "id": "tD9N1BhSrCI",
       "title": "별을 쫓던 빛에게",
       "rawTitle": "To You, My Light",
       "duration": 221,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
         "group"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-05-08"
+      "publishedAt": "2026-05-08",
+      "mood": "bright"
     },
     {
       "id": "v094-E3Pmtk",
       "title": "STAR TRAIL",
       "rawTitle": "스텔라이브 (StelLive) I 'STAR TRAIL (스타트레일)'",
       "duration": 236,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
         "group"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-05-08"
+      "publishedAt": "2026-05-08",
+      "mood": "bright"
+    },
+    {
+      "id": "6mVByQMyxdY",
+      "title": "추억의 투니버스 메들리",
+      "rawTitle": "추억의 투니버스 메들리",
+      "duration": 1234,
+      "uploader": "스텔라이브 (STELLIVE)",
+      "defaultMember": "group",
+      "members": [
+        "group",
+        "kanna",
+        "yuni",
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-05",
+      "mood": "bright"
+    },
+    {
+      "id": "jTUOSAmCqeI",
+      "title": "Dancehall",
+      "rawTitle": "Dancehall (Mrs. GREEN APPLE \"Dancehall\") / Aokumo Rin Cover",
+      "duration": 202,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-05-03",
+      "mood": "groovy"
+    },
+    {
+      "id": "-RrbCkl3YJo",
+      "title": "メルト (멜트)",
+      "rawTitle": "Melt CPK! Remix (初音ミク ver.) [ryo (supercell)] l 사키하네 후야(Sakihane Huya) Cover",
+      "duration": 271,
+      "uploader": "사키하네 후야 SAKIHANE HUYA",
+      "defaultMember": "huya",
+      "members": [
+        "huya"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-30",
+      "mood": "bright"
+    },
+    {
+      "id": "C0hOHzutBRI",
+      "title": "オレンジ (오렌지)",
+      "rawTitle": "Orange [ オレンジ / Your Lie in April ED ] Yuzuha Riko cover",
+      "duration": 352,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-30",
+      "mood": "bright"
+    },
+    {
+      "id": "CU8hsIhmkwc",
+      "title": "orion",
+      "rawTitle": "orion - [Kenshi Yonezu] | Akane Lize 【COVER】",
+      "duration": 287,
+      "uploader": "아카네 리제 AKANE LIZE",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-19",
+      "mood": "upbeat"
+    },
+    {
+      "id": "5rQSMZLi5z4",
+      "title": "アイネクライネ (아이네 클라이네)",
+      "rawTitle": "Eine Kleine (アイネクライネ : Kenshi Yonezu) / Aokumo Rin Cover",
+      "duration": 289,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-19",
+      "mood": "bright"
+    },
+    {
+      "id": "LxqwR1KE81o",
+      "title": "アカシア (아카시아)",
+      "rawTitle": "Acacia (BUMP OF CHICKEN) / Pokémon GOTCHA！| 시라유키 히나 Cover",
+      "duration": 263,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-18",
+      "mood": "chill"
+    },
+    {
+      "id": "fLLX2R-RwVE",
+      "title": "かくれんぼ (숨바꼭질)",
+      "rawTitle": "숨바꼭질 [ かくれんぼㅣAliA ] / 유즈하 리코 Yuzuha Riko cover",
+      "duration": 300,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-04-13",
+      "mood": "chill"
     },
     {
       "id": "m-rIYEw5uAs",
-      "title": "I Want to Be a Heroine",
+      "title": "히로인이 되고 싶어",
       "rawTitle": "StelLive | 'I Want to Be a Heroine'",
       "duration": 197,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
         "group"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-04-10"
+      "publishedAt": "2026-04-10",
+      "mood": "chill"
+    },
+    {
+      "id": "Xo1Q-RPAk2c",
+      "title": "青空のラプソディ (푸른 하늘의 랩소디)",
+      "rawTitle": "푸른 하늘의 랩소디 [青空のラプソディ/ 코바야시네 메이드래곤 OP] l 사키하네 후야(Sakihane Huya) Cover",
+      "duration": 278,
+      "uploader": "사키하네 후야 SAKIHANE HUYA",
+      "defaultMember": "huya",
+      "members": [
+        "huya"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-30",
+      "mood": "upbeat"
+    },
+    {
+      "id": "DHG3s8GF1DM",
+      "title": "Stellar Stellar",
+      "rawTitle": "Stellar Stellar - [星街すいせい] ㅣAkane Lize 【COVER】",
+      "duration": 303,
+      "uploader": "아카네 리제 AKANE LIZE",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-29",
+      "mood": "upbeat"
+    },
+    {
+      "id": "prBtBX0wGxc",
+      "title": "恋風邪にのせて (사랑 감기에 실려)",
+      "rawTitle": "Carried on a Love Cold [恋風邪にのせて - Vaundy] | Arahashi Tabi Cover",
+      "duration": 256,
+      "uploader": "아라하시 타비 ARAHASHI TABI",
+      "defaultMember": "tabi",
+      "members": [
+        "tabi"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-28",
+      "mood": "groovy"
+    },
+    {
+      "id": "cWnykOC5b_c",
+      "title": "フォニイ (포니)",
+      "rawTitle": "phony [포니 / ツミキ] / 유즈하 리코 Yuzuha Riko cover",
+      "duration": 190,
+      "uploader": "유즈하 리코 YUZUHA RIKO",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-26",
+      "mood": "bright"
+    },
+    {
+      "id": "RLKm8ymJPlo",
+      "title": "Oh...",
+      "rawTitle": "Oh... [타다노 카에데 只野 楓] / 아오쿠모 린(Aokumo Rin) Cover",
+      "duration": 222,
+      "uploader": "아오쿠모 린 AOKUMO RIN",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-25",
+      "mood": "bright"
+    },
+    {
+      "id": "IoBUWPQ3dwc",
+      "title": "One Last Kiss",
+      "rawTitle": "One Last Kiss - 『宇多田ヒカル, 신 에반게리온 극장판  𝄇  OST / 하나코 나나 COVER",
+      "duration": 258,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-22",
+      "mood": "chill"
+    },
+    {
+      "id": "yA25-F9SJh0",
+      "title": "幸せについて、僕が考えたこと (행복에 대해 내가 생각한 것)",
+      "rawTitle": "행복에 대해 내가 생각한 것 『幸せについて、僕が考えたこと』 / 텐코 시부키(Tenko Shibuki) cover",
+      "duration": 242,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "shibuki",
+      "members": [
+        "shibuki"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-21",
+      "mood": "bright"
+    },
+    {
+      "id": "UcFBb927-kU",
+      "title": "ray",
+      "rawTitle": "ray - Super Princess Kaguya! Ver. / BUMP OF CHICKEN | Shirayuki Hina x Akane Rize Cover",
+      "duration": 312,
+      "uploader": "시라유키 히나 SHIRAYUKI HINA",
+      "defaultMember": "group",
+      "members": [
+        "hina",
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-17",
+      "mood": "upbeat"
+    },
+    {
+      "id": "5uOxZswwBx4",
+      "title": "メイド至上主義 (메이드 지상주의)",
+      "rawTitle": "メイド至上主義 (메이드 지상주의)",
+      "duration": 149,
+      "uploader": "네네코 마시로 x 아오쿠모 린",
+      "defaultMember": "group",
+      "members": [
+        "mashiro",
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-03-14",
+      "mood": "cute"
+    },
+    {
+      "id": "jFF_fNhYua0",
+      "title": "여로 (Live Clip)",
+      "rawTitle": "[4K] 여로ㅣ아라하시 타비(Arahashi Tabi) 「Live Clip」",
+      "duration": 202,
+      "uploader": "아라하시 타비 ARAHASHI TABI",
+      "defaultMember": "tabi",
+      "members": [
+        "tabi"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-03-06",
+      "mood": "chill"
+    },
+    {
+      "id": "PwxagSVntS4",
+      "title": "純恋愛のインゴット (순연애의 잉곳)",
+      "rawTitle": "[4K] 순연애의 잉곳(純恋愛のインゴット)ㅣ아라하시 타비(Arahashi Tabi) 「Live Cover」",
+      "duration": 249,
+      "uploader": "아라하시 타비 ARAHASHI TABI",
+      "defaultMember": "tabi",
+      "members": [
+        "tabi"
+      ],
+      "defaultType": "live",
+      "publishedAt": "2026-03-02",
+      "mood": "chill"
+    },
+    {
+      "id": "LOpOiL7S_0I",
+      "title": "しわ (주름)",
+      "rawTitle": "しわ (주름)",
+      "duration": 276,
+      "uploader": "아카네 리제",
+      "defaultMember": "lize",
+      "members": [
+        "lize"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-02-27",
+      "mood": "upbeat"
+    },
+    {
+      "id": "QXUxnxoOIOI",
+      "title": "AIZO",
+      "rawTitle": "AIZO",
+      "duration": 218,
+      "uploader": "아오쿠모 린",
+      "defaultMember": "rin",
+      "members": [
+        "rin"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-02-24",
+      "mood": "upbeat"
     },
     {
       "id": "he2W_4xY5Zo",
       "title": "Twinkle",
       "rawTitle": "스텔라이브 (StelLive) | Twinkle",
       "duration": 230,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "uploader": "스텔라이브 StelLive Official",
       "defaultMember": "group",
       "members": [
         "group"
       ],
       "defaultType": "original",
-      "publishedAt": "2026-02-23"
-    },
-    {
-      "id": "TDn37k6Ccw0",
-      "title": "CHEWING LUV",
-      "rawTitle": "CHEWING LUV",
-      "duration": 180,
-      "uploader": "Ayatsuno Yuni - Topic",
-      "defaultMember": "yuni",
-      "members": [
-        "yuni"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2025-11-12"
-    },
-    {
-      "id": "IQbeBUIVmdw",
-      "title": "삐질게",
-      "rawTitle": "아야츠노 유니 ( Ayatsuno Yuni ) | ‘삐질게 (BBiJilGe)’ Music Video",
-      "duration": 144,
-      "uploader": "아야츠노 유니 AYATSUNO YUNI",
-      "defaultMember": "yuni",
-      "members": [
-        "yuni"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2025-11-12"
-    },
-    {
-      "id": "G5tTozKJRD4",
-      "title": "여로",
-      "rawTitle": "아라하시 타비 (Arahashi Tabi) | '여로'",
-      "duration": 205,
-      "uploader": "아라하시 타비 ARAHASHI TABI",
-      "defaultMember": "tabi",
-      "members": [
-        "tabi"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "_8uoathMY0A",
-      "title": "봄꿈",
-      "rawTitle": "네네코 마시로(Neneko Mashiro) | ‘봄꿈’",
-      "duration": 196,
-      "uploader": "네네코 마시로 NENEKO MASHIRO",
-      "defaultMember": "mashiro",
-      "members": [
-        "mashiro"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "3_0Ut2tlxLM",
-      "title": "Festa!",
-      "rawTitle": "아카네 리제(Akane Lize) | ‘Festa!’",
-      "duration": 215,
-      "uploader": "아카네 리제 AKANE LIZE",
-      "defaultMember": "lize",
-      "members": [
-        "lize"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "rQaluJS-Tc0",
-      "title": "夏拏 (하나)",
-      "rawTitle": "시라유키 히나(Shirayuki Hina) | ‘하나(夏拏)’",
-      "duration": 255,
-      "uploader": "시라유키 히나 SHIRAYUKI HINA",
-      "defaultMember": "hina",
-      "members": [
-        "hina"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "GN-rdF8tEpU",
-      "title": "Our Tales",
-      "rawTitle": "스텔라이브 (StelLive) Cliché | ‘Our Tales’",
-      "duration": 225,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "group"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "gq3gzxPBOK0",
-      "title": "青い宝石と竜の子 (푸른 보석과 어린 용)",
-      "rawTitle": "藍璃かんな(Airi Kanna) | ‘青い宝石と竜の子’",
-      "duration": 236,
-      "uploader": "Airi Kanna",
-      "defaultMember": "kanna",
-      "members": [
-        "kanna"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2024-07-25"
-    },
-    {
-      "id": "R_RAWjqdgTs",
-      "title": "SUPADOPA",
-      "rawTitle": "아야츠노 유니 ( Ayatsuno Yuni ) | ‘SUPADOPA’ Music Video",
-      "duration": 155,
-      "uploader": "아야츠노 유니 AYATSUNO YUNI",
-      "defaultMember": "yuni",
-      "members": [
-        "yuni"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "Jt6UCd7JhAA",
-      "title": "Stars Align",
-      "rawTitle": "스텔라이브 (StelLive) Universe | ‘Stars Align’",
-      "duration": 283,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "group"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "uTj88854gZ0",
-      "title": "Dear my fairy",
-      "rawTitle": "시라유키 히나 X 네네코 마시로 | ‘Dear my fairy’",
-      "duration": 250,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "hina",
-        "mashiro"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "suyhkCwKX48",
-      "title": "Hit On Shot",
-      "rawTitle": "아이리 칸나 x 아카네 리제 | ‘Hit On Shot’",
-      "duration": 209,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "kanna",
-        "lize"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "iCCqSFvz9kM",
-      "title": "최종화 (Acoustic Ver.)",
-      "rawTitle": "아이리 칸나(Airi Kanna) | 최종화 (Acoustic Ver.)",
-      "duration": 247,
-      "uploader": "Airi Kanna",
-      "defaultMember": "kanna",
-      "members": [
-        "kanna"
-      ],
-      "defaultType": "original",
-      "publishedAt": "2024-03-03"
-    },
-    {
-      "id": "YcyDo-jp4YM",
-      "title": "Milky Way",
-      "rawTitle": "STELLIVE (스텔라이브) ‘Milky Way’ Music Video",
-      "duration": 193,
-      "uploader": "스텔라이브 STELLIVE OFFICIAL",
-      "defaultMember": "group",
-      "members": [
-        "group"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "ajDAmJYPQ-U",
-      "title": "最終花",
-      "rawTitle": "藍璃かんな(Airi Kanna) | ‘最終花’",
-      "duration": 256,
-      "uploader": "Airi Kanna",
-      "defaultMember": "kanna",
-      "members": [
-        "kanna"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "pkypi5nXSYM",
-      "title": "내꺼 하는 법",
-      "rawTitle": "아야츠노 유니 ( Ayatsuno Yuni ) | ‘내꺼 하는 법’ Music Video",
-      "duration": 146,
-      "uploader": "아야츠노 유니 AYATSUNO YUNI",
-      "defaultMember": "yuni",
-      "members": [
-        "yuni"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "AsoPg-h-644",
-      "title": "ボカデュオ2023",
-      "rawTitle": "色彩 / Team. Palette 【ボカデュオ2023】",
-      "duration": 230,
-      "uploader": "Airi Kanna",
-      "defaultMember": "kanna",
-      "members": [
-        "kanna"
-      ],
-      "defaultType": "original"
-    },
-    {
-      "id": "vPYXOD9Q-Ek",
-      "title": "생명의 꽃 (아주르 프로밀리아 OST / 미나모토 치요)",
-      "rawTitle": "생명의 꽃 [아주르 프로밀리아 OST / 미나모토 치요]ㅣ아카네 리제(Akane Lize)【COVER】",
-      "duration": 200,
-      "uploader": "",
-      "defaultMember": "lize",
-      "members": [
-        "lize"
-      ],
-      "defaultType": "cover",
-      "publishedAt": "2026-12-22"
-    },
-    {
-      "id": "y8IsPXkhjwM",
-      "title": "Burning Line [이터널리턴 Super Masters OST] l 유즈하 리코(Yuzuha Riko) x 사키하네 후야",
-      "rawTitle": "Burning Line [이터널리턴 Super Masters OST] l 유즈하 리코(Yuzuha Riko) x 사키하네 후야(Sakihane Huya)",
-      "duration": 235,
-      "uploader": "",
-      "defaultMember": "group",
-      "members": [
-        "huya",
-        "riko"
-      ],
-      "defaultType": "ost",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-02-23",
+      "mood": "bright"
     }
   ]
 }
