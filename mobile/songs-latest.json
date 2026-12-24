@@ -1,8 +1,65 @@
 {
   "success": true,
-  "count": 136,
-  "updatedAt": "2026-12-23T01:28:00+00:00",
+  "count": 139,
+  "updatedAt": "2026-12-24T09:40:45.628648+00:00",
   "tracks": [
+    {
+      "id": "rZux_UZC9RI",
+      "title": "Christmas just makes me happy",
+      "rawTitle": "STELLIVE - Christmas just makes me happy 【Special Performance Video】",
+      "duration": 222,
+      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "defaultMember": "group",
+      "members": [
+        "group"
+      ],
+      "defaultType": "original",
+      "titleVerified": true,
+      "publishedAt": "2026-12-24",
+      "sabi": {
+        "start": 62,
+        "end": 98,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "AOxrVs39eRc",
+      "title": "[STELLIVE : OUR LITTLE CHRISTMAS] 우리들의 작은 크리스마스🎄",
+      "rawTitle": "[STELLIVE : OUR LITTLE CHRISTMAS] 우리들의 작은 크리스마스🎄",
+      "duration": 99,
+      "uploader": "",
+      "defaultMember": "group",
+      "members": [
+        "group"
+      ],
+      "defaultType": "original",
+      "titleVerified": true,
+      "publishedAt": "2026-12-13",
+      "sabi": {
+        "start": 25,
+        "end": 61,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "vxcPsriAAj0",
+      "title": "瞬き, back number",
+      "rawTitle": "Blink [瞬き, back number] / Yuzuha Riko cover",
+      "duration": 326,
+      "uploader": "",
+      "defaultMember": "riko",
+      "members": [
+        "riko"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-24",
+      "sabi": {
+        "start": 93,
+        "end": 129,
+        "source": "fallback"
+      }
+    },
     {
       "id": "vPYXOD9Q-Ek",
       "title": "생명의 꽃",

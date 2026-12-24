@@ -495,6 +495,14 @@
     "confidence": 0.754,
     "updatedAt": "2026-12-24"
   },
+  "AOxrVs39eRc": {
+    "start": 25,
+    "end": 61,
+    "chorusStart": 29,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-24"
+  },
   "AXfEu8_-d-k": {
     "start": 105,
     "end": 141,
@@ -2823,6 +2831,14 @@
     "confidence": 0.815,
     "updatedAt": "2026-12-24"
   },
+  "rZux_UZC9RI": {
+    "start": 62,
+    "end": 98,
+    "chorusStart": 66,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-24"
+  },
   "rxarDgejkZg": {
     "start": 88,
     "end": 124,
@@ -3029,6 +3045,14 @@
     "chorusStart": 90,
     "source": "audio_dsp",
     "confidence": 0.902,
+    "updatedAt": "2026-12-24"
+  },
+  "vxcPsriAAj0": {
+    "start": 93,
+    "end": 129,
+    "chorusStart": 97,
+    "source": "fallback",
+    "confidence": 0.2,
     "updatedAt": "2026-12-24"
   },
   "wdoM12AJtpk": {
