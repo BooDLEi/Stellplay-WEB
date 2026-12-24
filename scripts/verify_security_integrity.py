@@ -50,7 +50,11 @@ def run_security_audit():
                 all_passed = False
             elif rel in hashes:
                 with open(full_path, 'rb') as fp:
-                    actual = hashlib.sha256(fp.read()).hexdigest()
+                    raw_bytes = fp.read()
+                # 텍스트 파일의 경우 Git 및 GitHub 배포 기준인 LF 개행으로 정규화하여 해시 일치성 검증
+                if ext in {'.html', '.htm', '.css', '.js', '.json', '.txt'}:
+                    raw_bytes = raw_bytes.replace(b'\r\n', b'\n')
+                actual = hashlib.sha256(raw_bytes).hexdigest()
                 expected = hashes[rel]
                 if actual != expected:
                     print(f"  [FAIL] SHA-256 해시 불일치 (위변조 위험): {rel}")
@@ -103,10 +107,136 @@ def run_security_audit():
                     print(f"  [FAIL] AI 프롬프트 주입 감지 [{field_name}]: {val}")
                     malicious_found = True
 
+            # 신규 필드 스키마 점검 (sabi, titleVerified, mood)
+            if 'sabi' in t and t['sabi'] is not None:
+                sb = t['sabi']
+                allowed_sabi_sources = {'heatmap', 'audio_dsp', 'verified', 'fallback'}
+                if not isinstance(sb, dict):
+                    print(f"  [FAIL] 비정상 sabi 타입 감지 ({vid}): {type(sb).__name__}")
+                    malicious_found = True
+                else:
+                    st = sb.get('start')
+                    en = sb.get('end')
+                    src = sb.get('source')
+                    if not isinstance(st, int) or not isinstance(en, int) or isinstance(st, bool) or isinstance(en, bool) or not (0 <= st < en):
+                        print(f"  [FAIL] 비정상 sabi 구간 값 감지 ({vid}): start={st}, end={en}")
+                        malicious_found = True
+                    if src is not None and src not in allowed_sabi_sources:
+                        print(f"  [FAIL] 비정상 sabi source 감지 ({vid}): {src}")
+                        malicious_found = True
+                    for sk, sv in sb.items():
+                        if isinstance(sv, str):
+                            if re.search(r'<[^>]*>', sv) or re.search(r'(?i)\[system(?:_message)?\]|<\/?system(?:_message)?>|<\/?user(?:_request)?>', sv):
+                                print(f"  [FAIL] sabi.{sk} 주입 감지 ({vid}): {sv}")
+                                malicious_found = True
+
+            if 'titleVerified' in t and not isinstance(t['titleVerified'], bool):
+                print(f"  [FAIL] 비정상 titleVerified 타입 감지 ({vid}): {t['titleVerified']}")
+                malicious_found = True
+
+            if 'mood' in t and t['mood'] is not None:
+                mood_val = t['mood']
+                if not isinstance(mood_val, str) or re.search(r'<[^>]*>', mood_val) or re.search(r'(?i)\[system(?:_message)?\]|<\/?system(?:_message)?>|<\/?user(?:_request)?>', mood_val):
+                    print(f"  [FAIL] 비정상 mood 값 감지 ({vid}): {mood_val}")
+                    malicious_found = True
+
         if not malicious_found:
             print("  [PASS] 모든 음원 메타데이터가 정상적이며 안전하게 살균되어 있습니다.")
         else:
             all_passed = False
+
+    # 3-1. data/ SSOT JSON 파일 무결성 및 살균 검증
+    print("\n[3-1] data/ SSOT JSON 파일 무결성 검증:")
+    data_dir = os.path.join(BASE_DIR, 'data')
+    data_files = ['banned-ids.json', 'manual-overrides.json', 'sabi-db.json', 'quarantine.json']
+    yt_id_re = re.compile(r'^[a-zA-Z0-9_-]{11}$')
+    inject_re = re.compile(r'<[^>]*>|\[system(?:_message)?\]|<\/?system(?:_message)?>|<\/?user(?:_request)?>', re.IGNORECASE)
+    allowed_sabi_sources = {'heatmap', 'audio_dsp', 'verified', 'fallback'}
+
+    def _scan_strings(obj, ctx):
+        ok = True
+        if isinstance(obj, str):
+            if inject_re.search(obj):
+                print(f"  [FAIL] 위험 문자열 패턴 감지 ({ctx}): {obj[:80]}")
+                return False
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if not _scan_strings(v, f"{ctx}.{k}"):
+                    ok = False
+        elif isinstance(obj, list):
+            for idx, v in enumerate(obj):
+                if not _scan_strings(v, f"{ctx}[{idx}]"):
+                    ok = False
+        return ok
+
+    for df in data_files:
+        df_path = os.path.join(data_dir, df)
+        if not os.path.exists(df_path):
+            print(f"  [SKIP] data/{df} 없음")
+            continue
+        try:
+            with open(df_path, 'r', encoding='utf-8') as f:
+                d_obj = json.load(f)
+        except Exception as e:
+            print(f"  [FAIL] data/{df} JSON 파싱 실패: {e}")
+            all_passed = False
+            continue
+
+        df_ok = _scan_strings(d_obj, df)
+        if df == 'banned-ids.json':
+            ids = d_obj.get('ids', []) if isinstance(d_obj, dict) else d_obj
+            if not isinstance(ids, list) or not all(isinstance(x, str) and yt_id_re.match(x) for x in ids):
+                print("  [FAIL] data/banned-ids.json ID 형식 오류")
+                df_ok = False
+        elif df == 'manual-overrides.json':
+            tracks = d_obj.get('tracks', {}) if isinstance(d_obj, dict) else None
+            if not isinstance(tracks, dict) or not all(yt_id_re.match(str(k)) for k in tracks.keys()):
+                print("  [FAIL] data/manual-overrides.json 트랙 키 형식 오류")
+                df_ok = False
+        elif df == 'sabi-db.json':
+            if not isinstance(d_obj, dict):
+                print("  [FAIL] data/sabi-db.json 최상위 객체 오류")
+                df_ok = False
+            else:
+                for k, v in d_obj.items():
+                    if not yt_id_re.match(str(k)) or not isinstance(v, dict):
+                        print(f"  [FAIL] data/sabi-db.json 엔트리 형식 오류: {k}")
+                        df_ok = False
+                        break
+                    st, en, src = v.get('start'), v.get('end'), v.get('source')
+                    if not isinstance(st, int) or not isinstance(en, int) or not (0 <= st < en) or src not in allowed_sabi_sources:
+                        print(f"  [FAIL] data/sabi-db.json 값 검증 실패: {k}")
+                        df_ok = False
+                        break
+        elif df == 'quarantine.json':
+            if not isinstance(d_obj, list):
+                print("  [FAIL] data/quarantine.json 배열 형식 오류")
+                df_ok = False
+            else:
+                for q in d_obj:
+                    if not isinstance(q, dict) or not yt_id_re.match(str(q.get('id', ''))):
+                        print(f"  [FAIL] data/quarantine.json 엔트리 ID 오류: {q}")
+                        df_ok = False
+                        break
+
+        if df_ok:
+            print(f"  [PASS] data/{df} 무결성 및 살균 확인")
+        else:
+            all_passed = False
+
+    # 3-2. scripts/github_release_manager.py 하드코딩 GitHub 토큰 누출 검증
+    print("\n[3-2] 릴리즈 스크립트 하드코딩 토큰 검사:")
+    grm_path = os.path.join(BASE_DIR, 'scripts', 'github_release_manager.py')
+    if os.path.exists(grm_path):
+        with open(grm_path, 'r', encoding='utf-8') as f:
+            grm_code = f.read()
+        if re.search(r'(?:gho_|ghp_|github_pat_)[A-Za-z0-9_]{10,}', grm_code):
+            print("  [FAIL] scripts/github_release_manager.py 내 하드코딩된 GitHub 토큰 패턴 감지!")
+            all_passed = False
+        else:
+            print("  [PASS] scripts/github_release_manager.py 하드코딩 토큰 없음")
+    else:
+        print("  [SKIP] scripts/github_release_manager.py 없음")
 
     # 4. 안드로이드 UpdateManager 네이티브 보안 필터 검증
     print("\n[4] 안드로이드 UpdateManager 네이티브 보안 필터 검증:")
@@ -126,6 +256,61 @@ def run_security_audit():
                 print(f"  [PASS] {name} 구현 확인")
             else:
                 print(f"  [FAIL] {name} 누락")
+                all_passed = False
+
+    # 5. PC 로컬 서버 네트워크 격리 및 CORS/SSRF/CSRF 방어 검증 (server.py)
+    print("\n[5] PC 로컬 서버 보안 격리 및 접근 제어 검증 (server.py):")
+    srv_path = os.path.join(BASE_DIR, 'server.py')
+    if os.path.exists(srv_path):
+        with open(srv_path, 'r', encoding='utf-8') as f:
+            srv_code = f.read()
+        srv_checks = [
+            ('로컬 루프백 한정 바인딩 ("127.0.0.1")', '("127.0.0.1", p)' in srv_code),
+            ('CORS 출처 제한 (localhost / 127.0.0.1)', "hostname in ('localhost', '127.0.0.1')" in srv_code),
+            ('외부 사이트 CSRF 차단 (Sec-Fetch-Site/Origin)', 'Cross-site requests forbidden' in srv_code),
+            ('SSRF 방어 유튜브 URL/ID 화이트리스트', 'Blocked non-YouTube URL' in srv_code),
+        ]
+        for name, passed in srv_checks:
+            if passed:
+                print(f"  [PASS] {name} 확인됨")
+            else:
+                print(f"  [FAIL] {name} 미충족")
+                all_passed = False
+
+    # 6. 안드로이드 브릿지 음원 식별자 살균(Sanitization) 검증 (MainActivity.java, MediaPlaybackService.java)
+    print("\n[6] 안드로이드 브릿지 음원 식별자 살균(Sanitization) 검증:")
+    main_act_path = os.path.join(BASE_DIR, 'android', 'app', 'src', 'main', 'java', 'com', 'stellplay', 'app', 'MainActivity.java')
+    if os.path.exists(main_act_path):
+        with open(main_act_path, 'r', encoding='utf-8') as f:
+            act_code = f.read()
+        act_checks = [
+            ('MainActivity sanitizeId 구현', 'private String sanitizeId' in act_code),
+            ('downloadTrack 식별자 살균 적용', 'final String safeId = sanitizeId(id);' in act_code),
+            ('hasOfflineTrack 식별자 살균 적용', 'String safeId = sanitizeId(id);' in act_code),
+            ('deleteOfflineTracks 식별자 살균 적용', 'String safeId = sanitizeId(arr.optString(i));' in act_code),
+            ('isSongCached 식별자 살균 적용', 'String safeSongId = sanitizeId(songId);' in act_code),
+        ]
+        for name, passed in act_checks:
+            if passed:
+                print(f"  [PASS] {name} 확인됨")
+            else:
+                print(f"  [FAIL] {name} 미충족")
+                all_passed = False
+
+    svc_act_path = os.path.join(BASE_DIR, 'android', 'app', 'src', 'main', 'java', 'com', 'stellplay', 'app', 'MediaPlaybackService.java')
+    if os.path.exists(svc_act_path):
+        with open(svc_act_path, 'r', encoding='utf-8') as f:
+            svc_code = f.read()
+        svc_checks = [
+            ('MediaPlaybackService sanitizeId 구현', 'private String sanitizeId' in svc_code),
+            ('getLocalFile 식별자 살균 적용', 'String safeId = sanitizeId(id);' in svc_code),
+            ('getCachedAudioFile 식별자 살균 적용', 'String safeId = sanitizeId(id);' in svc_code),
+        ]
+        for name, passed in svc_checks:
+            if passed:
+                print(f"  [PASS] {name} 확인됨")
+            else:
+                print(f"  [FAIL] {name} 미충족")
                 all_passed = False
 
     print("\n==================================================")

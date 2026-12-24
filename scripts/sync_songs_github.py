@@ -15,6 +15,123 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+DATA_DIR = os.path.join(ROOT_DIR, 'data')
+BANNED_IDS_PATH = os.path.join(DATA_DIR, 'banned-ids.json')
+MANUAL_OVERRIDES_PATH = os.path.join(DATA_DIR, 'manual-overrides.json')
+QUARANTINE_PATH = os.path.join(DATA_DIR, 'quarantine.json')
+
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+try:
+    import sabi_detector
+    HAS_SABI_DETECTOR = True
+except ImportError:
+    sabi_detector = None
+    HAS_SABI_DETECTOR = False
+
+VALID_MOODS = {'upbeat', 'chill', 'bright', 'groovy', 'cute'}
+
+
+def normalize_mood(mood):
+    if not mood:
+        return None
+    m = str(mood).strip().lower()
+    if m in VALID_MOODS:
+        return m
+    if m in ('intense', 'energetic', 'rock', 'powerful', 'hype'):
+        return 'upbeat'
+    if m in ('emotional', 'dreamy', 'ballad', 'calm', 'healing', 'sad'):
+        return 'chill'
+    if m in ('cool', 'funk', 'rnb', 'hiphop'):
+        return 'groovy'
+    if m in ('lovely', 'sweet', 'pop'):
+        return 'cute'
+    return 'bright'
+
+
+def _read_json_safe(path, default):
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception as e:
+        print(f"[JSON Load Skip] {path}: {e}", file=sys.stderr)
+        return default
+
+
+def _write_json_lf(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    serialized = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').replace('\r\n', '\n')
+    with open(path, 'wb') as f:
+        f.write(serialized.encode('utf-8'))
+
+
+def load_banned_ids():
+    raw = _read_json_safe(BANNED_IDS_PATH, {})
+    if isinstance(raw, list):
+        return {str(x).strip() for x in raw if x}
+    if isinstance(raw, dict):
+        ids = raw.get('ids', [])
+        if isinstance(ids, list):
+            return {str(x).strip() for x in ids if x}
+    return set()
+
+
+def load_manual_overrides():
+    raw = _read_json_safe(MANUAL_OVERRIDES_PATH, {})
+    if isinstance(raw, dict) and isinstance(raw.get('tracks'), dict):
+        return raw['tracks']
+    return {}
+
+
+def load_quarantine():
+    raw = _read_json_safe(QUARANTINE_PATH, [])
+    return raw if isinstance(raw, list) else []
+
+
+def save_quarantine(entries):
+    # 최근 50건 유지 (detectedAt 내림차순 및 최신 추가 우선)
+    trimmed = entries[:50]
+    _write_json_lf(QUARANTINE_PATH, trimmed)
+
+
+def apply_manual_override(track_obj, override):
+    """data/manual-overrides.json에 정의된 필드를 절대 덮어쓰지 않고 최우선 반영한다."""
+    if not isinstance(override, dict):
+        return track_obj
+    if override.get('title'):
+        track_obj['title'] = sanitize_metadata_string(override['title'], 200)
+    if isinstance(override.get('members'), list) and override['members']:
+        track_obj['members'] = [sanitize_metadata_string(m, 40) for m in override['members'] if m]
+    if override.get('defaultMember'):
+        track_obj['defaultMember'] = sanitize_metadata_string(override['defaultMember'], 40)
+    if override.get('type'):
+        track_obj['defaultType'] = sanitize_metadata_string(override['type'], 40)
+    elif override.get('defaultType'):
+        track_obj['defaultType'] = sanitize_metadata_string(override['defaultType'], 40)
+    if override.get('mood'):
+        norm_mood = normalize_mood(override['mood'])
+        if norm_mood:
+            track_obj['mood'] = norm_mood
+    if override.get('publishedAt'):
+        track_obj['publishedAt'] = sanitize_metadata_string(override['publishedAt'], 20)
+    if isinstance(override.get('sabi'), dict):
+        sb = override['sabi']
+        if sb.get('start') is not None and sb.get('end') is not None:
+            st = int(sb['start'])
+            en = int(sb['end'])
+            if 0 <= st < en:
+                track_obj['sabi'] = {
+                    'start': st,
+                    'end': en,
+                    'source': sanitize_metadata_string(override.get('sabiSource', 'verified'), 20) or 'verified'
+                }
+    return track_obj
+
 KST = timezone(timedelta(hours=9))
 RSS_FEEDS = [
     'https://www.youtube.com/feeds/videos.xml?playlist_id=PLLjd981H8qSN9PQ8-X6wINqBF1GjGxusy',
@@ -96,6 +213,7 @@ OFFICIAL_SOURCES = [
     # 1기 에버리스
     {'category': 'cover', 'defaultMember': 'yuni', 'url': 'https://www.youtube.com/@ayatsunoyuni/videos', 'limit': 6, 'isChannel': True},
     {'category': 'cover', 'defaultMember': 'huya', 'url': 'https://www.youtube.com/channel/UC0YQnenKBCu5sGb7H61n6HA/videos', 'limit': 6, 'isChannel': True},
+    {'category': 'cover', 'defaultMember': 'kanna', 'url': 'https://www.youtube.com/channel/UC6YnTqZidFg4WUiXpiCtSSQ/videos', 'limit': 6, 'isChannel': True},
     {'category': 'cover', 'defaultMember': 'tabi', 'url': 'https://www.youtube.com/@arahashitabi/videos', 'limit': 6, 'isChannel': True},
     # 2기 유니버스
     {'category': 'cover', 'defaultMember': 'lize', 'url': 'https://www.youtube.com/@akanelize/videos', 'limit': 6, 'isChannel': True},
@@ -559,12 +677,46 @@ def detect_members(text):
                 break
     return detected
 
-def fetch_tracks(existing_dates=None, rss_dates=None):
-    import re
+def fetch_tracks(existing_dates=None, rss_dates=None, banned_ids=None, existing_ids=None, default_yt_ids=None):
     existing_dates = existing_dates or {}
     rss_dates = rss_dates or {}
+    banned_ids = banned_ids or set()
+    existing_ids = existing_ids or set()
+    default_yt_ids = default_yt_ids or set()
     tracks = []
+    quarantine_candidates = []
     seen_ids = set()
+    seen_quarantine = set()
+    today_str = datetime.now(KST).strftime('%Y-%m-%d')
+
+    hard_non_song_keywords = [
+        '다시보기', '풀영상', '풀버전', '잡담', '공지사항', '공지', '게임',
+        'vlog', '브이로그', 'asmr', '라디오', 'q&a', '썰', '토크',
+        '봉누도', '멋봉리', 'bongnudo'
+    ]
+    soft_exclude_keywords = [
+        '클립', '컨텐츠', '대결', '생일 3d', '기념 3d', '엉덩이', '티저', 'teaser'
+    ]
+    medley_keywords = [
+        '메들리', 'medley', '모음', '모음집', '플레이리스트', 'playlist', '작업용', 'bgm', '모음곡', '연속재생'
+    ]
+    channel_music_regex = re.compile(
+        r'cover|mv|original|official|커버|노래|sing|music|feat|3d\s*(?:cover|live\s*cover|live\s*mv)|ost|lyric|가사|ver\.|remix|acoustic|ballad|duet|live',
+        re.IGNORECASE
+    )
+
+    def record_quarantine(vid, raw_title, uploader, dur, reason):
+        if vid in seen_quarantine or vid in banned_ids or vid in existing_ids or vid in default_yt_ids:
+            return
+        seen_quarantine.add(vid)
+        quarantine_candidates.append({
+            'id': vid,
+            'rawTitle': raw_title,
+            'uploader': uploader,
+            'duration': int(dur) if dur else 0,
+            'reason': sanitize_metadata_string(reason, 80),
+            'detectedAt': today_str
+        })
 
     for item in OFFICIAL_SOURCES:
         url = item['url']
@@ -594,15 +746,7 @@ def fetch_tracks(existing_dates=None, rss_dates=None):
                     dur = entry.get('duration') or 0
                     uploader = sanitize_metadata_string(entry.get('uploader', ''), 100)
 
-                    BANNED_NON_SONG_IDS = {
-                        'W5KthC3ZWsE', 'F1Z0uUObYao', 'GEkkL_4cCFU', 'gGZtkYpZ65U',
-                        'I39TsTSla7c', 'AX1XyaDMwmQ', 'qz29KlB8Qx0', 'zISpAiwawVM',
-                        'iQ9062YZRio', 'KzwlPuoVopE', '-5uKjMUnlqY', '9uXMUAbIoVo',
-                        'sN5e9ftbVvY', '6NDV1oky-Ng', '9AQ3o2CgqtI', 'XAPaEXF7wwY',
-                        'YtqUA52ZT2c', '8IAD5m1M8p0', 'EHhxKoWhKIk', '4C6GJvqG1gk',
-                        'lpukv7wjy6o'
-                    }
-                    if not vid or vid in seen_ids or vid in BANNED_NON_SONG_IDS:
+                    if not vid or vid in seen_ids or vid in banned_ids:
                         continue
 
                     title_lower = raw_title.lower()
@@ -610,18 +754,25 @@ def fetch_tracks(existing_dates=None, rss_dates=None):
                         continue
                     if '#shorts' in title_lower or 'shorts' in title_lower or '#' in raw_title or (dur > 0 and dur < 50):
                         continue
-                    if any(k in title_lower for k in [
-                        '다시보기', '풀영상', '풀버전', '잡담', '공지사항', '공지', '클립', 'bongnudo', 'q&a', '썰', '멋봉리', '봉누도',
-                        '컨텐츠', '대결', '생일 3d', '기념 3d', '엉덩이', '토크', '게임', 'vlog', '브이로그', 'asmr', '라디오'
-                    ]):
+                    if any(k in title_lower for k in hard_non_song_keywords):
                         continue
-                    if vid != '6mVByQMyxdY' and any(k in title_lower for k in [
-                        '메들리', 'medley', '모음', '모음집', '플레이리스트', 'playlist', '작업용', 'bgm', '모음곡', '연속재생'
-                    ]):
+                    if any(k in title_lower for k in soft_exclude_keywords):
+                        if dur >= 50:
+                            record_quarantine(vid, raw_title, uploader, dur, 'keyword_filter')
                         continue
-                    if is_channel and not re.search(r'cover|mv|original|official|커버|노래|sing|music|feat|3d\s*(?:cover|live\s*cover|live\s*mv)|ost', title_lower):
+                    if vid != '6mVByQMyxdY' and any(k in title_lower for k in medley_keywords):
+                        if dur >= 50:
+                            record_quarantine(vid, raw_title, uploader, dur, 'medley_or_playlist_filter')
+                        continue
+
+                    categories = entry.get('categories') or []
+                    is_music_category = any(str(c).strip().lower() == 'music' for c in categories) if isinstance(categories, list) else False
+                    if is_channel and not (channel_music_regex.search(title_lower) or is_music_category):
+                        if dur >= 50:
+                            record_quarantine(vid, raw_title, uploader, dur, 'channel_keyword_mismatch')
                         continue
                     if dur > 420 and vid not in ('DMk4_4Xytz4', '6mVByQMyxdY'):
+                        record_quarantine(vid, raw_title, uploader, dur, 'duration_over_420s')
                         continue
 
                     seen_ids.add(vid)
@@ -643,7 +794,8 @@ def fetch_tracks(existing_dates=None, rss_dates=None):
                         'uploader': uploader,
                         'defaultMember': members[0] if len(members) == 1 else 'group',
                         'members': members,
-                        'defaultType': final_type
+                        'defaultType': final_type,
+                        'titleVerified': True
                     }
                     pub_date = rss_dates.get(vid) or existing_dates.get(vid)
                     if not pub_date:
@@ -656,13 +808,16 @@ def fetch_tracks(existing_dates=None, rss_dates=None):
         except Exception as e:
             print(f"Error fetching {url}: {e}", file=sys.stderr)
 
-    return tracks
+    return tracks, quarantine_candidates
 
 def main():
-    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    output_path = os.path.join(root_dir, 'songs-latest.json')
+    output_path = os.path.join(ROOT_DIR, 'songs-latest.json')
 
     print(f"Target file: {output_path}")
+    banned_ids = load_banned_ids()
+    manual_overrides = load_manual_overrides()
+    existing_quarantine = load_quarantine()
+
     existing_tracks = []
     existing_dates = {}
     if os.path.exists(output_path):
@@ -679,7 +834,7 @@ def main():
 
     # Also skip tracks that are already curated in DEFAULT_SONGS (assets/js/songs.js)
     default_yt_ids = set()
-    songs_js_path = os.path.join(root_dir, 'assets', 'js', 'songs.js')
+    songs_js_path = os.path.join(ROOT_DIR, 'assets', 'js', 'songs.js')
     if os.path.exists(songs_js_path):
         try:
             with open(songs_js_path, 'r', encoding='utf-8') as f:
@@ -689,104 +844,99 @@ def main():
             print(f"[DEFAULT_SONGS Load Skip] {e}", file=sys.stderr)
 
     rss_dates = fetch_rss_kst_dates()
-    print(f"Loaded {len(rss_dates)} exact KST dates from YouTube RSS feeds, {len(existing_tracks)} existing tracks, {len(default_yt_ids)} curated DEFAULT_SONGS.")
-    tracks = fetch_tracks(existing_dates=existing_dates, rss_dates=rss_dates)
-    print(f"Fetched total {len(tracks)} tracks.")
+    print(
+        f"Loaded {len(rss_dates)} exact KST dates from YouTube RSS feeds, "
+        f"{len(existing_tracks)} existing tracks, {len(default_yt_ids)} curated DEFAULT_SONGS, "
+        f"{len(banned_ids)} banned IDs, {len(manual_overrides)} manual overrides."
+    )
+    tracks, quarantine_candidates = fetch_tracks(
+        existing_dates=existing_dates,
+        rss_dates=rss_dates,
+        banned_ids=banned_ids,
+        existing_ids=existing_ids,
+        default_yt_ids=default_yt_ids
+    )
+    print(f"Fetched total {len(tracks)} tracks, {len(quarantine_candidates)} quarantine candidate(s).")
 
-    canonical_titles = {
-        'LmOl01G4DR4': '打上花火 (타상연화)',
-        '3Xf1Wt7Z-RY': '革命道中 (혁명도중)',
-        'EKEts5IShas': '별이 시작되는 곳',
-        'VuyZF2VYAfU': 'CH4NGE (체인지)',
-        'MZNKiadMo3U': '第六感 (제육감)',
-        'iAoU1UGPoXc': '호랑풍류가 (나와 호랑이님 OST)',
-        'ouKcRBeyKbk': 'ゆうれいになりたい (유령이 되고싶어)',
-        'rKQptWhAvO0': '東京テディベア (도쿄 테디베어)',
-        'JLM7z8afU4s': 'ア・プリオリ (아 프리오리)',
-        'kNzGpNEdBqw': 'オーバーライド (오버라이드)',
-        'Qi_JLmXBFFo': '不可幸力 (불가행력)',
-        'Qngf5HNfl6Q': '少女レイ (소녀레이)',
-        'FzefgoF26Ac': '여우의 별자리 (명조:워더링 웨이브 OST)',
-        'F7kdEX0VRss': 'Dance The Night Away',
-        'y-rdBQSrzSs': 'Dynamite',
-        'qv_VVUJOt0M': '까탈레나',
-        'npwilOOckxY': 'キミに100パーセント (너에게 100퍼센트)',
-        'P_oxx3_VpIY': '악당주의보',
-        'tD9N1BhSrCI': '별을 쫓던 빛에게',
-        'gGQqeRJub3E': '히어로',
-        '2jSW47-0smE': '마지막으로',
-        '-RrbCkl3YJo': 'メルト (멜트)',
-        'LxqwR1KE81o': 'アカシア (아카시아)',
-        'KmH0RhhenzE': 'deja vu',
-        'blFr5w6o2jQ': '아이와 나의 바다',
-        'Zetk77I6_s8': 'おつかれsummer (수고했어 summer)',
-        'uBtFoUXR9Qc': '千鳥 (물떼새)',
-        'zQp6ZZAT6ew': 'もしもし？ (모시모시?)',
-        'yuxa6o1_scc': 'ライラック (라일락)',
-        'ekINzN4PQmo': '아틀란티스 소녀',
-        'fXoGiuE6e-I': 'Loop in June (명조:워더링 웨이브 OST)',
-        'bmFg-paLaMI': 'ブレインロット (브레인 롯)',
-    }
-    top_order = ['LmOl01G4DR4', '3Xf1Wt7Z-RY', 'EKEts5IShas', 'VuyZF2VYAfU', 'rKQptWhAvO0', 'ouKcRBeyKbk', 'iAoU1UGPoXc', 'MZNKiadMo3U']
+    # 검수 큐(data/quarantine.json) 갱신 - 변경이 있을 때만 기록 (최근 50건 유지)
+    if quarantine_candidates:
+        new_q_map = {q['id']: q for q in quarantine_candidates if q.get('id')}
+        kept_existing = [
+            q for q in existing_quarantine
+            if isinstance(q, dict) and q.get('id') and q['id'] not in new_q_map and q['id'] not in banned_ids
+        ]
+        merged_quarantine = (quarantine_candidates + kept_existing)[:50]
+        if merged_quarantine != existing_quarantine:
+            save_quarantine(merged_quarantine)
+            print(f"Updated {QUARANTINE_PATH} ({len(merged_quarantine)} item(s)).")
 
     for t in tracks:
         tid = t.get('id')
-        if tid in canonical_titles:
-            t['title'] = canonical_titles[tid]
-        if tid in top_order:
-            if tid == 'LmOl01G4DR4':
-                t['title'] = '타상연화'
-                t['members'] = ['hina', 'rin']
-                t['defaultMember'] = 'hina'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-21'
-            elif tid == '3Xf1Wt7Z-RY':
-                t['title'] = '혁명도중'
-                t['members'] = ['shibuki']
-                t['defaultMember'] = 'shibuki'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-20'
-            elif tid == 'EKEts5IShas':
-                t['title'] = '별이 시작되는 곳'
-                t['members'] = ['toa', 'rang', 'hiyori', 'mary']
-                t['defaultMember'] = 'group'
-                t['defaultType'] = 'original'
-                t['publishedAt'] = '2026-10-20'
-            elif tid == 'VuyZF2VYAfU':
-                t['title'] = 'CH4NGE (체인지)'
-                t['members'] = ['riko']
-                t['defaultMember'] = 'riko'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-19'
-            elif tid == 'rKQptWhAvO0':
-                t['members'] = ['mary']
-                t['defaultMember'] = 'mary'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-16'
-            elif tid == 'ouKcRBeyKbk':
-                t['members'] = ['hiyori']
-                t['defaultMember'] = 'hiyori'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-16'
-            elif tid == 'iAoU1UGPoXc':
-                t['members'] = ['rang']
-                t['defaultMember'] = 'rang'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-15'
-            elif tid == 'MZNKiadMo3U':
-                t['members'] = ['toa']
-                t['defaultMember'] = 'toa'
-                t['defaultType'] = 'cover'
-                t['publishedAt'] = '2026-10-15'
+        if t.get('mood'):
+            t['mood'] = normalize_mood(t['mood'])
+        if tid in manual_overrides:
+            apply_manual_override(t, manual_overrides[tid])
+
+    # 자가 치유(Self-Healing): sabi-db.json 내 fallback 곡 최대 5곡을 YouTube Heatmap으로 재조회해 자동 승격
+    healed_count = 0
+    if HAS_SABI_DETECTOR:
+        try:
+            sabi_db = sabi_detector.load_sabi_db()
+            existing_by_id = {ot.get('id'): ot for ot in existing_tracks if ot.get('id')}
+            fallback_ids = [
+                vid for vid, entry in sabi_db.items()
+                if isinstance(entry, dict) and entry.get('source') == 'fallback'
+            ][:5]
+            if fallback_ids:
+                print(f"[Self-Healing] Checking {len(fallback_ids)} fallback track(s) for YouTube Heatmap...")
+            sabi_db_dirty = False
+            for vid in fallback_ids:
+                dur_hint = existing_by_id.get(vid, {}).get('duration')
+                hm_res = sabi_detector.detect_heatmap_only(vid, duration=dur_hint)
+                if hm_res and hm_res.get('source') == 'heatmap':
+                    sabi_db[vid] = hm_res
+                    sabi_db_dirty = True
+                    healed_count += 1
+                    print(f"[Self-Healing] Upgraded {vid} -> heatmap ({hm_res['start']}~{hm_res['end']}s)")
+                    if vid in existing_by_id:
+                        existing_by_id[vid]['sabi'] = {
+                            'start': int(hm_res['start']),
+                            'end': int(hm_res['end']),
+                            'source': 'heatmap'
+                        }
+            if sabi_db_dirty:
+                sabi_detector.save_sabi_db(sabi_db)
+        except Exception as e:
+            print(f"[Self-Healing Skip] {e}", file=sys.stderr)
 
     newly_discovered = [
         t for t in tracks
         if t.get('id') and t['id'] not in existing_ids and t['id'] not in default_yt_ids
     ]
 
-    if existing_tracks and not newly_discovered:
+    if existing_tracks and not newly_discovered and healed_count == 0:
         print("No new tracks found; preserving existing songs-latest.json and OTA hashes.")
         return
+
+    # 신규 곡에 대해 3중 자동 사비 추출 + 수동 오버라이드 최종 보장
+    for t in newly_discovered:
+        tid = t.get('id')
+        dur = t.get('duration') or 200
+        if 'sabi' not in t and HAS_SABI_DETECTOR:
+            try:
+                sb_res = sabi_detector.detect_sabi(tid, duration=dur, save=True)
+                t['sabi'] = {
+                    'start': int(sb_res['start']),
+                    'end': int(sb_res['end']),
+                    'source': sb_res['source']
+                }
+            except Exception as e:
+                print(f"[Sabi Detect Skip] {tid}: {e}", file=sys.stderr)
+        if t.get('mood'):
+            t['mood'] = normalize_mood(t['mood'])
+        t['titleVerified'] = True
+        if tid in manual_overrides:
+            apply_manual_override(t, manual_overrides[tid])
 
     merged_tracks = (newly_discovered + existing_tracks)[:150] if existing_tracks else tracks
 
@@ -804,13 +954,13 @@ def main():
     with open(output_path, 'wb') as f:
         f.write(serialized_bytes)
 
-    mobile_output_path = os.path.join(root_dir, 'mobile', 'songs-latest.json')
+    mobile_output_path = os.path.join(ROOT_DIR, 'mobile', 'songs-latest.json')
     with open(mobile_output_path, 'wb') as f:
         f.write(serialized_bytes)
 
     # Keep OTA manifest SHA-256 hashes strictly synchronized with songs-latest.json
     for vrel in ('version.json', os.path.join('mobile', 'version.json')):
-        vpath = os.path.join(root_dir, vrel)
+        vpath = os.path.join(ROOT_DIR, vrel)
         if not os.path.exists(vpath):
             continue
         try:

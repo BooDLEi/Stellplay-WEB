@@ -1,7 +1,7 @@
 {
-  "otaVersion": 2026122301,
-  "otaReleaseDate": "2026-12-23",
-  "apkVersionName": "1.13.15",
+  "otaVersion": 2026122401,
+  "otaReleaseDate": "2026-12-24",
+  "apkVersionName": "1.14.0",
   "files": [
     "index.html",
     "assets/css/mobile.css",
@@ -71,22 +71,22 @@
     "assets/icons/members/mary.png"
   ],
   "apk": {
-    "versionCode": 29,
-    "versionName": "1.13.15",
+    "versionCode": 33,
+    "versionName": "1.14.0",
     "url": "https://github.com/BooDLEi/Stellplay-WEB/releases/latest/download/StellPlay-Mobile.apk",
-    "changelog": "v1.13.15 (OTA #2026121103): WebView·네이티브 미디어 세션 및 오디오 포커스 2중 충돌 완전 제거, 상단바 미디어 컨트롤러 응답성·스레드 분리 보강 및 네이티브 상태 진단 표시 추가",
+    "changelog": "v1.14.0 (OTA #2026122401): Media3(ExoPlayer)+SimpleCache·NewPipeExtractor 하이브리드 엔진, 텍스트 복사/붙여넣기 백업·복원 및 auto-/stel- ID 마이그레이션, 예측형 뒤로가기 스택, 재생목록 내부 검색/필터, 시트 닫힘 깜빡임 개선",
     "minRequiredVersionCode": 10,
-    "nativeRequired": true
+    "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "2593d6577a71b43b7a617566be3ef301a9dfca8389355d470da447f406a44e11",
-    "assets/css/mobile.css": "37d462b492d1114df4d3a8bccf31ed06cb3d906e0b254bca61a5a192a8e395a8",
-    "assets/js/mobile-app.js": "b3db3e4f71849fbdeb39b95057311174ac1901bc24049252017c8a3d7231e67f",
+    "index.html": "875289bde0e517cd0a72d3b183afbeddf67d5e7ec5dc15f075c999bde74c6263",
+    "assets/css/mobile.css": "b384125006c8e3d0c61174bcd3aee8caadd3408299d53557ce0e2b246e94360a",
+    "assets/js/mobile-app.js": "583bfda1c29da4e30da03b9ad2ad58d14e10bc34c5fd7fefecf810b78f4d525d",
     "assets/js/mobile-player.js": "4f3963dd6cfa77d5198d9c2f4f07884d5def0afccf0ef4021577a19155a9edeb",
-    "assets/js/songs.js": "5065a7d4367b12a6c987e11e1123706b1026ebda399ae778596ca004432adf51",
-    "assets/js/storage.js": "4e992ec21d05cf9993943badf28d967de7b46de578552576a146316f59cdfff4",
+    "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
+    "assets/js/storage.js": "61c3cc5e39ecb8c9ece46f42c827627ed5abbcea9e8d16d58726d89fa06ed9c3",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
-    "songs-latest.json": "b7abe2f23af4ab536e52eed4151a871b569b3d028c757163ca009374c0495ed9",
+    "songs-latest.json": "347aba696f403be7eef6e2739a14b006b14e71b5c315789af9ca6d1d772951fd",
     "patchnotes_android.txt": "a6ce763162d30f2fc28c4daf2aaab882618ab35b53d52dc49af51e317e7d342d",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
@@ -115,11 +115,11 @@
   "pcFileHashes": {
     "index.html": "7b29ab94ba898909c43139a02d29edfea6fa1ec07c8627ea842f06782073936d",
     "assets/css/style.css": "36e5c7a6c735d94f775559271604190180b570caac08fd66b6f89b84a9ad0c0b",
-    "assets/js/songs.js": "5065a7d4367b12a6c987e11e1123706b1026ebda399ae778596ca004432adf51",
+    "assets/js/songs.js": "d382c08e26af77547bab6ab46f8f54387683375c2b98d71b80e1313e572e5c1c",
     "assets/js/storage.js": "3a94eea5d647b89f81c79a1da17e1e9db96d63684501ecb96f1e10734b5cd560",
     "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
     "assets/js/app.js": "aeec307bec2cef6095dde23e59e3df93755e61487c03dab3fd8c80c1190d8c6e",
-    "songs-latest.json": "b7abe2f23af4ab536e52eed4151a871b569b3d028c757163ca009374c0495ed9",
+    "songs-latest.json": "347aba696f403be7eef6e2739a14b006b14e71b5c315789af9ca6d1d772951fd",
     "patchnotes_pc.txt": "038eb9a6941d8881760057e26c40448cc7fbfc02c67eda6998e75d1854b97472",
     "patchnotes_web.txt": "b1fb1ce6ab1c045c3817f90d1ca25827999019d8ce2c14390114cd6bf2d9f0ff",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
@@ -146,6 +146,6 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.13.18",
-  "nativeRequired": true
+  "webVersionName": "1.14.0",
+  "nativeRequired": false
 }

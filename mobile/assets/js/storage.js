@@ -810,6 +810,258 @@ const StorageManager = {
         } catch (e) {
             // 오프라인 패스
         }
+    },
+
+    // --- 전체 사용자 데이터 JSON 백업 / 복원 (stellplay-backup-v1) ---
+    exportBackupData() {
+        let customArtistGroups = [];
+        let tabColorOverrides = {};
+        try {
+            const raw = localStorage.getItem('stellplay_custom_artist_groups');
+            const parsed = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(parsed)) customArtistGroups = parsed;
+        } catch (_) {}
+        try {
+            const raw = localStorage.getItem('stellplay_tab_color_overrides');
+            const parsed = raw ? JSON.parse(raw) : {};
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) tabColorOverrides = parsed;
+        } catch (_) {}
+        const settings = this.getSettings();
+        const theme = localStorage.getItem('stellplay_theme') || (settings && settings.theme) || 'dark';
+        return {
+            schema: 'stellplay-backup-v1',
+            exportedAt: new Date().toISOString(),
+            data: {
+                favorites: this.getFavorites(),
+                playlists: this.getPlaylists(false),
+                history: this.getHistory(),
+                settings,
+                customSabis: this.getCustomSabis(),
+                songOverrides: this.getSongOverrides(),
+                customSongs: this.getCustomSongs(),
+                hiddenSongs: this.getHiddenSongs(),
+                customArtistGroups,
+                tabColorOverrides,
+                theme
+            }
+        };
+    },
+
+    importBackupData(parsed) {
+        if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'stellplay-backup-v1' || !parsed.data || typeof parsed.data !== 'object') {
+            return { ok: false, error: '지원하지 않거나 손상된 StellPlay 백업 파일입니다.' };
+        }
+        const d = parsed.data;
+        const counts = {};
+        try {
+            if (Array.isArray(d.favorites)) {
+                localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(d.favorites));
+                counts.favorites = d.favorites.length;
+            }
+            if (Array.isArray(d.playlists)) {
+                const cleanPl = d.playlists.filter(p => p && p.id !== 'pl-history');
+                localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(cleanPl));
+                counts.playlists = cleanPl.length;
+            }
+            if (Array.isArray(d.history)) {
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(d.history.slice(0, 100)));
+                counts.history = Math.min(d.history.length, 100);
+            }
+            if (d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)) {
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(d.settings));
+            }
+            if (d.customSabis && typeof d.customSabis === 'object' && !Array.isArray(d.customSabis)) {
+                localStorage.setItem('stellplay_custom_sabi', JSON.stringify(d.customSabis));
+                counts.customSabis = Object.keys(d.customSabis).length;
+            }
+            if (d.songOverrides && typeof d.songOverrides === 'object' && !Array.isArray(d.songOverrides)) {
+                localStorage.setItem(STORAGE_KEYS.SONG_OVERRIDES, JSON.stringify(d.songOverrides));
+                counts.songOverrides = Object.keys(d.songOverrides).length;
+            }
+            if (Array.isArray(d.customSongs)) {
+                localStorage.setItem('stellplay_custom_songs', JSON.stringify(d.customSongs));
+                counts.customSongs = d.customSongs.length;
+            }
+            if (Array.isArray(d.hiddenSongs)) {
+                localStorage.setItem('stellplay_hidden_songs', JSON.stringify(d.hiddenSongs));
+                counts.hiddenSongs = d.hiddenSongs.length;
+            }
+            if (Array.isArray(d.customArtistGroups)) {
+                localStorage.setItem('stellplay_custom_artist_groups', JSON.stringify(d.customArtistGroups));
+                counts.customArtistGroups = d.customArtistGroups.length;
+            }
+            if (d.tabColorOverrides && typeof d.tabColorOverrides === 'object' && !Array.isArray(d.tabColorOverrides)) {
+                localStorage.setItem('stellplay_tab_color_overrides', JSON.stringify(d.tabColorOverrides));
+            }
+            if (typeof d.theme === 'string' && (d.theme === 'dark' || d.theme === 'light')) {
+                localStorage.setItem('stellplay_theme', d.theme);
+            }
+
+            Object.keys(this._memCache).forEach(k => { this._memCache[k] = null; });
+            if (typeof window !== 'undefined' && typeof window.invalidateSongsCache === 'function') {
+                window.invalidateSongsCache();
+            }
+            window.dispatchEvent(new CustomEvent('stellplay:favoritesUpdated', { detail: {} }));
+            window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
+            window.dispatchEvent(new CustomEvent('stellplay:historyUpdated', { detail: { history: this.getHistory() } }));
+            return { ok: true, counts };
+        } catch (e) {
+            return { ok: false, error: '복원 중 오류 발생: ' + (e && e.message ? e.message : '알 수 없는 오류') };
+        }
+    },
+
+    // --- auto-{ytId} ↔ stel-{ytId} ID 자동 마이그레이션 ---
+    migrateSongIds(allSongs) {
+        if (!Array.isArray(allSongs) || allSongs.length === 0) {
+            return { migratedCount: 0 };
+        }
+        const validIds = new Set();
+        const byYoutubeId = new Map();
+        const stripPrefix = (id) => (typeof id === 'string' ? id.replace(/^(?:auto-|stel-)/, '') : '');
+
+        for (const s of allSongs) {
+            if (!s || !s.id) continue;
+            validIds.add(s.id);
+            const ytId = s.youtubeId || stripPrefix(s.id);
+            if (ytId && !byYoutubeId.has(ytId)) {
+                byYoutubeId.set(ytId, s.id);
+            }
+        }
+
+        const resolveId = (id) => {
+            if (typeof id !== 'string' || !id) return id;
+            if (validIds.has(id)) return id;
+            const ytId = stripPrefix(id);
+            if (ytId && byYoutubeId.has(ytId)) {
+                return byYoutubeId.get(ytId);
+            }
+            return id;
+        };
+
+        let migratedCount = 0;
+
+        const migrateIdArray = (arr) => {
+            if (!Array.isArray(arr)) return { changed: false, list: arr };
+            let changed = false;
+            const seen = new Set();
+            const out = [];
+            for (const item of arr) {
+                const resolved = resolveId(item);
+                if (resolved !== item) {
+                    changed = true;
+                    migratedCount++;
+                }
+                if (typeof resolved === 'string' && resolved) {
+                    if (seen.has(resolved)) {
+                        changed = true;
+                        continue;
+                    }
+                    seen.add(resolved);
+                    out.push(resolved);
+                }
+            }
+            return { changed, list: out };
+        };
+
+        const migrateKeyedObject = (storageKey) => {
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (!raw) return false;
+                const obj = JSON.parse(raw);
+                if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+                let changed = false;
+                const nextObj = {};
+                for (const key of Object.keys(obj)) {
+                    const resolved = resolveId(key);
+                    if (resolved !== key) {
+                        changed = true;
+                        migratedCount++;
+                        if (!Object.prototype.hasOwnProperty.call(nextObj, resolved)
+                                && !Object.prototype.hasOwnProperty.call(obj, resolved)) {
+                            nextObj[resolved] = obj[key];
+                        }
+                    } else {
+                        nextObj[key] = obj[key];
+                    }
+                }
+                if (changed) {
+                    localStorage.setItem(storageKey, JSON.stringify(nextObj));
+                }
+                return changed;
+            } catch (_) {
+                return false;
+            }
+        };
+
+        let anyChanged = false;
+
+        try {
+            const rawFav = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+            if (rawFav) {
+                const res = migrateIdArray(JSON.parse(rawFav));
+                if (res.changed) {
+                    localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawPl = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
+            if (rawPl) {
+                const pls = JSON.parse(rawPl);
+                if (Array.isArray(pls)) {
+                    let plChanged = false;
+                    for (const pl of pls) {
+                        if (pl && Array.isArray(pl.songIds)) {
+                            const res = migrateIdArray(pl.songIds);
+                            if (res.changed) {
+                                pl.songIds = res.list;
+                                plChanged = true;
+                            }
+                        }
+                    }
+                    if (plChanged) {
+                        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(pls));
+                        anyChanged = true;
+                    }
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+            if (rawHist) {
+                const res = migrateIdArray(JSON.parse(rawHist));
+                if (res.changed) {
+                    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawHidden = localStorage.getItem('stellplay_hidden_songs');
+            if (rawHidden) {
+                const res = migrateIdArray(JSON.parse(rawHidden));
+                if (res.changed) {
+                    localStorage.setItem('stellplay_hidden_songs', JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        if (migrateKeyedObject('stellplay_custom_sabi')) anyChanged = true;
+        if (migrateKeyedObject(STORAGE_KEYS.SONG_OVERRIDES)) anyChanged = true;
+
+        if (anyChanged) {
+            Object.keys(this._memCache).forEach(k => { this._memCache[k] = null; });
+            if (typeof window !== 'undefined' && typeof window.invalidateSongsCache === 'function') {
+                window.invalidateSongsCache();
+            }
+        }
+
+        return { migratedCount };
     }
 };
 

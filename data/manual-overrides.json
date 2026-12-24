@@ -1,0 +1,148 @@
+{
+  "tracks": {
+    "vPYXOD9Q-Ek": {
+      "sabi": {
+        "start": 39,
+        "end": 75,
+        "chorusStart": 43
+      },
+      "sabiSource": "verified"
+    },
+    "y8IsPXkhjwM": {
+      "sabi": {
+        "start": 60,
+        "end": 96,
+        "chorusStart": 64
+      },
+      "sabiSource": "verified"
+    },
+    "LmOl01G4DR4": {
+      "title": "打上花火 (타상연화)",
+      "members": ["hina", "rin"],
+      "defaultMember": "hina",
+      "type": "cover",
+      "publishedAt": "2026-10-21"
+    },
+    "3Xf1Wt7Z-RY": {
+      "title": "革命道中 (혁명도중)",
+      "members": ["shibuki"],
+      "defaultMember": "shibuki",
+      "type": "cover",
+      "publishedAt": "2026-10-20"
+    },
+    "EKEts5IShas": {
+      "title": "별이 시작되는 곳",
+      "members": ["toa", "rang", "hiyori", "mary"],
+      "defaultMember": "group",
+      "type": "original",
+      "publishedAt": "2026-10-20"
+    },
+    "VuyZF2VYAfU": {
+      "title": "CH4NGE (체인지)",
+      "members": ["riko"],
+      "defaultMember": "riko",
+      "type": "cover",
+      "publishedAt": "2026-10-19"
+    },
+    "rKQptWhAvO0": {
+      "title": "東京テディベア (도쿄 테디베어)",
+      "members": ["mary"],
+      "defaultMember": "mary",
+      "type": "cover",
+      "publishedAt": "2026-10-16"
+    },
+    "ouKcRBeyKbk": {
+      "title": "ゆうれいになりたい (유령이 되고싶어)",
+      "members": ["hiyori"],
+      "defaultMember": "hiyori",
+      "type": "cover",
+      "publishedAt": "2026-10-16"
+    },
+    "iAoU1UGPoXc": {
+      "title": "호랑풍류가 (나와 호랑이님 OST)",
+      "members": ["rang"],
+      "defaultMember": "rang",
+      "type": "cover",
+      "publishedAt": "2026-10-15"
+    },
+    "MZNKiadMo3U": {
+      "title": "第六感 (제육감)",
+      "members": ["toa"],
+      "defaultMember": "toa",
+      "type": "cover",
+      "publishedAt": "2026-10-15"
+    },
+    "JLM7z8afU4s": {
+      "title": "ア・プリオリ (아 프리오리)"
+    },
+    "kNzGpNEdBqw": {
+      "title": "オーバーライド (오버라이드)"
+    },
+    "Qi_JLmXBFFo": {
+      "title": "不可幸力 (불가행력)"
+    },
+    "Qngf5HNfl6Q": {
+      "title": "少女レイ (소녀레이)"
+    },
+    "FzefgoF26Ac": {
+      "title": "여우의 별자리 (명조:워더링 웨이브 OST)"
+    },
+    "F7kdEX0VRss": {
+      "title": "Dance The Night Away"
+    },
+    "y-rdBQSrzSs": {
+      "title": "Dynamite"
+    },
+    "qv_VVUJOt0M": {
+      "title": "까탈레나"
+    },
+    "npwilOOckxY": {
+      "title": "キミに100パーセント (너에게 100퍼센트)"
+    },
+    "P_oxx3_VpIY": {
+      "title": "악당주의보"
+    },
+    "tD9N1BhSrCI": {
+      "title": "별을 쫓던 빛에게"
+    },
+    "gGQqeRJub3E": {
+      "title": "히어로"
+    },
+    "2jSW47-0smE": {
+      "title": "마지막으로"
+    },
+    "-RrbCkl3YJo": {
+      "title": "メルト (멜트)"
+    },
+    "LxqwR1KE81o": {
+      "title": "アカシア (아카시아)"
+    },
+    "KmH0RhhenzE": {
+      "title": "deja vu"
+    },
+    "blFr5w6o2jQ": {
+      "title": "아이와 나의 바다"
+    },
+    "Zetk77I6_s8": {
+      "title": "おつかれsummer (수고했어 summer)"
+    },
+    "uBtFoUXR9Qc": {
+      "title": "千鳥 (물떼새)"
+    },
+    "zQp6ZZAT6ew": {
+      "title": "もしもし？ (모시모시?)"
+    },
+    "yuxa6o1_scc": {
+      "title": "ライラック (라일락)"
+    },
+    "ekINzN4PQmo": {
+      "title": "아틀란티스 소녀"
+    },
+    "fXoGiuE6e-I": {
+      "title": "Loop in June (명조:워더링 웨이브 OST)"
+    },
+    "bmFg-paLaMI": {
+      "title": "ブレインロット (브레인 롯)"
+    }
+  }
+}

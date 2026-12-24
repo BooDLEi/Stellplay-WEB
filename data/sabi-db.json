@@ -1,0 +1,3258 @@
+{
+  "-RrbCkl3YJo": {
+    "start": 61,
+    "end": 97,
+    "chorusStart": 65,
+    "source": "heatmap",
+    "confidence": 0.83,
+    "updatedAt": "2026-12-24"
+  },
+  "-a6y64hn4DA": {
+    "start": 35,
+    "end": 71,
+    "chorusStart": 39,
+    "source": "heatmap",
+    "confidence": 0.74,
+    "updatedAt": "2026-12-24"
+  },
+  "-uRxUMJ-exw": {
+    "start": 167,
+    "end": 203,
+    "chorusStart": 171,
+    "source": "heatmap",
+    "confidence": 0.789,
+    "updatedAt": "2026-12-24"
+  },
+  "-yY4Ijb06zg": {
+    "start": 42,
+    "end": 78,
+    "chorusStart": 46,
+    "source": "audio_dsp",
+    "confidence": 0.834,
+    "updatedAt": "2026-12-24"
+  },
+  "00pp5w9_Cr0": {
+    "start": 69,
+    "end": 105,
+    "chorusStart": 73,
+    "source": "heatmap",
+    "confidence": 0.835,
+    "updatedAt": "2026-12-24"
+  },
+  "090EFw_FDjU": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "heatmap",
+    "confidence": 0.835,
+    "updatedAt": "2026-12-24"
+  },
+  "0nVQggWAzyE": {
+    "start": 53,
+    "end": 89,
+    "chorusStart": 57,
+    "source": "heatmap",
+    "confidence": 0.707,
+    "updatedAt": "2026-12-24"
+  },
+  "1HCo6-YL9AY": {
+    "start": 191,
+    "end": 227,
+    "chorusStart": 195,
+    "source": "heatmap",
+    "confidence": 0.678,
+    "updatedAt": "2026-12-24"
+  },
+  "1HSTjpAEgVY": {
+    "start": 53,
+    "end": 89,
+    "chorusStart": 57,
+    "source": "heatmap",
+    "confidence": 0.687,
+    "updatedAt": "2026-12-24"
+  },
+  "1rPwUSi_1SA": {
+    "start": 59,
+    "end": 95,
+    "chorusStart": 63,
+    "source": "audio_dsp",
+    "confidence": 0.906,
+    "updatedAt": "2026-12-24"
+  },
+  "209_dJOJa0Y": {
+    "start": 86,
+    "end": 122,
+    "chorusStart": 90,
+    "source": "heatmap",
+    "confidence": 0.816,
+    "updatedAt": "2026-12-24"
+  },
+  "2Vbktv5zLgc": {
+    "start": 187,
+    "end": 223,
+    "chorusStart": 191,
+    "source": "heatmap",
+    "confidence": 0.801,
+    "updatedAt": "2026-12-24"
+  },
+  "2Wr4WCH1leY": {
+    "start": 66,
+    "end": 102,
+    "chorusStart": 70,
+    "source": "heatmap",
+    "confidence": 0.814,
+    "updatedAt": "2026-12-24"
+  },
+  "2h-xow2kpDs": {
+    "start": 133,
+    "end": 169,
+    "chorusStart": 137,
+    "source": "heatmap",
+    "confidence": 0.742,
+    "updatedAt": "2026-12-24"
+  },
+  "2jSW47-0smE": {
+    "start": 99,
+    "end": 135,
+    "chorusStart": 103,
+    "source": "heatmap",
+    "confidence": 0.712,
+    "updatedAt": "2026-12-24"
+  },
+  "2qEGFmXROQ4": {
+    "start": 92,
+    "end": 128,
+    "chorusStart": 96,
+    "source": "heatmap",
+    "confidence": 0.752,
+    "updatedAt": "2026-12-24"
+  },
+  "30dd8K_i-38": {
+    "start": 75,
+    "end": 111,
+    "chorusStart": 79,
+    "source": "audio_dsp",
+    "confidence": 0.909,
+    "updatedAt": "2026-12-24"
+  },
+  "39_zaFVluAw": {
+    "start": 149,
+    "end": 185,
+    "chorusStart": 153,
+    "source": "heatmap",
+    "confidence": 0.704,
+    "updatedAt": "2026-12-24"
+  },
+  "3EPEqL_ap-M": {
+    "start": 51,
+    "end": 87,
+    "chorusStart": 55,
+    "source": "audio_dsp",
+    "confidence": 0.761,
+    "updatedAt": "2026-12-24"
+  },
+  "3PxbqWrDCz4": {
+    "start": 191,
+    "end": 227,
+    "chorusStart": 195,
+    "source": "heatmap",
+    "confidence": 0.871,
+    "updatedAt": "2026-12-24"
+  },
+  "3Xf1Wt7Z-RY": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.707,
+    "updatedAt": "2026-12-24"
+  },
+  "3Y7Ek6YSGPE": {
+    "start": 76,
+    "end": 112,
+    "chorusStart": 80,
+    "source": "audio_dsp",
+    "confidence": 0.866,
+    "updatedAt": "2026-12-24"
+  },
+  "3_0Ut2tlxLM": {
+    "start": 119,
+    "end": 155,
+    "chorusStart": 123,
+    "source": "heatmap",
+    "confidence": 0.72,
+    "updatedAt": "2026-12-24"
+  },
+  "3qRN6mQJ4K4": {
+    "start": 180,
+    "end": 216,
+    "chorusStart": 184,
+    "source": "heatmap",
+    "confidence": 0.684,
+    "updatedAt": "2026-12-24"
+  },
+  "4-m0OyXFbQ4": {
+    "start": 173,
+    "end": 209,
+    "chorusStart": 177,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "4OzmA6a8sqY": {
+    "start": 95,
+    "end": 131,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.721,
+    "updatedAt": "2026-12-24"
+  },
+  "4_Aknw7fm_8": {
+    "start": 146,
+    "end": 182,
+    "chorusStart": 150,
+    "source": "heatmap",
+    "confidence": 0.799,
+    "updatedAt": "2026-12-24"
+  },
+  "4nVjnxK4j0c": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.827,
+    "updatedAt": "2026-12-24"
+  },
+  "52c6CGaZBD8": {
+    "start": 45,
+    "end": 81,
+    "chorusStart": 49,
+    "source": "heatmap",
+    "confidence": 0.737,
+    "updatedAt": "2026-12-24"
+  },
+  "5iYsqcKaQuw": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "5j8voUwxzmU": {
+    "start": 115,
+    "end": 151,
+    "chorusStart": 119,
+    "source": "heatmap",
+    "confidence": 0.695,
+    "updatedAt": "2026-12-24"
+  },
+  "5kTp7SQCR_Y": {
+    "start": 152,
+    "end": 188,
+    "chorusStart": 156,
+    "source": "heatmap",
+    "confidence": 0.725,
+    "updatedAt": "2026-12-24"
+  },
+  "5rQSMZLi5z4": {
+    "start": 68,
+    "end": 104,
+    "chorusStart": 72,
+    "source": "heatmap",
+    "confidence": 0.702,
+    "updatedAt": "2026-12-24"
+  },
+  "5u6yVIVXF60": {
+    "start": 118,
+    "end": 154,
+    "chorusStart": 122,
+    "source": "heatmap",
+    "confidence": 0.757,
+    "updatedAt": "2026-12-24"
+  },
+  "5uOxZswwBx4": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "6-Kz5sWJBg4": {
+    "start": 150,
+    "end": 186,
+    "chorusStart": 154,
+    "source": "heatmap",
+    "confidence": 0.743,
+    "updatedAt": "2026-12-24"
+  },
+  "66axQApR3rM": {
+    "start": 92,
+    "end": 128,
+    "chorusStart": 96,
+    "source": "audio_dsp",
+    "confidence": 0.847,
+    "updatedAt": "2026-12-24"
+  },
+  "6A04OifrfR0": {
+    "start": 166,
+    "end": 202,
+    "chorusStart": 170,
+    "source": "heatmap",
+    "confidence": 0.713,
+    "updatedAt": "2026-12-24"
+  },
+  "6Q78RPXk2es": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.718,
+    "updatedAt": "2026-12-24"
+  },
+  "6RKyMwilHJ0": {
+    "start": 129,
+    "end": 165,
+    "chorusStart": 133,
+    "source": "heatmap",
+    "confidence": 0.708,
+    "updatedAt": "2026-12-24"
+  },
+  "6cv-HiNVgqA": {
+    "start": 175,
+    "end": 211,
+    "chorusStart": 179,
+    "source": "heatmap",
+    "confidence": 0.737,
+    "updatedAt": "2026-12-24"
+  },
+  "6eb-U8R0nHQ": {
+    "start": 141,
+    "end": 177,
+    "chorusStart": 145,
+    "source": "heatmap",
+    "confidence": 0.728,
+    "updatedAt": "2026-12-24"
+  },
+  "6gEc7lUi6xs": {
+    "start": 42,
+    "end": 78,
+    "chorusStart": 46,
+    "source": "heatmap",
+    "confidence": 0.735,
+    "updatedAt": "2026-12-24"
+  },
+  "6mVByQMyxdY": {
+    "start": 675,
+    "end": 711,
+    "chorusStart": 679,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "76CJ6U2nxeY": {
+    "start": 33,
+    "end": 69,
+    "chorusStart": 37,
+    "source": "heatmap",
+    "confidence": 0.74,
+    "updatedAt": "2026-12-24"
+  },
+  "7CQuc6Jf4UE": {
+    "start": 33,
+    "end": 69,
+    "chorusStart": 37,
+    "source": "heatmap",
+    "confidence": 0.738,
+    "updatedAt": "2026-12-24"
+  },
+  "7gYDCoiV7cc": {
+    "start": 20,
+    "end": 56,
+    "chorusStart": 24,
+    "source": "audio_dsp",
+    "confidence": 0.787,
+    "updatedAt": "2026-12-24"
+  },
+  "7idkUwtf-0I": {
+    "start": 146,
+    "end": 182,
+    "chorusStart": 150,
+    "source": "heatmap",
+    "confidence": 0.775,
+    "updatedAt": "2026-12-24"
+  },
+  "7zsY6Ex9dMI": {
+    "start": 78,
+    "end": 114,
+    "chorusStart": 82,
+    "source": "audio_dsp",
+    "confidence": 0.838,
+    "updatedAt": "2026-12-24"
+  },
+  "8VdlQZQ46D4": {
+    "start": 200,
+    "end": 236,
+    "chorusStart": 204,
+    "source": "heatmap",
+    "confidence": 0.777,
+    "updatedAt": "2026-12-24"
+  },
+  "8gDsaqNwUbo": {
+    "start": 46,
+    "end": 82,
+    "chorusStart": 50,
+    "source": "audio_dsp",
+    "confidence": 0.874,
+    "updatedAt": "2026-12-24"
+  },
+  "8lD-6Xyq4Lg": {
+    "start": 122,
+    "end": 158,
+    "chorusStart": 126,
+    "source": "heatmap",
+    "confidence": 0.75,
+    "updatedAt": "2026-12-24"
+  },
+  "8m8xom23aDY": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.681,
+    "updatedAt": "2026-12-24"
+  },
+  "8shKFjkHabo": {
+    "start": 144,
+    "end": 180,
+    "chorusStart": 148,
+    "source": "heatmap",
+    "confidence": 0.714,
+    "updatedAt": "2026-12-24"
+  },
+  "8vQfO5tT85k": {
+    "start": 100,
+    "end": 136,
+    "chorusStart": 104,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "8z-2uO9Cg2c": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "heatmap",
+    "confidence": 0.74,
+    "updatedAt": "2026-12-24"
+  },
+  "9KFsI34I1bs": {
+    "start": 82,
+    "end": 118,
+    "chorusStart": 86,
+    "source": "heatmap",
+    "confidence": 0.803,
+    "updatedAt": "2026-12-24"
+  },
+  "9S3if_u5n_Q": {
+    "start": 193,
+    "end": 229,
+    "chorusStart": 197,
+    "source": "heatmap",
+    "confidence": 0.77,
+    "updatedAt": "2026-12-24"
+  },
+  "9a_qB79ntPQ": {
+    "start": 72,
+    "end": 108,
+    "chorusStart": 76,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "9hLbsRU2neM": {
+    "start": 50,
+    "end": 86,
+    "chorusStart": 54,
+    "source": "heatmap",
+    "confidence": 0.795,
+    "updatedAt": "2026-12-24"
+  },
+  "9kvoxFiYmWU": {
+    "start": 74,
+    "end": 110,
+    "chorusStart": 78,
+    "source": "heatmap",
+    "confidence": 0.656,
+    "updatedAt": "2026-12-24"
+  },
+  "AH8sMk7otKU": {
+    "start": 107,
+    "end": 143,
+    "chorusStart": 111,
+    "source": "heatmap",
+    "confidence": 0.754,
+    "updatedAt": "2026-12-24"
+  },
+  "AXfEu8_-d-k": {
+    "start": 105,
+    "end": 141,
+    "chorusStart": 109,
+    "source": "heatmap",
+    "confidence": 0.78,
+    "updatedAt": "2026-12-24"
+  },
+  "Akx45HCYgf0": {
+    "start": 159,
+    "end": 195,
+    "chorusStart": 163,
+    "source": "heatmap",
+    "confidence": 0.715,
+    "updatedAt": "2026-12-24"
+  },
+  "Am36NHSuCWQ": {
+    "start": 153,
+    "end": 189,
+    "chorusStart": 157,
+    "source": "heatmap",
+    "confidence": 0.847,
+    "updatedAt": "2026-12-24"
+  },
+  "AsoPg-h-644": {
+    "start": 152,
+    "end": 188,
+    "chorusStart": 156,
+    "source": "heatmap",
+    "confidence": 0.653,
+    "updatedAt": "2026-12-24"
+  },
+  "B5tz8rOMPlU": {
+    "start": 40,
+    "end": 76,
+    "chorusStart": 44,
+    "source": "heatmap",
+    "confidence": 0.791,
+    "updatedAt": "2026-12-24"
+  },
+  "BWNQ5n8ONBk": {
+    "start": 101,
+    "end": 137,
+    "chorusStart": 105,
+    "source": "audio_dsp",
+    "confidence": 0.852,
+    "updatedAt": "2026-12-24"
+  },
+  "BXAuMEpIJjw": {
+    "start": 94,
+    "end": 130,
+    "chorusStart": 98,
+    "source": "heatmap",
+    "confidence": 0.849,
+    "updatedAt": "2026-12-24"
+  },
+  "Bhe35DpMlzk": {
+    "start": 94,
+    "end": 130,
+    "chorusStart": 98,
+    "source": "heatmap",
+    "confidence": 0.788,
+    "updatedAt": "2026-12-24"
+  },
+  "C0hOHzutBRI": {
+    "start": 256,
+    "end": 292,
+    "chorusStart": 260,
+    "source": "heatmap",
+    "confidence": 0.812,
+    "updatedAt": "2026-12-24"
+  },
+  "CGYa8wsbii4": {
+    "start": 25,
+    "end": 61,
+    "chorusStart": 29,
+    "source": "heatmap",
+    "confidence": 0.732,
+    "updatedAt": "2026-12-24"
+  },
+  "CU8hsIhmkwc": {
+    "start": 53,
+    "end": 89,
+    "chorusStart": 57,
+    "source": "heatmap",
+    "confidence": 0.895,
+    "updatedAt": "2026-12-24"
+  },
+  "CbuiRlGeA-g": {
+    "start": 62,
+    "end": 98,
+    "chorusStart": 66,
+    "source": "audio_dsp",
+    "confidence": 0.815,
+    "updatedAt": "2026-12-24"
+  },
+  "CmaLZo-DTlU": {
+    "start": 91,
+    "end": 127,
+    "chorusStart": 95,
+    "source": "heatmap",
+    "confidence": 0.748,
+    "updatedAt": "2026-12-24"
+  },
+  "CokAlegAnsM": {
+    "start": 80,
+    "end": 116,
+    "chorusStart": 84,
+    "source": "heatmap",
+    "confidence": 0.78,
+    "updatedAt": "2026-12-24"
+  },
+  "CtXv2_NBBOU": {
+    "start": 112,
+    "end": 148,
+    "chorusStart": 116,
+    "source": "heatmap",
+    "confidence": 0.68,
+    "updatedAt": "2026-12-24"
+  },
+  "CyOAmEihVHs": {
+    "start": 147,
+    "end": 183,
+    "chorusStart": 151,
+    "source": "heatmap",
+    "confidence": 0.78,
+    "updatedAt": "2026-12-24"
+  },
+  "D0DBLDv_HJM": {
+    "start": 55,
+    "end": 91,
+    "chorusStart": 59,
+    "source": "audio_dsp",
+    "confidence": 0.873,
+    "updatedAt": "2026-12-24"
+  },
+  "D938bjFYmII": {
+    "start": 212,
+    "end": 248,
+    "chorusStart": 216,
+    "source": "heatmap",
+    "confidence": 0.684,
+    "updatedAt": "2026-12-24"
+  },
+  "DHG3s8GF1DM": {
+    "start": 83,
+    "end": 119,
+    "chorusStart": 87,
+    "source": "heatmap",
+    "confidence": 0.804,
+    "updatedAt": "2026-12-24"
+  },
+  "DLFDx_CZwf8": {
+    "start": 81,
+    "end": 117,
+    "chorusStart": 85,
+    "source": "heatmap",
+    "confidence": 0.701,
+    "updatedAt": "2026-12-24"
+  },
+  "DMk4_4Xytz4": {
+    "start": 464,
+    "end": 500,
+    "chorusStart": 468,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "Da77IyHlwao": {
+    "start": 126,
+    "end": 162,
+    "chorusStart": 130,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "DeXGjW0baLo": {
+    "start": 53,
+    "end": 89,
+    "chorusStart": 57,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "DrZMMirj4zo": {
+    "start": 71,
+    "end": 107,
+    "chorusStart": 75,
+    "source": "heatmap",
+    "confidence": 0.742,
+    "updatedAt": "2026-12-24"
+  },
+  "DvFUMLxvyvw": {
+    "start": 54,
+    "end": 90,
+    "chorusStart": 58,
+    "source": "audio_dsp",
+    "confidence": 0.882,
+    "updatedAt": "2026-12-24"
+  },
+  "Dy90S1wHTpM": {
+    "start": 30,
+    "end": 66,
+    "chorusStart": 34,
+    "source": "heatmap",
+    "confidence": 0.776,
+    "updatedAt": "2026-12-24"
+  },
+  "DzSb5b8ehdg": {
+    "start": 262,
+    "end": 298,
+    "chorusStart": 266,
+    "source": "heatmap",
+    "confidence": 0.829,
+    "updatedAt": "2026-12-24"
+  },
+  "EIii4EXsfsU": {
+    "start": 85,
+    "end": 121,
+    "chorusStart": 89,
+    "source": "heatmap",
+    "confidence": 0.728,
+    "updatedAt": "2026-12-24"
+  },
+  "EKEts5IShas": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.952,
+    "updatedAt": "2026-12-24"
+  },
+  "EPRYt6d8oEY": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.695,
+    "updatedAt": "2026-12-24"
+  },
+  "Ei1WobzwsVI": {
+    "start": 123,
+    "end": 159,
+    "chorusStart": 127,
+    "source": "heatmap",
+    "confidence": 0.765,
+    "updatedAt": "2026-12-24"
+  },
+  "EtkolJZEmpg": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.771,
+    "updatedAt": "2026-12-24"
+  },
+  "F7kdEX0VRss": {
+    "start": 77,
+    "end": 113,
+    "chorusStart": 81,
+    "source": "heatmap",
+    "confidence": 0.714,
+    "updatedAt": "2026-12-24"
+  },
+  "FQbUxtR2kuM": {
+    "start": 137,
+    "end": 173,
+    "chorusStart": 141,
+    "source": "heatmap",
+    "confidence": 0.764,
+    "updatedAt": "2026-12-24"
+  },
+  "FyfWg4CLLJE": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "audio_dsp",
+    "confidence": 0.862,
+    "updatedAt": "2026-12-24"
+  },
+  "FzefgoF26Ac": {
+    "start": 144,
+    "end": 180,
+    "chorusStart": 148,
+    "source": "heatmap",
+    "confidence": 0.751,
+    "updatedAt": "2026-12-24"
+  },
+  "G5A-UDCxUiI": {
+    "start": 147,
+    "end": 183,
+    "chorusStart": 151,
+    "source": "heatmap",
+    "confidence": 0.739,
+    "updatedAt": "2026-12-24"
+  },
+  "G5tTozKJRD4": {
+    "start": 116,
+    "end": 152,
+    "chorusStart": 120,
+    "source": "heatmap",
+    "confidence": 0.714,
+    "updatedAt": "2026-12-24"
+  },
+  "GN-rdF8tEpU": {
+    "start": 97,
+    "end": 133,
+    "chorusStart": 101,
+    "source": "heatmap",
+    "confidence": 0.752,
+    "updatedAt": "2026-12-24"
+  },
+  "GdH0TsPznUs": {
+    "start": 136,
+    "end": 172,
+    "chorusStart": 140,
+    "source": "heatmap",
+    "confidence": 0.767,
+    "updatedAt": "2026-12-24"
+  },
+  "GhHcaH6bAHQ": {
+    "start": 43,
+    "end": 79,
+    "chorusStart": 47,
+    "source": "heatmap",
+    "confidence": 0.827,
+    "updatedAt": "2026-12-24"
+  },
+  "H4T4ihraPic": {
+    "start": 56,
+    "end": 92,
+    "chorusStart": 60,
+    "source": "heatmap",
+    "confidence": 0.721,
+    "updatedAt": "2026-12-24"
+  },
+  "HBoqsgRoDw4": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "audio_dsp",
+    "confidence": 0.823,
+    "updatedAt": "2026-12-24"
+  },
+  "HVBL6xHcMRY": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "heatmap",
+    "confidence": 0.786,
+    "updatedAt": "2026-12-24"
+  },
+  "HgHP9deY17g": {
+    "start": 65,
+    "end": 101,
+    "chorusStart": 69,
+    "source": "heatmap",
+    "confidence": 0.766,
+    "updatedAt": "2026-12-24"
+  },
+  "Ho-tW7OsO54": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.8,
+    "updatedAt": "2026-12-24"
+  },
+  "I6bslYOW8Xk": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.704,
+    "updatedAt": "2026-12-24"
+  },
+  "I8hFyN32Ysk": {
+    "start": 116,
+    "end": 152,
+    "chorusStart": 120,
+    "source": "heatmap",
+    "confidence": 0.731,
+    "updatedAt": "2026-12-24"
+  },
+  "IQbeBUIVmdw": {
+    "start": 76,
+    "end": 112,
+    "chorusStart": 80,
+    "source": "heatmap",
+    "confidence": 0.745,
+    "updatedAt": "2026-12-24"
+  },
+  "IRvrDhVYXHQ": {
+    "start": 136,
+    "end": 172,
+    "chorusStart": 140,
+    "source": "heatmap",
+    "confidence": 0.706,
+    "updatedAt": "2026-12-24"
+  },
+  "IoBUWPQ3dwc": {
+    "start": 107,
+    "end": 143,
+    "chorusStart": 111,
+    "source": "audio_dsp",
+    "confidence": 0.906,
+    "updatedAt": "2026-12-24"
+  },
+  "Ip25Jhh5zU0": {
+    "start": 83,
+    "end": 119,
+    "chorusStart": 87,
+    "source": "heatmap",
+    "confidence": 0.791,
+    "updatedAt": "2026-12-24"
+  },
+  "ItUC9TPcb08": {
+    "start": 69,
+    "end": 105,
+    "chorusStart": 73,
+    "source": "heatmap",
+    "confidence": 0.681,
+    "updatedAt": "2026-12-24"
+  },
+  "J49wnPBsyrU": {
+    "start": 157,
+    "end": 193,
+    "chorusStart": 161,
+    "source": "heatmap",
+    "confidence": 0.746,
+    "updatedAt": "2026-12-24"
+  },
+  "JCJyXMJMLRM": {
+    "start": 79,
+    "end": 115,
+    "chorusStart": 83,
+    "source": "heatmap",
+    "confidence": 0.722,
+    "updatedAt": "2026-12-24"
+  },
+  "JLM7z8afU4s": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "heatmap",
+    "confidence": 0.868,
+    "updatedAt": "2026-12-24"
+  },
+  "JTMAVnFAff0": {
+    "start": 27,
+    "end": 63,
+    "chorusStart": 31,
+    "source": "heatmap",
+    "confidence": 0.887,
+    "updatedAt": "2026-12-24"
+  },
+  "JarYu85ctNY": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.805,
+    "updatedAt": "2026-12-24"
+  },
+  "JsnnXkxNGQU": {
+    "start": 140,
+    "end": 176,
+    "chorusStart": 144,
+    "source": "heatmap",
+    "confidence": 0.792,
+    "updatedAt": "2026-12-24"
+  },
+  "Jt6UCd7JhAA": {
+    "start": 112,
+    "end": 148,
+    "chorusStart": 116,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "KJzmhOkm4-E": {
+    "start": 163,
+    "end": 199,
+    "chorusStart": 167,
+    "source": "heatmap",
+    "confidence": 0.849,
+    "updatedAt": "2026-12-24"
+  },
+  "KSCTkOn5Niw": {
+    "start": 70,
+    "end": 106,
+    "chorusStart": 74,
+    "source": "heatmap",
+    "confidence": 0.72,
+    "updatedAt": "2026-12-24"
+  },
+  "KmH0RhhenzE": {
+    "start": 82,
+    "end": 118,
+    "chorusStart": 86,
+    "source": "audio_dsp",
+    "confidence": 0.76,
+    "updatedAt": "2026-12-24"
+  },
+  "KtZi0BN6lwg": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.715,
+    "updatedAt": "2026-12-24"
+  },
+  "L-GJ9pYICDM": {
+    "start": 217,
+    "end": 253,
+    "chorusStart": 221,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "L-pn_xrqQkQ": {
+    "start": 224,
+    "end": 260,
+    "chorusStart": 228,
+    "source": "heatmap",
+    "confidence": 0.728,
+    "updatedAt": "2026-12-24"
+  },
+  "L1haw5kPB7Q": {
+    "start": 145,
+    "end": 181,
+    "chorusStart": 149,
+    "source": "heatmap",
+    "confidence": 0.691,
+    "updatedAt": "2026-12-24"
+  },
+  "LOD3cnxgoZ0": {
+    "start": 62,
+    "end": 98,
+    "chorusStart": 66,
+    "source": "heatmap",
+    "confidence": 0.887,
+    "updatedAt": "2026-12-24"
+  },
+  "LOpOiL7S_0I": {
+    "start": 156,
+    "end": 192,
+    "chorusStart": 160,
+    "source": "heatmap",
+    "confidence": 0.839,
+    "updatedAt": "2026-12-24"
+  },
+  "L_QZzYfB9Ro": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.678,
+    "updatedAt": "2026-12-24"
+  },
+  "LcGrXP-xfHY": {
+    "start": 94,
+    "end": 130,
+    "chorusStart": 98,
+    "source": "audio_dsp",
+    "confidence": 0.856,
+    "updatedAt": "2026-12-24"
+  },
+  "LmOl01G4DR4": {
+    "start": 149,
+    "end": 185,
+    "chorusStart": 153,
+    "source": "heatmap",
+    "confidence": 0.86,
+    "updatedAt": "2026-12-24"
+  },
+  "LxqwR1KE81o": {
+    "start": 198,
+    "end": 234,
+    "chorusStart": 202,
+    "source": "heatmap",
+    "confidence": 0.96,
+    "updatedAt": "2026-12-24"
+  },
+  "MZNKiadMo3U": {
+    "start": 124,
+    "end": 160,
+    "chorusStart": 128,
+    "source": "heatmap",
+    "confidence": 0.76,
+    "updatedAt": "2026-12-24"
+  },
+  "MhdJaaEhiHc": {
+    "start": 95,
+    "end": 131,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "MhtScZvcsiQ": {
+    "start": 174,
+    "end": 210,
+    "chorusStart": 178,
+    "source": "heatmap",
+    "confidence": 0.639,
+    "updatedAt": "2026-12-24"
+  },
+  "MiDetUXu1hw": {
+    "start": 194,
+    "end": 230,
+    "chorusStart": 198,
+    "source": "heatmap",
+    "confidence": 0.778,
+    "updatedAt": "2026-12-24"
+  },
+  "NAu_CVmP-bw": {
+    "start": 141,
+    "end": 177,
+    "chorusStart": 145,
+    "source": "heatmap",
+    "confidence": 0.852,
+    "updatedAt": "2026-12-24"
+  },
+  "NGyCzUHjorI": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.708,
+    "updatedAt": "2026-12-24"
+  },
+  "NYN7FHVktsk": {
+    "start": 115,
+    "end": 151,
+    "chorusStart": 119,
+    "source": "heatmap",
+    "confidence": 0.817,
+    "updatedAt": "2026-12-24"
+  },
+  "N_vYUNEktsA": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "audio_dsp",
+    "confidence": 0.88,
+    "updatedAt": "2026-12-24"
+  },
+  "NcXfMM_TL3A": {
+    "start": 142,
+    "end": 178,
+    "chorusStart": 146,
+    "source": "heatmap",
+    "confidence": 0.648,
+    "updatedAt": "2026-12-24"
+  },
+  "Nmkp68aUw1o": {
+    "start": 215,
+    "end": 251,
+    "chorusStart": 219,
+    "source": "heatmap",
+    "confidence": 0.858,
+    "updatedAt": "2026-12-24"
+  },
+  "Nr3AhMP1lVg": {
+    "start": 180,
+    "end": 216,
+    "chorusStart": 184,
+    "source": "heatmap",
+    "confidence": 0.725,
+    "updatedAt": "2026-12-24"
+  },
+  "Nse1CbmfIj4": {
+    "start": 66,
+    "end": 102,
+    "chorusStart": 70,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "Nt9LQLycIZk": {
+    "start": 74,
+    "end": 110,
+    "chorusStart": 78,
+    "source": "heatmap",
+    "confidence": 0.726,
+    "updatedAt": "2026-12-24"
+  },
+  "O1MqvWf7q58": {
+    "start": 152,
+    "end": 188,
+    "chorusStart": 156,
+    "source": "heatmap",
+    "confidence": 0.701,
+    "updatedAt": "2026-12-24"
+  },
+  "O8p_SsnHGhM": {
+    "start": 130,
+    "end": 166,
+    "chorusStart": 134,
+    "source": "heatmap",
+    "confidence": 0.71,
+    "updatedAt": "2026-12-24"
+  },
+  "ObfmBcrG6D4": {
+    "start": 79,
+    "end": 115,
+    "chorusStart": 83,
+    "source": "heatmap",
+    "confidence": 0.843,
+    "updatedAt": "2026-12-24"
+  },
+  "OgwD6f_tdIY": {
+    "start": 151,
+    "end": 187,
+    "chorusStart": 155,
+    "source": "heatmap",
+    "confidence": 0.848,
+    "updatedAt": "2026-12-24"
+  },
+  "OlJ-7k9Trm0": {
+    "start": 76,
+    "end": 112,
+    "chorusStart": 80,
+    "source": "audio_dsp",
+    "confidence": 0.761,
+    "updatedAt": "2026-12-24"
+  },
+  "OzncrMNY7cw": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "heatmap",
+    "confidence": 0.757,
+    "updatedAt": "2026-12-24"
+  },
+  "P030aTaTgyY": {
+    "start": 51,
+    "end": 87,
+    "chorusStart": 55,
+    "source": "audio_dsp",
+    "confidence": 0.914,
+    "updatedAt": "2026-12-24"
+  },
+  "P51Wh7FO28I": {
+    "start": 90,
+    "end": 126,
+    "chorusStart": 94,
+    "source": "heatmap",
+    "confidence": 0.836,
+    "updatedAt": "2026-12-24"
+  },
+  "PBh8a0GaNFs": {
+    "start": 104,
+    "end": 140,
+    "chorusStart": 108,
+    "source": "heatmap",
+    "confidence": 0.768,
+    "updatedAt": "2026-12-24"
+  },
+  "P_oxx3_VpIY": {
+    "start": 121,
+    "end": 157,
+    "chorusStart": 125,
+    "source": "heatmap",
+    "confidence": 0.758,
+    "updatedAt": "2026-12-24"
+  },
+  "Pag28N1mzxg": {
+    "start": 95,
+    "end": 131,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.855,
+    "updatedAt": "2026-12-24"
+  },
+  "PcM0MCXeWgE": {
+    "start": 67,
+    "end": 103,
+    "chorusStart": 71,
+    "source": "heatmap",
+    "confidence": 0.705,
+    "updatedAt": "2026-12-24"
+  },
+  "PdiTCYldc6k": {
+    "start": 65,
+    "end": 101,
+    "chorusStart": 69,
+    "source": "heatmap",
+    "confidence": 0.707,
+    "updatedAt": "2026-12-24"
+  },
+  "Pgd_XVwBVU0": {
+    "start": 120,
+    "end": 156,
+    "chorusStart": 124,
+    "source": "heatmap",
+    "confidence": 0.775,
+    "updatedAt": "2026-12-24"
+  },
+  "PlbkHHlKO7U": {
+    "start": 42,
+    "end": 78,
+    "chorusStart": 46,
+    "source": "heatmap",
+    "confidence": 0.975,
+    "updatedAt": "2026-12-24"
+  },
+  "PwxagSVntS4": {
+    "start": 163,
+    "end": 199,
+    "chorusStart": 167,
+    "source": "heatmap",
+    "confidence": 0.83,
+    "updatedAt": "2026-12-24"
+  },
+  "PybjJ4CUDF8": {
+    "start": 67,
+    "end": 103,
+    "chorusStart": 71,
+    "source": "heatmap",
+    "confidence": 0.674,
+    "updatedAt": "2026-12-24"
+  },
+  "QDIdN_eBvl0": {
+    "start": 192,
+    "end": 228,
+    "chorusStart": 196,
+    "source": "heatmap",
+    "confidence": 0.715,
+    "updatedAt": "2026-12-24"
+  },
+  "QQYjoOGbUSQ": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "audio_dsp",
+    "confidence": 0.834,
+    "updatedAt": "2026-12-24"
+  },
+  "QXUxnxoOIOI": {
+    "start": 136,
+    "end": 172,
+    "chorusStart": 140,
+    "source": "heatmap",
+    "confidence": 0.791,
+    "updatedAt": "2026-12-24"
+  },
+  "QbSMSvVMHqU": {
+    "start": 77,
+    "end": 113,
+    "chorusStart": 81,
+    "source": "heatmap",
+    "confidence": 0.7,
+    "updatedAt": "2026-12-24"
+  },
+  "QgqiJKX0yq0": {
+    "start": 165,
+    "end": 201,
+    "chorusStart": 169,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "Qi_JLmXBFFo": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.746,
+    "updatedAt": "2026-12-24"
+  },
+  "Qngf5HNfl6Q": {
+    "start": 190,
+    "end": 226,
+    "chorusStart": 194,
+    "source": "heatmap",
+    "confidence": 0.755,
+    "updatedAt": "2026-12-24"
+  },
+  "QuPmTX-GcAU": {
+    "start": 101,
+    "end": 137,
+    "chorusStart": 105,
+    "source": "heatmap",
+    "confidence": 0.746,
+    "updatedAt": "2026-12-24"
+  },
+  "RGrSmTKmBA4": {
+    "start": 57,
+    "end": 93,
+    "chorusStart": 61,
+    "source": "audio_dsp",
+    "confidence": 0.867,
+    "updatedAt": "2026-12-24"
+  },
+  "RLKm8ymJPlo": {
+    "start": 97,
+    "end": 133,
+    "chorusStart": 101,
+    "source": "heatmap",
+    "confidence": 0.643,
+    "updatedAt": "2026-12-24"
+  },
+  "R_B4tmy2DVA": {
+    "start": 141,
+    "end": 177,
+    "chorusStart": 145,
+    "source": "heatmap",
+    "confidence": 0.851,
+    "updatedAt": "2026-12-24"
+  },
+  "R_RAWjqdgTs": {
+    "start": 91,
+    "end": 127,
+    "chorusStart": 95,
+    "source": "heatmap",
+    "confidence": 0.694,
+    "updatedAt": "2026-12-24"
+  },
+  "RbQv87f4mvg": {
+    "start": 61,
+    "end": 97,
+    "chorusStart": 65,
+    "source": "audio_dsp",
+    "confidence": 0.837,
+    "updatedAt": "2026-12-24"
+  },
+  "Rkd03AguDJ4": {
+    "start": 231,
+    "end": 267,
+    "chorusStart": 235,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "Rn7Vns5RJIk": {
+    "start": 45,
+    "end": 81,
+    "chorusStart": 49,
+    "source": "heatmap",
+    "confidence": 0.95,
+    "updatedAt": "2026-12-24"
+  },
+  "RoPzUi4rt9A": {
+    "start": 24,
+    "end": 60,
+    "chorusStart": 28,
+    "source": "audio_dsp",
+    "confidence": 0.794,
+    "updatedAt": "2026-12-24"
+  },
+  "RpX0r_l7FzI": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.676,
+    "updatedAt": "2026-12-24"
+  },
+  "Rr2GjXAgJ9E": {
+    "start": 40,
+    "end": 76,
+    "chorusStart": 44,
+    "source": "heatmap",
+    "confidence": 0.781,
+    "updatedAt": "2026-12-24"
+  },
+  "SIBtVNjRois": {
+    "start": 150,
+    "end": 186,
+    "chorusStart": 154,
+    "source": "heatmap",
+    "confidence": 0.743,
+    "updatedAt": "2026-12-24"
+  },
+  "SRMTyNLUnZY": {
+    "start": 168,
+    "end": 204,
+    "chorusStart": 172,
+    "source": "heatmap",
+    "confidence": 0.712,
+    "updatedAt": "2026-12-24"
+  },
+  "SUJm8SX87DY": {
+    "start": 115,
+    "end": 151,
+    "chorusStart": 119,
+    "source": "heatmap",
+    "confidence": 0.665,
+    "updatedAt": "2026-12-24"
+  },
+  "SeDPbIKzmmI": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.749,
+    "updatedAt": "2026-12-24"
+  },
+  "SiBzI2htX2o": {
+    "start": 59,
+    "end": 95,
+    "chorusStart": 63,
+    "source": "audio_dsp",
+    "confidence": 0.887,
+    "updatedAt": "2026-12-24"
+  },
+  "Sj51pWOnW1o": {
+    "start": 85,
+    "end": 121,
+    "chorusStart": 89,
+    "source": "heatmap",
+    "confidence": 0.759,
+    "updatedAt": "2026-12-24"
+  },
+  "So0ba8NuUq0": {
+    "start": 191,
+    "end": 227,
+    "chorusStart": 195,
+    "source": "heatmap",
+    "confidence": 0.77,
+    "updatedAt": "2026-12-24"
+  },
+  "T10fmu7T4eA": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "audio_dsp",
+    "confidence": 0.903,
+    "updatedAt": "2026-12-24"
+  },
+  "TCPva25tZg8": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.692,
+    "updatedAt": "2026-12-24"
+  },
+  "TDn37k6Ccw0": {
+    "start": 23,
+    "end": 59,
+    "chorusStart": 27,
+    "source": "heatmap",
+    "confidence": 0.765,
+    "updatedAt": "2026-12-24"
+  },
+  "TFkPG0r-W5U": {
+    "start": 86,
+    "end": 122,
+    "chorusStart": 90,
+    "source": "audio_dsp",
+    "confidence": 0.79,
+    "updatedAt": "2026-12-24"
+  },
+  "TM-uVDKQxhg": {
+    "start": 74,
+    "end": 110,
+    "chorusStart": 78,
+    "source": "heatmap",
+    "confidence": 0.772,
+    "updatedAt": "2026-12-24"
+  },
+  "Tejq1P1TF-M": {
+    "start": 62,
+    "end": 98,
+    "chorusStart": 66,
+    "source": "heatmap",
+    "confidence": 0.778,
+    "updatedAt": "2026-12-24"
+  },
+  "Tmjy9uLbMFc": {
+    "start": 35,
+    "end": 71,
+    "chorusStart": 39,
+    "source": "heatmap",
+    "confidence": 0.796,
+    "updatedAt": "2026-12-24"
+  },
+  "TqQFF_wLlR4": {
+    "start": 29,
+    "end": 65,
+    "chorusStart": 33,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "UKzvG2SP5wg": {
+    "start": 54,
+    "end": 90,
+    "chorusStart": 58,
+    "source": "audio_dsp",
+    "confidence": 0.855,
+    "updatedAt": "2026-12-24"
+  },
+  "UWa_OiXDiQA": {
+    "start": 58,
+    "end": 94,
+    "chorusStart": 62,
+    "source": "heatmap",
+    "confidence": 0.84,
+    "updatedAt": "2026-12-24"
+  },
+  "UcFBb927-kU": {
+    "start": 61,
+    "end": 97,
+    "chorusStart": 65,
+    "source": "heatmap",
+    "confidence": 0.822,
+    "updatedAt": "2026-12-24"
+  },
+  "UwtJiwxKfGU": {
+    "start": 75,
+    "end": 111,
+    "chorusStart": 79,
+    "source": "audio_dsp",
+    "confidence": 0.894,
+    "updatedAt": "2026-12-24"
+  },
+  "VITNdv2ZywY": {
+    "start": 96,
+    "end": 132,
+    "chorusStart": 100,
+    "source": "heatmap",
+    "confidence": 0.696,
+    "updatedAt": "2026-12-24"
+  },
+  "VLOeGwI_xgk": {
+    "start": 39,
+    "end": 75,
+    "chorusStart": 43,
+    "source": "heatmap",
+    "confidence": 0.732,
+    "updatedAt": "2026-12-24"
+  },
+  "VTTQJNcmlD0": {
+    "start": 239,
+    "end": 275,
+    "chorusStart": 243,
+    "source": "heatmap",
+    "confidence": 0.843,
+    "updatedAt": "2026-12-24"
+  },
+  "VhBXWT6Oqto": {
+    "start": 208,
+    "end": 244,
+    "chorusStart": 212,
+    "source": "heatmap",
+    "confidence": 0.704,
+    "updatedAt": "2026-12-24"
+  },
+  "VjLC811FeTc": {
+    "start": 126,
+    "end": 162,
+    "chorusStart": 130,
+    "source": "heatmap",
+    "confidence": 0.767,
+    "updatedAt": "2026-12-24"
+  },
+  "VsRyh2LOtBk": {
+    "start": 80,
+    "end": 116,
+    "chorusStart": 84,
+    "source": "heatmap",
+    "confidence": 0.829,
+    "updatedAt": "2026-12-24"
+  },
+  "VuyZF2VYAfU": {
+    "start": 64,
+    "end": 100,
+    "chorusStart": 68,
+    "source": "heatmap",
+    "confidence": 0.722,
+    "updatedAt": "2026-12-24"
+  },
+  "W-Xr4ceMOXI": {
+    "start": 67,
+    "end": 103,
+    "chorusStart": 71,
+    "source": "heatmap",
+    "confidence": 0.661,
+    "updatedAt": "2026-12-24"
+  },
+  "WICzT2lsQa8": {
+    "start": 95,
+    "end": 131,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "WKY-KFCvm-A": {
+    "start": 53,
+    "end": 89,
+    "chorusStart": 57,
+    "source": "heatmap",
+    "confidence": 0.718,
+    "updatedAt": "2026-12-24"
+  },
+  "WpdA5SeBras": {
+    "start": 208,
+    "end": 244,
+    "chorusStart": 212,
+    "source": "heatmap",
+    "confidence": 0.775,
+    "updatedAt": "2026-12-24"
+  },
+  "WykYeuqGxh8": {
+    "start": 48,
+    "end": 84,
+    "chorusStart": 52,
+    "source": "heatmap",
+    "confidence": 0.789,
+    "updatedAt": "2026-12-24"
+  },
+  "X4nHbp5Rm08": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "heatmap",
+    "confidence": 0.785,
+    "updatedAt": "2026-12-24"
+  },
+  "X5FVn2gCvQ0": {
+    "start": 107,
+    "end": 143,
+    "chorusStart": 111,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "XR81lQrRceg": {
+    "start": 132,
+    "end": 168,
+    "chorusStart": 136,
+    "source": "heatmap",
+    "confidence": 0.733,
+    "updatedAt": "2026-12-24"
+  },
+  "Xo1Q-RPAk2c": {
+    "start": 90,
+    "end": 126,
+    "chorusStart": 94,
+    "source": "heatmap",
+    "confidence": 0.914,
+    "updatedAt": "2026-12-24"
+  },
+  "Y3McmrSFy1E": {
+    "start": 102,
+    "end": 138,
+    "chorusStart": 106,
+    "source": "heatmap",
+    "confidence": 0.702,
+    "updatedAt": "2026-12-24"
+  },
+  "Y52kljOrCsc": {
+    "start": 63,
+    "end": 99,
+    "chorusStart": 67,
+    "source": "audio_dsp",
+    "confidence": 0.834,
+    "updatedAt": "2026-12-24"
+  },
+  "YC-QnlIEbJU": {
+    "start": 180,
+    "end": 216,
+    "chorusStart": 184,
+    "source": "heatmap",
+    "confidence": 0.795,
+    "updatedAt": "2026-12-24"
+  },
+  "YJJbVAPTZLg": {
+    "start": 40,
+    "end": 76,
+    "chorusStart": 44,
+    "source": "audio_dsp",
+    "confidence": 0.792,
+    "updatedAt": "2026-12-24"
+  },
+  "YVplo9mgtcs": {
+    "start": 135,
+    "end": 171,
+    "chorusStart": 139,
+    "source": "heatmap",
+    "confidence": 0.74,
+    "updatedAt": "2026-12-24"
+  },
+  "YXIz7U42pgk": {
+    "start": 136,
+    "end": 172,
+    "chorusStart": 140,
+    "source": "heatmap",
+    "confidence": 0.709,
+    "updatedAt": "2026-12-24"
+  },
+  "YcyDo-jp4YM": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.727,
+    "updatedAt": "2026-12-24"
+  },
+  "YorjOBy85ck": {
+    "start": 100,
+    "end": 136,
+    "chorusStart": 104,
+    "source": "audio_dsp",
+    "confidence": 0.832,
+    "updatedAt": "2026-12-24"
+  },
+  "Z5N_XqM9Nl8": {
+    "start": 132,
+    "end": 168,
+    "chorusStart": 136,
+    "source": "heatmap",
+    "confidence": 0.76,
+    "updatedAt": "2026-12-24"
+  },
+  "ZJ7TFaFyYwc": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.897,
+    "updatedAt": "2026-12-24"
+  },
+  "ZL5m1EDh-z8": {
+    "start": 28,
+    "end": 64,
+    "chorusStart": 32,
+    "source": "heatmap",
+    "confidence": 0.904,
+    "updatedAt": "2026-12-24"
+  },
+  "ZMgLAy-VKe4": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.706,
+    "updatedAt": "2026-12-24"
+  },
+  "ZYSQLv_L26Y": {
+    "start": 107,
+    "end": 143,
+    "chorusStart": 111,
+    "source": "heatmap",
+    "confidence": 0.719,
+    "updatedAt": "2026-12-24"
+  },
+  "Zetk77I6_s8": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "ZokeGI54Kqo": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.718,
+    "updatedAt": "2026-12-24"
+  },
+  "_-uHa5KiR90": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.757,
+    "updatedAt": "2026-12-24"
+  },
+  "_4Pv7kBbT-4": {
+    "start": 74,
+    "end": 110,
+    "chorusStart": 78,
+    "source": "heatmap",
+    "confidence": 0.836,
+    "updatedAt": "2026-12-24"
+  },
+  "_8uoathMY0A": {
+    "start": 135,
+    "end": 171,
+    "chorusStart": 139,
+    "source": "heatmap",
+    "confidence": 0.675,
+    "updatedAt": "2026-12-24"
+  },
+  "_BrWJ31tzYs": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "heatmap",
+    "confidence": 0.875,
+    "updatedAt": "2026-12-24"
+  },
+  "_C4t1yi0WDQ": {
+    "start": 36,
+    "end": 72,
+    "chorusStart": 40,
+    "source": "heatmap",
+    "confidence": 0.673,
+    "updatedAt": "2026-12-24"
+  },
+  "_g29-2fUPSA": {
+    "start": 59,
+    "end": 95,
+    "chorusStart": 63,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "_iNHQuaKuig": {
+    "start": 175,
+    "end": 211,
+    "chorusStart": 179,
+    "source": "heatmap",
+    "confidence": 0.672,
+    "updatedAt": "2026-12-24"
+  },
+  "_nYgmgYMdW0": {
+    "start": 60,
+    "end": 96,
+    "chorusStart": 64,
+    "source": "heatmap",
+    "confidence": 0.702,
+    "updatedAt": "2026-12-24"
+  },
+  "_pTBkDP1TE0": {
+    "start": 84,
+    "end": 120,
+    "chorusStart": 88,
+    "source": "heatmap",
+    "confidence": 0.716,
+    "updatedAt": "2026-12-24"
+  },
+  "_t4OxKtCHrg": {
+    "start": 137,
+    "end": 173,
+    "chorusStart": 141,
+    "source": "heatmap",
+    "confidence": 0.758,
+    "updatedAt": "2026-12-24"
+  },
+  "a6imWKGILZA": {
+    "start": 45,
+    "end": 81,
+    "chorusStart": 49,
+    "source": "audio_dsp",
+    "confidence": 0.791,
+    "updatedAt": "2026-12-24"
+  },
+  "aACJnJRuCLs": {
+    "start": 67,
+    "end": 103,
+    "chorusStart": 71,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "aH8Io8klASU": {
+    "start": 54,
+    "end": 90,
+    "chorusStart": 58,
+    "source": "audio_dsp",
+    "confidence": 0.87,
+    "updatedAt": "2026-12-24"
+  },
+  "aUZPqPyLD9s": {
+    "start": 36,
+    "end": 72,
+    "chorusStart": 40,
+    "source": "heatmap",
+    "confidence": 0.739,
+    "updatedAt": "2026-12-24"
+  },
+  "ajDAmJYPQ-U": {
+    "start": 157,
+    "end": 193,
+    "chorusStart": 161,
+    "source": "heatmap",
+    "confidence": 0.767,
+    "updatedAt": "2026-12-24"
+  },
+  "apj5_-osMd4": {
+    "start": 155,
+    "end": 191,
+    "chorusStart": 159,
+    "source": "heatmap",
+    "confidence": 0.898,
+    "updatedAt": "2026-12-24"
+  },
+  "aurVmylo4_Y": {
+    "start": 75,
+    "end": 111,
+    "chorusStart": 79,
+    "source": "heatmap",
+    "confidence": 0.749,
+    "updatedAt": "2026-12-24"
+  },
+  "bEgwL-XL05U": {
+    "start": 119,
+    "end": 155,
+    "chorusStart": 123,
+    "source": "heatmap",
+    "confidence": 0.779,
+    "updatedAt": "2026-12-24"
+  },
+  "bJqdy8925Oc": {
+    "start": 170,
+    "end": 206,
+    "chorusStart": 174,
+    "source": "heatmap",
+    "confidence": 0.849,
+    "updatedAt": "2026-12-24"
+  },
+  "bRa_zAaaCCE": {
+    "start": 38,
+    "end": 74,
+    "chorusStart": 42,
+    "source": "heatmap",
+    "confidence": 0.748,
+    "updatedAt": "2026-12-24"
+  },
+  "bW_htBZ_emA": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.701,
+    "updatedAt": "2026-12-24"
+  },
+  "bdapY46xR7A": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.69,
+    "updatedAt": "2026-12-24"
+  },
+  "blFr5w6o2jQ": {
+    "start": 203,
+    "end": 239,
+    "chorusStart": 207,
+    "source": "heatmap",
+    "confidence": 0.815,
+    "updatedAt": "2026-12-24"
+  },
+  "bmFg-paLaMI": {
+    "start": 69,
+    "end": 105,
+    "chorusStart": 73,
+    "source": "heatmap",
+    "confidence": 0.708,
+    "updatedAt": "2026-12-24"
+  },
+  "bohC14KnON0": {
+    "start": 198,
+    "end": 234,
+    "chorusStart": 202,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "c6G7vRuJyhs": {
+    "start": 174,
+    "end": 210,
+    "chorusStart": 178,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "cGjgCLuyAro": {
+    "start": 162,
+    "end": 198,
+    "chorusStart": 166,
+    "source": "heatmap",
+    "confidence": 0.851,
+    "updatedAt": "2026-12-24"
+  },
+  "cOLX5n5q4yc": {
+    "start": 70,
+    "end": 106,
+    "chorusStart": 74,
+    "source": "audio_dsp",
+    "confidence": 0.87,
+    "updatedAt": "2026-12-24"
+  },
+  "cWnykOC5b_c": {
+    "start": 45,
+    "end": 81,
+    "chorusStart": 49,
+    "source": "heatmap",
+    "confidence": 0.712,
+    "updatedAt": "2026-12-24"
+  },
+  "c_xvBZNKa9g": {
+    "start": 179,
+    "end": 215,
+    "chorusStart": 183,
+    "source": "heatmap",
+    "confidence": 0.969,
+    "updatedAt": "2026-12-24"
+  },
+  "cu9oCSWGFIM": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.865,
+    "updatedAt": "2026-12-24"
+  },
+  "d281GlN0nWo": {
+    "start": 67,
+    "end": 103,
+    "chorusStart": 71,
+    "source": "heatmap",
+    "confidence": 0.805,
+    "updatedAt": "2026-12-24"
+  },
+  "d6MyuSLx4pY": {
+    "start": 31,
+    "end": 67,
+    "chorusStart": 35,
+    "source": "heatmap",
+    "confidence": 0.768,
+    "updatedAt": "2026-12-24"
+  },
+  "d_YvT_ULGkc": {
+    "start": 135,
+    "end": 171,
+    "chorusStart": 139,
+    "source": "heatmap",
+    "confidence": 0.8,
+    "updatedAt": "2026-12-24"
+  },
+  "dglNAGJiDT8": {
+    "start": 111,
+    "end": 147,
+    "chorusStart": 115,
+    "source": "heatmap",
+    "confidence": 0.741,
+    "updatedAt": "2026-12-24"
+  },
+  "dhudKbeIMJg": {
+    "start": 189,
+    "end": 225,
+    "chorusStart": 193,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "dxsiVSbpm8k": {
+    "start": 38,
+    "end": 74,
+    "chorusStart": 42,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "e2Jn_8JWtNw": {
+    "start": 108,
+    "end": 144,
+    "chorusStart": 112,
+    "source": "heatmap",
+    "confidence": 0.712,
+    "updatedAt": "2026-12-24"
+  },
+  "eEnEH7IpQtc": {
+    "start": 121,
+    "end": 157,
+    "chorusStart": 125,
+    "source": "heatmap",
+    "confidence": 0.702,
+    "updatedAt": "2026-12-24"
+  },
+  "eHiPI6fybFo": {
+    "start": 130,
+    "end": 166,
+    "chorusStart": 134,
+    "source": "heatmap",
+    "confidence": 0.699,
+    "updatedAt": "2026-12-24"
+  },
+  "eLJENPbBe8A": {
+    "start": 38,
+    "end": 74,
+    "chorusStart": 42,
+    "source": "heatmap",
+    "confidence": 0.642,
+    "updatedAt": "2026-12-24"
+  },
+  "eNlXPUp9WBw": {
+    "start": 145,
+    "end": 181,
+    "chorusStart": 149,
+    "source": "heatmap",
+    "confidence": 0.713,
+    "updatedAt": "2026-12-24"
+  },
+  "eYaX9aDtlmA": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.798,
+    "updatedAt": "2026-12-24"
+  },
+  "ebnM6X6B1Yg": {
+    "start": 72,
+    "end": 108,
+    "chorusStart": 76,
+    "source": "audio_dsp",
+    "confidence": 0.859,
+    "updatedAt": "2026-12-24"
+  },
+  "eeIMg68ug9Y": {
+    "start": 62,
+    "end": 98,
+    "chorusStart": 66,
+    "source": "audio_dsp",
+    "confidence": 0.785,
+    "updatedAt": "2026-12-24"
+  },
+  "ekINzN4PQmo": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "audio_dsp",
+    "confidence": 0.865,
+    "updatedAt": "2026-12-24"
+  },
+  "f3bB5GgEZxw": {
+    "start": 126,
+    "end": 162,
+    "chorusStart": 130,
+    "source": "heatmap",
+    "confidence": 0.662,
+    "updatedAt": "2026-12-24"
+  },
+  "f7uaxrWNIdE": {
+    "start": 36,
+    "end": 72,
+    "chorusStart": 40,
+    "source": "audio_dsp",
+    "confidence": 0.888,
+    "updatedAt": "2026-12-24"
+  },
+  "fAgAE9JmnOs": {
+    "start": 136,
+    "end": 172,
+    "chorusStart": 140,
+    "source": "heatmap",
+    "confidence": 0.763,
+    "updatedAt": "2026-12-24"
+  },
+  "fLLX2R-RwVE": {
+    "start": 200,
+    "end": 236,
+    "chorusStart": 204,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "fTqvR0U0EC4": {
+    "start": 24,
+    "end": 60,
+    "chorusStart": 28,
+    "source": "heatmap",
+    "confidence": 0.772,
+    "updatedAt": "2026-12-24"
+  },
+  "fXoGiuE6e-I": {
+    "start": 69,
+    "end": 105,
+    "chorusStart": 73,
+    "source": "audio_dsp",
+    "confidence": 0.841,
+    "updatedAt": "2026-12-24"
+  },
+  "fc8eV7D-ANs": {
+    "start": 32,
+    "end": 68,
+    "chorusStart": 36,
+    "source": "heatmap",
+    "confidence": 0.775,
+    "updatedAt": "2026-12-24"
+  },
+  "ffF1XHKR5Ug": {
+    "start": 86,
+    "end": 122,
+    "chorusStart": 90,
+    "source": "heatmap",
+    "confidence": 0.703,
+    "updatedAt": "2026-12-24"
+  },
+  "futqIdI0rOY": {
+    "start": 54,
+    "end": 90,
+    "chorusStart": 58,
+    "source": "audio_dsp",
+    "confidence": 0.912,
+    "updatedAt": "2026-12-24"
+  },
+  "gBWIv6NvLcU": {
+    "start": 58,
+    "end": 94,
+    "chorusStart": 62,
+    "source": "heatmap",
+    "confidence": 0.742,
+    "updatedAt": "2026-12-24"
+  },
+  "gGQqeRJub3E": {
+    "start": 63,
+    "end": 99,
+    "chorusStart": 67,
+    "source": "audio_dsp",
+    "confidence": 0.915,
+    "updatedAt": "2026-12-24"
+  },
+  "gXJMNur50m8": {
+    "start": 66,
+    "end": 102,
+    "chorusStart": 70,
+    "source": "heatmap",
+    "confidence": 0.76,
+    "updatedAt": "2026-12-24"
+  },
+  "gkmnG2pWzys": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.797,
+    "updatedAt": "2026-12-24"
+  },
+  "gnS4fR3H-As": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.962,
+    "updatedAt": "2026-12-24"
+  },
+  "gq3gzxPBOK0": {
+    "start": 162,
+    "end": 198,
+    "chorusStart": 166,
+    "source": "heatmap",
+    "confidence": 0.729,
+    "updatedAt": "2026-12-24"
+  },
+  "h7l0Ho1Fjkg": {
+    "start": 88,
+    "end": 124,
+    "chorusStart": 92,
+    "source": "audio_dsp",
+    "confidence": 0.875,
+    "updatedAt": "2026-12-24"
+  },
+  "hGzklPRul4w": {
+    "start": 34,
+    "end": 70,
+    "chorusStart": 38,
+    "source": "heatmap",
+    "confidence": 0.688,
+    "updatedAt": "2026-12-24"
+  },
+  "hasPSCi2Q0g": {
+    "start": 40,
+    "end": 76,
+    "chorusStart": 44,
+    "source": "heatmap",
+    "confidence": 0.923,
+    "updatedAt": "2026-12-24"
+  },
+  "he2W_4xY5Zo": {
+    "start": 141,
+    "end": 177,
+    "chorusStart": 145,
+    "source": "heatmap",
+    "confidence": 0.797,
+    "updatedAt": "2026-12-24"
+  },
+  "i5ZEIsWt0Fk": {
+    "start": 101,
+    "end": 137,
+    "chorusStart": 105,
+    "source": "audio_dsp",
+    "confidence": 0.916,
+    "updatedAt": "2026-12-24"
+  },
+  "iAoU1UGPoXc": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "heatmap",
+    "confidence": 0.774,
+    "updatedAt": "2026-12-24"
+  },
+  "iCCqSFvz9kM": {
+    "start": 163,
+    "end": 199,
+    "chorusStart": 167,
+    "source": "heatmap",
+    "confidence": 0.73,
+    "updatedAt": "2026-12-24"
+  },
+  "icR-Tg7YZwY": {
+    "start": 32,
+    "end": 68,
+    "chorusStart": 36,
+    "source": "heatmap",
+    "confidence": 0.767,
+    "updatedAt": "2026-12-24"
+  },
+  "imggwZXeePQ": {
+    "start": 90,
+    "end": 126,
+    "chorusStart": 94,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "jFF_fNhYua0": {
+    "start": 113,
+    "end": 149,
+    "chorusStart": 117,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "jHc5yW6iOPk": {
+    "start": 116,
+    "end": 152,
+    "chorusStart": 120,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "jTUOSAmCqeI": {
+    "start": 103,
+    "end": 139,
+    "chorusStart": 107,
+    "source": "heatmap",
+    "confidence": 0.684,
+    "updatedAt": "2026-12-24"
+  },
+  "j_RAn7yvq_0": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "audio_dsp",
+    "confidence": 0.851,
+    "updatedAt": "2026-12-24"
+  },
+  "jvZRK7W7S9Y": {
+    "start": 103,
+    "end": 139,
+    "chorusStart": 107,
+    "source": "heatmap",
+    "confidence": 0.708,
+    "updatedAt": "2026-12-24"
+  },
+  "jyU6GkzD2CA": {
+    "start": 103,
+    "end": 139,
+    "chorusStart": 107,
+    "source": "heatmap",
+    "confidence": 0.885,
+    "updatedAt": "2026-12-24"
+  },
+  "kNzGpNEdBqw": {
+    "start": 32,
+    "end": 68,
+    "chorusStart": 36,
+    "source": "heatmap",
+    "confidence": 0.78,
+    "updatedAt": "2026-12-24"
+  },
+  "kPdB6iGYBBc": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.727,
+    "updatedAt": "2026-12-24"
+  },
+  "lBtlpVXmbYY": {
+    "start": 185,
+    "end": 221,
+    "chorusStart": 189,
+    "source": "heatmap",
+    "confidence": 0.911,
+    "updatedAt": "2026-12-24"
+  },
+  "lXB628gwlzs": {
+    "start": 107,
+    "end": 143,
+    "chorusStart": 111,
+    "source": "audio_dsp",
+    "confidence": 0.904,
+    "updatedAt": "2026-12-24"
+  },
+  "lZHyUw7LWSw": {
+    "start": 184,
+    "end": 220,
+    "chorusStart": 188,
+    "source": "heatmap",
+    "confidence": 0.756,
+    "updatedAt": "2026-12-24"
+  },
+  "lae-GcDKZjo": {
+    "start": 38,
+    "end": 74,
+    "chorusStart": 42,
+    "source": "heatmap",
+    "confidence": 0.782,
+    "updatedAt": "2026-12-24"
+  },
+  "lbBbNysWWCo": {
+    "start": 42,
+    "end": 78,
+    "chorusStart": 46,
+    "source": "heatmap",
+    "confidence": 0.688,
+    "updatedAt": "2026-12-24"
+  },
+  "lfxl4YlY0lE": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.721,
+    "updatedAt": "2026-12-24"
+  },
+  "liPEQZJLQh4": {
+    "start": 139,
+    "end": 175,
+    "chorusStart": 143,
+    "source": "heatmap",
+    "confidence": 0.869,
+    "updatedAt": "2026-12-24"
+  },
+  "lqU0yh_u7Qo": {
+    "start": 56,
+    "end": 92,
+    "chorusStart": 60,
+    "source": "heatmap",
+    "confidence": 0.968,
+    "updatedAt": "2026-12-24"
+  },
+  "lsshc8umnE4": {
+    "start": 80,
+    "end": 116,
+    "chorusStart": 84,
+    "source": "heatmap",
+    "confidence": 0.685,
+    "updatedAt": "2026-12-24"
+  },
+  "m-rIYEw5uAs": {
+    "start": 52,
+    "end": 88,
+    "chorusStart": 56,
+    "source": "audio_dsp",
+    "confidence": 0.836,
+    "updatedAt": "2026-12-24"
+  },
+  "m0Db3CAxzsE": {
+    "start": 157,
+    "end": 193,
+    "chorusStart": 161,
+    "source": "heatmap",
+    "confidence": 0.717,
+    "updatedAt": "2026-12-24"
+  },
+  "m5XU_4r1yV0": {
+    "start": 159,
+    "end": 195,
+    "chorusStart": 163,
+    "source": "heatmap",
+    "confidence": 0.733,
+    "updatedAt": "2026-12-24"
+  },
+  "mdPLl3he6A0": {
+    "start": 145,
+    "end": 181,
+    "chorusStart": 149,
+    "source": "heatmap",
+    "confidence": 0.858,
+    "updatedAt": "2026-12-24"
+  },
+  "nYgMMdYDGak": {
+    "start": 78,
+    "end": 114,
+    "chorusStart": 82,
+    "source": "audio_dsp",
+    "confidence": 0.808,
+    "updatedAt": "2026-12-24"
+  },
+  "naWmFCbwi3M": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.834,
+    "updatedAt": "2026-12-24"
+  },
+  "nknH0KshgpY": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "heatmap",
+    "confidence": 0.818,
+    "updatedAt": "2026-12-24"
+  },
+  "noKfckxJ2PU": {
+    "start": 151,
+    "end": 187,
+    "chorusStart": 155,
+    "source": "heatmap",
+    "confidence": 0.669,
+    "updatedAt": "2026-12-24"
+  },
+  "npwilOOckxY": {
+    "start": 55,
+    "end": 91,
+    "chorusStart": 59,
+    "source": "heatmap",
+    "confidence": 0.74,
+    "updatedAt": "2026-12-24"
+  },
+  "nsZmnwC9ukE": {
+    "start": 127,
+    "end": 163,
+    "chorusStart": 131,
+    "source": "heatmap",
+    "confidence": 0.71,
+    "updatedAt": "2026-12-24"
+  },
+  "nwqIoe_3zbE": {
+    "start": 122,
+    "end": 158,
+    "chorusStart": 126,
+    "source": "heatmap",
+    "confidence": 0.717,
+    "updatedAt": "2026-12-24"
+  },
+  "oAa_PoRopSs": {
+    "start": 26,
+    "end": 62,
+    "chorusStart": 30,
+    "source": "heatmap",
+    "confidence": 0.783,
+    "updatedAt": "2026-12-24"
+  },
+  "obS6uOy8vGs": {
+    "start": 146,
+    "end": 182,
+    "chorusStart": 150,
+    "source": "heatmap",
+    "confidence": 0.689,
+    "updatedAt": "2026-12-24"
+  },
+  "of5l0st1kA8": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "audio_dsp",
+    "confidence": 0.883,
+    "updatedAt": "2026-12-24"
+  },
+  "ouKcRBeyKbk": {
+    "start": 99,
+    "end": 135,
+    "chorusStart": 103,
+    "source": "audio_dsp",
+    "confidence": 0.77,
+    "updatedAt": "2026-12-24"
+  },
+  "pKPPV1RMk-c": {
+    "start": 176,
+    "end": 212,
+    "chorusStart": 180,
+    "source": "heatmap",
+    "confidence": 0.894,
+    "updatedAt": "2026-12-24"
+  },
+  "pM8_wnJ7JsE": {
+    "start": 42,
+    "end": 78,
+    "chorusStart": 46,
+    "source": "heatmap",
+    "confidence": 0.784,
+    "updatedAt": "2026-12-24"
+  },
+  "pgxzbTzvYdY": {
+    "start": 167,
+    "end": 203,
+    "chorusStart": 171,
+    "source": "heatmap",
+    "confidence": 0.714,
+    "updatedAt": "2026-12-24"
+  },
+  "pkypi5nXSYM": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "heatmap",
+    "confidence": 0.864,
+    "updatedAt": "2026-12-24"
+  },
+  "pnU-h63twZM": {
+    "start": 58,
+    "end": 94,
+    "chorusStart": 62,
+    "source": "audio_dsp",
+    "confidence": 0.8,
+    "updatedAt": "2026-12-24"
+  },
+  "prBtBX0wGxc": {
+    "start": 34,
+    "end": 70,
+    "chorusStart": 38,
+    "source": "heatmap",
+    "confidence": 0.724,
+    "updatedAt": "2026-12-24"
+  },
+  "q-QjjmJjU_8": {
+    "start": 34,
+    "end": 70,
+    "chorusStart": 38,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "q2uHl6EJh-k": {
+    "start": 76,
+    "end": 112,
+    "chorusStart": 80,
+    "source": "heatmap",
+    "confidence": 0.748,
+    "updatedAt": "2026-12-24"
+  },
+  "qCUeBAUMv80": {
+    "start": 31,
+    "end": 67,
+    "chorusStart": 35,
+    "source": "heatmap",
+    "confidence": 0.826,
+    "updatedAt": "2026-12-24"
+  },
+  "qNOFi7GzpfM": {
+    "start": 91,
+    "end": 127,
+    "chorusStart": 95,
+    "source": "heatmap",
+    "confidence": 0.823,
+    "updatedAt": "2026-12-24"
+  },
+  "qao2gYtY7bs": {
+    "start": 182,
+    "end": 218,
+    "chorusStart": 186,
+    "source": "heatmap",
+    "confidence": 0.874,
+    "updatedAt": "2026-12-24"
+  },
+  "qpBCZ6kYVb4": {
+    "start": 24,
+    "end": 60,
+    "chorusStart": 28,
+    "source": "heatmap",
+    "confidence": 0.777,
+    "updatedAt": "2026-12-24"
+  },
+  "qv_VVUJOt0M": {
+    "start": 100,
+    "end": 136,
+    "chorusStart": 104,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "rFOYNcD51S0": {
+    "start": 95,
+    "end": 131,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.723,
+    "updatedAt": "2026-12-24"
+  },
+  "rKQptWhAvO0": {
+    "start": 134,
+    "end": 170,
+    "chorusStart": 138,
+    "source": "heatmap",
+    "confidence": 0.839,
+    "updatedAt": "2026-12-24"
+  },
+  "rQaluJS-Tc0": {
+    "start": 56,
+    "end": 92,
+    "chorusStart": 60,
+    "source": "audio_dsp",
+    "confidence": 0.85,
+    "updatedAt": "2026-12-24"
+  },
+  "rRMDL8lcSOY": {
+    "start": 196,
+    "end": 232,
+    "chorusStart": 200,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "rRvumOvx21Y": {
+    "start": 161,
+    "end": 197,
+    "chorusStart": 165,
+    "source": "heatmap",
+    "confidence": 0.815,
+    "updatedAt": "2026-12-24"
+  },
+  "rxarDgejkZg": {
+    "start": 88,
+    "end": 124,
+    "chorusStart": 92,
+    "source": "heatmap",
+    "confidence": 0.738,
+    "updatedAt": "2026-12-24"
+  },
+  "sEYBQaw1vRs": {
+    "start": 56,
+    "end": 92,
+    "chorusStart": 60,
+    "source": "audio_dsp",
+    "confidence": 0.777,
+    "updatedAt": "2026-12-24"
+  },
+  "sWZoIawG0tA": {
+    "start": 116,
+    "end": 152,
+    "chorusStart": 120,
+    "source": "heatmap",
+    "confidence": 0.722,
+    "updatedAt": "2026-12-24"
+  },
+  "suyhkCwKX48": {
+    "start": 64,
+    "end": 100,
+    "chorusStart": 68,
+    "source": "heatmap",
+    "confidence": 0.771,
+    "updatedAt": "2026-12-24"
+  },
+  "t6EzltrzGNo": {
+    "start": 85,
+    "end": 121,
+    "chorusStart": 89,
+    "source": "heatmap",
+    "confidence": 0.706,
+    "updatedAt": "2026-12-24"
+  },
+  "tD9N1BhSrCI": {
+    "start": 125,
+    "end": 161,
+    "chorusStart": 129,
+    "source": "audio_dsp",
+    "confidence": 0.867,
+    "updatedAt": "2026-12-24"
+  },
+  "tKKyDS5lJkA": {
+    "start": 128,
+    "end": 164,
+    "chorusStart": 132,
+    "source": "heatmap",
+    "confidence": 0.699,
+    "updatedAt": "2026-12-24"
+  },
+  "tZQOhC9Ktas": {
+    "start": 55,
+    "end": 91,
+    "chorusStart": 59,
+    "source": "audio_dsp",
+    "confidence": 0.909,
+    "updatedAt": "2026-12-24"
+  },
+  "td73oLSQug0": {
+    "start": 44,
+    "end": 80,
+    "chorusStart": 48,
+    "source": "audio_dsp",
+    "confidence": 0.82,
+    "updatedAt": "2026-12-24"
+  },
+  "tmk0qlr4AeM": {
+    "start": 134,
+    "end": 170,
+    "chorusStart": 138,
+    "source": "audio_dsp",
+    "confidence": 0.904,
+    "updatedAt": "2026-12-24"
+  },
+  "u1UbWeVxhpY": {
+    "start": 46,
+    "end": 82,
+    "chorusStart": 50,
+    "source": "audio_dsp",
+    "confidence": 0.84,
+    "updatedAt": "2026-12-24"
+  },
+  "uBtFoUXR9Qc": {
+    "start": 28,
+    "end": 64,
+    "chorusStart": 32,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "uTj88854gZ0": {
+    "start": 71,
+    "end": 107,
+    "chorusStart": 75,
+    "source": "audio_dsp",
+    "confidence": 0.909,
+    "updatedAt": "2026-12-24"
+  },
+  "uZELKBLxx5k": {
+    "start": 158,
+    "end": 194,
+    "chorusStart": 162,
+    "source": "heatmap",
+    "confidence": 0.71,
+    "updatedAt": "2026-12-24"
+  },
+  "v094-E3Pmtk": {
+    "start": 47,
+    "end": 83,
+    "chorusStart": 51,
+    "source": "heatmap",
+    "confidence": 0.806,
+    "updatedAt": "2026-12-24"
+  },
+  "v2qdpBGHUrE": {
+    "start": 148,
+    "end": 184,
+    "chorusStart": 152,
+    "source": "heatmap",
+    "confidence": 0.732,
+    "updatedAt": "2026-12-24"
+  },
+  "v7UNI2YuqFc": {
+    "start": 87,
+    "end": 123,
+    "chorusStart": 91,
+    "source": "heatmap",
+    "confidence": 0.696,
+    "updatedAt": "2026-12-24"
+  },
+  "v8MjiqzLKTs": {
+    "start": 171,
+    "end": 207,
+    "chorusStart": 175,
+    "source": "heatmap",
+    "confidence": 0.879,
+    "updatedAt": "2026-12-24"
+  },
+  "v8uHfZ1jLWo": {
+    "start": 69,
+    "end": 105,
+    "chorusStart": 73,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "vCHNh5E4eDU": {
+    "start": 38,
+    "end": 74,
+    "chorusStart": 42,
+    "source": "heatmap",
+    "confidence": 0.842,
+    "updatedAt": "2026-12-24"
+  },
+  "vD5g9qVz4zg": {
+    "start": 133,
+    "end": 169,
+    "chorusStart": 137,
+    "source": "heatmap",
+    "confidence": 0.804,
+    "updatedAt": "2026-12-24"
+  },
+  "vM_XT3MeLrc": {
+    "start": 29,
+    "end": 65,
+    "chorusStart": 33,
+    "source": "heatmap",
+    "confidence": 0.811,
+    "updatedAt": "2026-12-24"
+  },
+  "vPFzWl54pt0": {
+    "start": 47,
+    "end": 83,
+    "chorusStart": 51,
+    "source": "heatmap",
+    "confidence": 0.655,
+    "updatedAt": "2026-12-24"
+  },
+  "vPYXOD9Q-Ek": {
+    "start": 39,
+    "end": 75,
+    "chorusStart": 43,
+    "source": "verified",
+    "confidence": 1.0,
+    "updatedAt": "2026-12-24"
+  },
+  "vT3xY5UE4Q4": {
+    "start": 88,
+    "end": 124,
+    "chorusStart": 92,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "vW2U2ZheON4": {
+    "start": 86,
+    "end": 122,
+    "chorusStart": 90,
+    "source": "audio_dsp",
+    "confidence": 0.902,
+    "updatedAt": "2026-12-24"
+  },
+  "wdoM12AJtpk": {
+    "start": 93,
+    "end": 129,
+    "chorusStart": 97,
+    "source": "heatmap",
+    "confidence": 0.819,
+    "updatedAt": "2026-12-24"
+  },
+  "wfZANe71KcM": {
+    "start": 138,
+    "end": 174,
+    "chorusStart": 142,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "wu2a0AeQOCc": {
+    "start": 145,
+    "end": 181,
+    "chorusStart": 149,
+    "source": "heatmap",
+    "confidence": 0.7,
+    "updatedAt": "2026-12-24"
+  },
+  "x534cEGwAEA": {
+    "start": 131,
+    "end": 167,
+    "chorusStart": 135,
+    "source": "heatmap",
+    "confidence": 0.652,
+    "updatedAt": "2026-12-24"
+  },
+  "xDsvYAnq324": {
+    "start": 112,
+    "end": 148,
+    "chorusStart": 116,
+    "source": "heatmap",
+    "confidence": 0.692,
+    "updatedAt": "2026-12-24"
+  },
+  "xKA5wKYMFhM": {
+    "start": 37,
+    "end": 73,
+    "chorusStart": 41,
+    "source": "heatmap",
+    "confidence": 0.739,
+    "updatedAt": "2026-12-24"
+  },
+  "xRkZVxvk55U": {
+    "start": 90,
+    "end": 126,
+    "chorusStart": 94,
+    "source": "heatmap",
+    "confidence": 0.734,
+    "updatedAt": "2026-12-24"
+  },
+  "xhBUCzzfcw8": {
+    "start": 35,
+    "end": 71,
+    "chorusStart": 39,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "xlXotzq2NqM": {
+    "start": 54,
+    "end": 90,
+    "chorusStart": 58,
+    "source": "heatmap",
+    "confidence": 0.962,
+    "updatedAt": "2026-12-24"
+  },
+  "xn1sosP6kKw": {
+    "start": 56,
+    "end": 92,
+    "chorusStart": 60,
+    "source": "heatmap",
+    "confidence": 0.722,
+    "updatedAt": "2026-12-24"
+  },
+  "xqaLEv-Vff4": {
+    "start": 164,
+    "end": 200,
+    "chorusStart": 168,
+    "source": "heatmap",
+    "confidence": 0.732,
+    "updatedAt": "2026-12-24"
+  },
+  "xwuVYaJYERo": {
+    "start": 148,
+    "end": 184,
+    "chorusStart": 152,
+    "source": "heatmap",
+    "confidence": 0.654,
+    "updatedAt": "2026-12-24"
+  },
+  "y-rdBQSrzSs": {
+    "start": 84,
+    "end": 120,
+    "chorusStart": 88,
+    "source": "heatmap",
+    "confidence": 0.722,
+    "updatedAt": "2026-12-24"
+  },
+  "y1nUYj_D1Es": {
+    "start": 185,
+    "end": 221,
+    "chorusStart": 189,
+    "source": "heatmap",
+    "confidence": 0.697,
+    "updatedAt": "2026-12-24"
+  },
+  "y84L-0bz4zo": {
+    "start": 92,
+    "end": 128,
+    "chorusStart": 96,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "y8IsPXkhjwM": {
+    "start": 60,
+    "end": 96,
+    "chorusStart": 64,
+    "source": "verified",
+    "confidence": 1.0,
+    "updatedAt": "2026-12-24"
+  },
+  "yA25-F9SJh0": {
+    "start": 49,
+    "end": 85,
+    "chorusStart": 53,
+    "source": "heatmap",
+    "confidence": 0.872,
+    "updatedAt": "2026-12-24"
+  },
+  "yCVZq40vqLk": {
+    "start": 124,
+    "end": 160,
+    "chorusStart": 128,
+    "source": "heatmap",
+    "confidence": 0.762,
+    "updatedAt": "2026-12-24"
+  },
+  "yRKJ5-vcMUI": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.716,
+    "updatedAt": "2026-12-24"
+  },
+  "yXemOzx8Cw8": {
+    "start": 144,
+    "end": 180,
+    "chorusStart": 148,
+    "source": "heatmap",
+    "confidence": 0.67,
+    "updatedAt": "2026-12-24"
+  },
+  "yiprl7-dU04": {
+    "start": 106,
+    "end": 142,
+    "chorusStart": 110,
+    "source": "heatmap",
+    "confidence": 0.896,
+    "updatedAt": "2026-12-24"
+  },
+  "yitS4QCqCdU": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.782,
+    "updatedAt": "2026-12-24"
+  },
+  "yuxa6o1_scc": {
+    "start": 51,
+    "end": 87,
+    "chorusStart": 55,
+    "source": "heatmap",
+    "confidence": 0.926,
+    "updatedAt": "2026-12-24"
+  },
+  "zHbh6KO1dFo": {
+    "start": 95,
+    "end": 128,
+    "chorusStart": 99,
+    "source": "heatmap",
+    "confidence": 0.98,
+    "updatedAt": "2026-12-24"
+  },
+  "zQp6ZZAT6ew": {
+    "start": 35,
+    "end": 71,
+    "chorusStart": 39,
+    "source": "heatmap",
+    "confidence": 0.812,
+    "updatedAt": "2026-12-24"
+  },
+  "zVNbcnSQrCU": {
+    "start": 126,
+    "end": 162,
+    "chorusStart": 130,
+    "source": "heatmap",
+    "confidence": 0.756,
+    "updatedAt": "2026-12-24"
+  },
+  "zcaAsuA54pI": {
+    "start": 110,
+    "end": 146,
+    "chorusStart": 114,
+    "source": "heatmap",
+    "confidence": 0.896,
+    "updatedAt": "2026-12-24"
+  },
+  "zxVe7IxFbgU": {
+    "start": 109,
+    "end": 145,
+    "chorusStart": 113,
+    "source": "heatmap",
+    "confidence": 0.908,
+    "updatedAt": "2026-12-24"
+  }
+}

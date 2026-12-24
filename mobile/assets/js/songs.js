@@ -223,12 +223,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "vPYXOD9Q-Ek",
         "duration": 155,
         "sabi": {
-            "start": 38,
-            "end": 73,
+            "start": 39,
+            "end": 75,
             "title": "후렴구: 생명의 꽃"
         },
         "publishedAt": "2026-12-22",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "stel-y8IsPXkhjwM",
@@ -244,12 +244,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "y8IsPXkhjwM",
         "duration": 234,
         "sabi": {
-            "start": 58,
-            "end": 93,
+            "start": 60,
+            "end": 96,
             "title": "후렴구: Burning Line"
         },
         "publishedAt": "2026-12-21",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "stel-P030aTaTgyY",
@@ -264,8 +264,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "P030aTaTgyY",
         "duration": 175,
         "sabi": {
-            "start": 43,
-            "end": 78,
+            "start": 51,
+            "end": 87,
             "title": "후렴구: APPETITE"
         },
         "publishedAt": "2026-12-21",
@@ -297,8 +297,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "FyfWg4CLLJE",
         "duration": 166,
         "sabi": {
-            "start": 41,
-            "end": 76,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: FANFARE!"
         },
         "publishedAt": "2026-12-21",
@@ -330,8 +330,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "UwtJiwxKfGU",
         "duration": 215,
         "sabi": {
-            "start": 53,
-            "end": 88,
+            "start": 75,
+            "end": 111,
             "title": "후렴구: Christmas just makes me happy"
         },
         "publishedAt": "2026-12-21",
@@ -350,12 +350,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "uZELKBLxx5k",
         "duration": 237,
         "sabi": {
-            "start": 59,
-            "end": 94,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: 紅蓮華 (홍련화)"
         },
         "publishedAt": "2026-12-16",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "stel-wdoM12AJtpk",
@@ -370,12 +370,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "wdoM12AJtpk",
         "duration": 155,
         "sabi": {
-            "start": 38,
-            "end": 73,
+            "start": 93,
+            "end": 129,
             "title": "후렴구: 야라라라"
         },
         "publishedAt": "2026-12-13",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "stel-TCPva25tZg8",
@@ -390,8 +390,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "TCPva25tZg8",
         "duration": 198,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: ねむるまち (잠드는 거리)"
         },
         "publishedAt": "2026-12-12",
@@ -410,8 +410,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "FQbUxtR2kuM",
         "duration": 235,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 137,
+            "end": 173,
             "title": "후렴구: ERROR"
         },
         "publishedAt": "2026-11-30",
@@ -430,8 +430,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "2h-xow2kpDs",
         "duration": 222,
         "sabi": {
-            "start": 55,
-            "end": 90,
+            "start": 133,
+            "end": 169,
             "title": "후렴구: 時ノ雨、最終戦争 (시간의 비, 최종전쟁)"
         },
         "publishedAt": "2026-11-29",
@@ -450,8 +450,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rFOYNcD51S0",
         "duration": 158,
         "sabi": {
-            "start": 40,
-            "end": 75,
+            "start": 95,
+            "end": 131,
             "title": "후렴구: Toxic till the end"
         },
         "publishedAt": "2026-11-28",
@@ -470,8 +470,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "BWNQ5n8ONBk",
         "duration": 210,
         "sabi": {
-            "start": 56,
-            "end": 92,
+            "start": 101,
+            "end": 137,
             "title": "후렴구: 별빛 걸음 (Starlight Step)"
         },
         "publishedAt": "2026-11-27",
@@ -490,8 +490,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QuPmTX-GcAU",
         "duration": 188,
         "sabi": {
-            "start": 42,
-            "end": 76,
+            "start": 101,
+            "end": 137,
             "title": "후렴구: HELP!!"
         },
         "publishedAt": "2026-11-22",
@@ -510,8 +510,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lae-GcDKZjo",
         "duration": 81,
         "sabi": {
-            "start": 25,
-            "end": 55,
+            "start": 38,
+            "end": 74,
             "title": "후렴구: 자그만 기적"
         },
         "publishedAt": "2026-11-20",
@@ -530,8 +530,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8lD-6Xyq4Lg",
         "duration": 192,
         "sabi": {
-            "start": 45,
-            "end": 85,
+            "start": 122,
+            "end": 158,
             "title": "후렴구: 발랄라이카"
         },
         "publishedAt": "2026-11-11",
@@ -550,8 +550,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Z5N_XqM9Nl8",
         "duration": 216,
         "sabi": {
-            "start": 50,
-            "end": 90,
+            "start": 132,
+            "end": 168,
             "title": "후렴구: BUMPA"
         },
         "publishedAt": "2026-11-08",
@@ -570,8 +570,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "TM-uVDKQxhg",
         "duration": 155,
         "sabi": {
-            "start": 40,
-            "end": 75,
+            "start": 74,
+            "end": 110,
             "title": "후렴구: Loveit?"
         },
         "publishedAt": "2026-11-07",
@@ -590,8 +590,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "liPEQZJLQh4",
         "duration": 217,
         "sabi": {
-            "start": 48,
-            "end": 88,
+            "start": 139,
+            "end": 175,
             "title": "후렴구: 로스트원의 호곡"
         },
         "publishedAt": "2026-11-06",
@@ -619,8 +619,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "qNOFi7GzpfM",
         "duration": 246,
         "sabi": {
-            "start": 60,
-            "end": 105,
+            "start": 91,
+            "end": 127,
             "title": "후렴구: 괴도 F의 대본"
         },
         "publishedAt": "2026-10-31",
@@ -639,8 +639,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "v2qdpBGHUrE",
         "duration": 227,
         "sabi": {
-            "start": 56,
-            "end": 91,
+            "start": 148,
+            "end": 184,
             "title": "후렴구: オツキミリサイタル (달맞이 리사이틀)"
         },
         "publishedAt": "2026-10-25",
@@ -659,8 +659,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "SRMTyNLUnZY",
         "duration": 250,
         "sabi": {
-            "start": 65,
-            "end": 105,
+            "start": 168,
+            "end": 204,
             "title": "후렴구: Letters to me"
         },
         "publishedAt": "2026-10-23",
@@ -680,8 +680,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "LmOl01G4DR4",
         "duration": 289,
         "sabi": {
-            "start": 65,
-            "end": 105,
+            "start": 149,
+            "end": 185,
             "title": "후렴구: 타상연화"
         },
         "publishedAt": "2026-10-21",
@@ -700,8 +700,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3Xf1Wt7Z-RY",
         "duration": 197,
         "sabi": {
-            "start": 52,
-            "end": 92,
+            "start": 108,
+            "end": 144,
             "title": "후렴구: 혁명도중"
         },
         "publishedAt": "2026-10-20",
@@ -723,8 +723,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "EKEts5IShas",
         "duration": 207,
         "sabi": {
-            "start": 52,
-            "end": 92,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: 별이 시작되는 곳"
         },
         "publishedAt": "2026-10-20",
@@ -743,8 +743,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VuyZF2VYAfU",
         "duration": 133,
         "sabi": {
-            "start": 45,
-            "end": 85,
+            "start": 64,
+            "end": 100,
             "title": "사비구간: CH4NGE"
         },
         "publishedAt": "2026-10-19",
@@ -763,8 +763,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VjLC811FeTc",
         "duration": 225,
         "sabi": {
-            "start": 56,
-            "end": 91,
+            "start": 126,
+            "end": 162,
             "title": "후렴구: おじゃま虫 (방해쟁이)"
         },
         "publishedAt": "2026-10-18",
@@ -783,8 +783,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ObfmBcrG6D4",
         "duration": 227,
         "sabi": {
-            "start": 56,
-            "end": 91,
+            "start": 79,
+            "end": 115,
             "title": "후렴구: 愛の詩 (사랑의 시)"
         },
         "publishedAt": "2026-10-17",
@@ -803,8 +803,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rKQptWhAvO0",
         "duration": 194,
         "sabi": {
-            "start": 48,
-            "end": 88,
+            "start": 134,
+            "end": 170,
             "title": "후렴구: 도쿄 테디베어"
         },
         "publishedAt": "2026-10-16",
@@ -823,8 +823,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ouKcRBeyKbk",
         "duration": 243,
         "sabi": {
-            "start": 50,
-            "end": 90,
+            "start": 99,
+            "end": 135,
             "title": "후렴구: 유령이 되고싶어"
         },
         "publishedAt": "2026-10-16",
@@ -843,8 +843,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "iAoU1UGPoXc",
         "duration": 253,
         "sabi": {
-            "start": 55,
-            "end": 95,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: 호랑풍류가"
         },
         "publishedAt": "2026-10-15",
@@ -863,8 +863,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "MZNKiadMo3U",
         "duration": 195,
         "sabi": {
-            "start": 40,
-            "end": 80,
+            "start": 124,
+            "end": 160,
             "title": "후렴구: 제육감"
         },
         "publishedAt": "2026-10-15",
@@ -883,8 +883,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "JLM7z8afU4s",
         "duration": 206,
         "sabi": {
-            "start": 45,
-            "end": 85,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: 아 프리오리"
         },
         "publishedAt": "2026-10-12",
@@ -903,8 +903,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "fXoGiuE6e-I",
         "duration": 220,
         "sabi": {
-            "start": 58,
-            "end": 95,
+            "start": 69,
+            "end": 105,
             "title": "후렴구: Loop in June"
         },
         "publishedAt": "2026-10-11",
@@ -923,8 +923,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bmFg-paLaMI",
         "duration": 125,
         "sabi": {
-            "start": 28,
-            "end": 65,
+            "start": 69,
+            "end": 105,
             "title": "후렴구: 브레인 롯"
         },
         "publishedAt": "2026-10-11",
@@ -944,7 +944,7 @@ const DEFAULT_SONGS = [
         "duration": 139,
         "sabi": {
             "start": 32,
-            "end": 72,
+            "end": 68,
             "title": "후렴구: 오버라이드"
         },
         "publishedAt": "2026-10-09",
@@ -963,8 +963,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Qi_JLmXBFFo",
         "duration": 201,
         "sabi": {
-            "start": 42,
-            "end": 82,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: 불가행력"
         },
         "publishedAt": "2026-09-30",
@@ -983,8 +983,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "OlJ-7k9Trm0",
         "duration": 224,
         "sabi": {
-            "start": 55,
-            "end": 95,
+            "start": 76,
+            "end": 112,
             "title": "후렴구: Confrontation"
         },
         "publishedAt": "2026-09-27",
@@ -1004,8 +1004,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Qngf5HNfl6Q",
         "duration": 290,
         "sabi": {
-            "start": 70,
-            "end": 110,
+            "start": 190,
+            "end": 226,
             "title": "후렴구: 소녀레이"
         },
         "publishedAt": "2026-09-27",
@@ -1024,8 +1024,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Da77IyHlwao",
         "duration": 221,
         "sabi": {
-            "start": 55,
-            "end": 95,
+            "start": 126,
+            "end": 162,
             "title": "후렴구: 웃는남자"
         },
         "publishedAt": "2026-09-26",
@@ -1044,8 +1044,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "FzefgoF26Ac",
         "duration": 218,
         "sabi": {
-            "start": 65,
-            "end": 105,
+            "start": 144,
+            "end": 180,
             "title": "후렴구: 여우의 별자리"
         },
         "publishedAt": "2026-09-26",
@@ -1064,8 +1064,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "j_RAn7yvq_0",
         "duration": 102,
         "sabi": {
-            "start": 25,
-            "end": 65,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: Alive 2"
         },
         "publishedAt": "2026-09-25",
@@ -1084,8 +1084,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "F7kdEX0VRss",
         "duration": 186,
         "sabi": {
-            "start": 48,
-            "end": 85,
+            "start": 77,
+            "end": 113,
             "title": "후렴구: Dance The Night Away"
         },
         "publishedAt": "2026-09-25",
@@ -1104,8 +1104,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "jHc5yW6iOPk",
         "duration": 215,
         "sabi": {
-            "start": 50,
-            "end": 90,
+            "start": 116,
+            "end": 152,
             "title": "후렴구: Land of Lola"
         },
         "publishedAt": "2026-09-24",
@@ -1124,8 +1124,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "y-rdBQSrzSs",
         "duration": 200,
         "sabi": {
-            "start": 50,
-            "end": 85,
+            "start": 84,
+            "end": 120,
             "title": "후렴구: Shining through the city with a little funk and soul"
         },
         "publishedAt": "2026-09-21",
@@ -1145,8 +1145,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "JsnnXkxNGQU",
         "duration": 210,
         "sabi": {
-            "start": 52,
-            "end": 88,
+            "start": 140,
+            "end": 176,
             "title": "후렴구: 비바 비바 해피"
         },
         "publishedAt": "2026-09-20",
@@ -1165,8 +1165,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "qv_VVUJOt0M",
         "duration": 197,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 100,
+            "end": 136,
             "title": "후렴구: 까탈레나"
         },
         "publishedAt": "2026-09-17",
@@ -1185,8 +1185,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "npwilOOckxY",
         "duration": 206,
         "sabi": {
-            "start": 51,
-            "end": 86,
+            "start": 55,
+            "end": 91,
             "title": "후렴구: 너에게 100퍼센트"
         },
         "publishedAt": "2026-09-14",
@@ -1205,8 +1205,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "blFr5w6o2jQ",
         "duration": 318,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 203,
+            "end": 239,
             "title": "후렴구: 아이와 나의 바다"
         },
         "publishedAt": "2026-09-13",
@@ -1226,8 +1226,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Zetk77I6_s8",
         "duration": 240,
         "sabi": {
-            "start": 60,
-            "end": 95,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: Otsukare Summer"
         },
         "publishedAt": "2026-09-12",
@@ -1246,12 +1246,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "WpdA5SeBras",
         "duration": 317,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 208,
+            "end": 244,
             "title": "후렴구: LAST STARDUST"
         },
         "publishedAt": "2026-09-10",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "tabi-plover",
@@ -1266,8 +1266,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "uBtFoUXR9Qc",
         "duration": 216,
         "sabi": {
-            "start": 58,
-            "end": 92,
+            "start": 28,
+            "end": 64,
             "title": "후렴구: 물떼새의 날갯짓처럼 감미로운 멜로디"
         },
         "publishedAt": "2026-09-07",
@@ -1286,8 +1286,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Rkd03AguDJ4",
         "duration": 314,
         "sabi": {
-            "start": 109,
-            "end": 144,
+            "start": 231,
+            "end": 267,
             "title": "후렴구: 飛行艇(비행정) - King Gnu"
         },
         "publishedAt": "2026-09-07",
@@ -1306,8 +1306,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "LcGrXP-xfHY",
         "duration": 184,
         "sabi": {
-            "start": 44,
-            "end": 78,
+            "start": 94,
+            "end": 130,
             "title": "후렴구: 심장 박동과 싱크되는 비트"
         },
         "publishedAt": "2026-09-04",
@@ -1326,8 +1326,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yuxa6o1_scc",
         "duration": 212,
         "sabi": {
-            "start": 56,
-            "end": 90,
+            "start": 51,
+            "end": 87,
             "title": "후렴구: 청량하고 맑은 리코의 라이락"
         },
         "publishedAt": "2026-09-02",
@@ -1346,8 +1346,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "zQp6ZZAT6ew",
         "duration": 164,
         "sabi": {
-            "start": 57,
-            "end": 92,
+            "start": 35,
+            "end": 71,
             "title": "후렴구: mosi mosi? (楽音 / 사사네"
         },
         "publishedAt": "2026-09-02",
@@ -1366,8 +1366,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ekINzN4PQmo",
         "duration": 234,
         "sabi": {
-            "start": 64,
-            "end": 102,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: 청량한 여름 바다 감성"
         },
         "publishedAt": "2026-09-01",
@@ -1386,8 +1386,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "SiBzI2htX2o",
         "duration": 274,
         "sabi": {
-            "start": 95,
-            "end": 130,
+            "start": 59,
+            "end": 95,
             "title": "후렴구: 구르는 바위, 네게 아침이 내린다 ["
         },
         "publishedAt": "2026-09-01",
@@ -1406,8 +1406,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "nwqIoe_3zbE",
         "duration": 194,
         "sabi": {
-            "start": 46,
-            "end": 82,
+            "start": 122,
+            "end": 158,
             "title": "후렴구: 긍정의 힘 High Hopes"
         },
         "publishedAt": "2026-08-31",
@@ -1426,8 +1426,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8shKFjkHabo",
         "duration": 220,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 144,
+            "end": 180,
             "title": "후렴구: 푸른 산호초(青い珊瑚礁) - 松田 聖"
         },
         "publishedAt": "2026-08-31",
@@ -1447,8 +1447,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "2qEGFmXROQ4",
         "duration": 182,
         "sabi": {
-            "start": 42,
-            "end": 76,
+            "start": 92,
+            "end": 128,
             "title": "후렴구: 마시로x시부키의 신나는 에너지"
         },
         "publishedAt": "2026-08-29",
@@ -1467,8 +1467,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rRMDL8lcSOY",
         "duration": 308,
         "sabi": {
-            "start": 107,
-            "end": 142,
+            "start": 196,
+            "end": 232,
             "title": "후렴구: 07/26/22 Yuzuha Riko"
         },
         "publishedAt": "2026-08-22",
@@ -1487,8 +1487,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YXIz7U42pgk",
         "duration": 212,
         "sabi": {
-            "start": 74,
-            "end": 109,
+            "start": 136,
+            "end": 172,
             "title": "후렴구: 논브레스 오블리주 [ノンブレス・オブリ"
         },
         "publishedAt": "2026-08-16",
@@ -1509,8 +1509,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xhBUCzzfcw8",
         "duration": 234,
         "sabi": {
-            "start": 60,
-            "end": 96,
+            "start": 35,
+            "end": 71,
             "title": "후렴구: 리코x시부키의 상큼한 듀엣 하모니"
         },
         "publishedAt": "2026-08-11",
@@ -1529,8 +1529,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "9S3if_u5n_Q",
         "duration": 290,
         "sabi": {
-            "start": 101,
-            "end": 136,
+            "start": 193,
+            "end": 229,
             "title": "후렴구: 소녀레이"
         },
         "publishedAt": "2026-08-11",
@@ -1549,8 +1549,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "wu2a0AeQOCc",
         "duration": 236,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 145,
+            "end": 181,
             "title": "후렴구: 「명일방주: 엔드필드」 리노 EP -"
         },
         "publishedAt": "2026-08-10",
@@ -1569,8 +1569,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gkmnG2pWzys",
         "duration": 232,
         "sabi": {
-            "start": 81,
-            "end": 116,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: 희극 (Comedy) [喜劇 / 호시"
         },
         "publishedAt": "2026-08-07",
@@ -1589,8 +1589,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "SeDPbIKzmmI",
         "duration": 229,
         "sabi": {
-            "start": 80,
-            "end": 115,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: Heroine Training Pla"
         },
         "publishedAt": "2026-08-04",
@@ -1610,8 +1610,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "MhdJaaEhiHc",
         "duration": 194,
         "sabi": {
-            "start": 46,
-            "end": 80,
+            "start": 95,
+            "end": 131,
             "title": "후렴구: 린x리코의 귀엽고 힙한 랩 케미"
         },
         "publishedAt": "2026-07-31",
@@ -1631,8 +1631,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_g29-2fUPSA",
         "duration": 213,
         "sabi": {
-            "start": 74,
-            "end": 109,
+            "start": 59,
+            "end": 95,
             "title": "후렴구: 팝핀 캔디☆피버! (Poppin' C"
         },
         "publishedAt": "2026-07-28",
@@ -1651,8 +1651,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ZYSQLv_L26Y",
         "duration": 202,
         "sabi": {
-            "start": 50,
-            "end": 84,
+            "start": 107,
+            "end": 143,
             "title": "후렴구: 당당하고 매력적인 메이드 마이 웨이"
         },
         "publishedAt": "2026-07-27",
@@ -1671,8 +1671,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "jvZRK7W7S9Y",
         "duration": 198,
         "sabi": {
-            "start": 46,
-            "end": 80,
+            "start": 103,
+            "end": 139,
             "title": "후렴구: 빠져드는 감각의 허쉬 트랩"
         },
         "publishedAt": "2026-07-26",
@@ -1691,8 +1691,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "nsZmnwC9ukE",
         "duration": 210,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: 상큼발랄 베리베리 스트로베리"
         },
         "publishedAt": "2026-07-25",
@@ -1711,8 +1711,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "P_oxx3_VpIY",
         "duration": 208,
         "sabi": {
-            "start": 52,
-            "end": 86,
+            "start": 121,
+            "end": 157,
             "title": "후렴구: 경고! 매력적인 악당주의보 발령"
         },
         "publishedAt": "2026-07-24",
@@ -1731,8 +1731,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Akx45HCYgf0",
         "duration": 262,
         "sabi": {
-            "start": 91,
-            "end": 126,
+            "start": 159,
+            "end": 195,
             "title": "후렴구: セカイ(SEKAI) - DECO*27"
         },
         "publishedAt": "2026-07-21",
@@ -1751,8 +1751,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CokAlegAnsM",
         "duration": 139,
         "sabi": {
-            "start": 48,
-            "end": 83,
+            "start": 80,
+            "end": 116,
             "title": "후렴구: Love Is Like - Music"
         },
         "publishedAt": "2026-07-19",
@@ -1771,8 +1771,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "dhudKbeIMJg",
         "duration": 276,
         "sabi": {
-            "start": 96,
-            "end": 131,
+            "start": 189,
+            "end": 225,
             "title": "후렴구: 서머타임레코드 [サマータイムレコード"
         },
         "publishedAt": "2026-07-15",
@@ -1791,8 +1791,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VITNdv2ZywY",
         "duration": 204,
         "sabi": {
-            "start": 48,
-            "end": 82,
+            "start": 96,
+            "end": 132,
             "title": "후렴구: 후야의 통통 튀는 보컬"
         },
         "publishedAt": "2026-07-07",
@@ -1811,8 +1811,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3Y7Ek6YSGPE",
         "duration": 234,
         "sabi": {
-            "start": 66,
-            "end": 102,
+            "start": 76,
+            "end": 112,
             "title": "후렴구: 푸르게 물드는 락 감성"
         },
         "publishedAt": "2026-07-04",
@@ -1831,8 +1831,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "AH8sMk7otKU",
         "duration": 184,
         "sabi": {
-            "start": 46,
-            "end": 80,
+            "start": 107,
+            "end": 143,
             "title": "후렴구: 직진하는 청춘의 응원가"
         },
         "publishedAt": "2026-06-29",
@@ -1851,8 +1851,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "y1nUYj_D1Es",
         "duration": 252,
         "sabi": {
-            "start": 88,
-            "end": 123,
+            "start": 185,
+            "end": 221,
             "title": "후렴구: 물떼새(ヨルシカ - 千鳥)"
         },
         "publishedAt": "2026-06-28",
@@ -1874,8 +1874,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_BrWJ31tzYs",
         "duration": 234,
         "sabi": {
-            "start": 58,
-            "end": 93,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: BLACKHOLE"
         },
         "publishedAt": "2026-06-25",
@@ -1897,8 +1897,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "imggwZXeePQ",
         "duration": 165,
         "sabi": {
-            "start": 41,
-            "end": 76,
+            "start": 90,
+            "end": 126,
             "title": "후렴구: 学園天国 (학원천국)"
         },
         "publishedAt": "2026-06-24",
@@ -1917,8 +1917,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_pTBkDP1TE0",
         "duration": 147,
         "sabi": {
-            "start": 51,
-            "end": 86,
+            "start": 84,
+            "end": 120,
             "title": "후렴구: Loveit? - biz×ZERA(f"
         },
         "publishedAt": "2026-06-22",
@@ -1937,8 +1937,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "39_zaFVluAw",
         "duration": 238,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 149,
+            "end": 185,
             "title": "후렴구: 밤새도록 널 생각하는 밤"
         },
         "publishedAt": "2026-06-20",
@@ -1957,8 +1957,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "2Vbktv5zLgc",
         "duration": 285,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 187,
+            "end": 223,
             "title": "후렴구: ホシアイ (호시아이)"
         },
         "publishedAt": "2026-06-13",
@@ -1980,8 +1980,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yiprl7-dU04",
         "duration": 230,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 106,
+            "end": 142,
             "title": "후렴구: 마음을 담아 연주하는 악보"
         },
         "publishedAt": "2026-06-11",
@@ -2000,8 +2000,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "4nVjnxK4j0c",
         "duration": 242,
         "sabi": {
-            "start": 66,
-            "end": 104,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: 행운을 빌어 줘"
         },
         "publishedAt": "2026-06-11",
@@ -2020,8 +2020,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_t4OxKtCHrg",
         "duration": 211,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 137,
+            "end": 173,
             "title": "후렴구: Standing on the Stag"
         },
         "publishedAt": "2026-06-11",
@@ -2040,8 +2040,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VTTQJNcmlD0",
         "duration": 333,
         "sabi": {
-            "start": 116,
-            "end": 151,
+            "start": 239,
+            "end": 275,
             "title": "후렴구: 내일 또 보자(またあした) - ふわり"
         },
         "publishedAt": "2026-06-10",
@@ -2060,8 +2060,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "f7uaxrWNIdE",
         "duration": 150,
         "sabi": {
-            "start": 52,
-            "end": 87,
+            "start": 36,
+            "end": 72,
             "title": "후렴구: Delusional Aspartame"
         },
         "publishedAt": "2026-06-10",
@@ -2080,8 +2080,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "zxVe7IxFbgU",
         "duration": 222,
         "sabi": {
-            "start": 56,
-            "end": 92,
+            "start": 109,
+            "end": 145,
             "title": "후렴구: 시부키의 활기찬 에너지 StaRt"
         },
         "publishedAt": "2026-06-09",
@@ -2100,8 +2100,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "pgxzbTzvYdY",
         "duration": 252,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 167,
+            "end": 203,
             "title": "후렴구: 폭발적인 린의 락 샤우팅"
         },
         "publishedAt": "2026-06-07",
@@ -2120,8 +2120,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "tZQOhC9Ktas",
         "duration": 196,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 55,
+            "end": 91,
             "title": "후렴구: POP/STARS"
         },
         "publishedAt": "2026-06-06",
@@ -2143,8 +2143,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "So0ba8NuUq0",
         "duration": 259,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 191,
+            "end": 227,
             "title": "후렴구: 神のまにまに (신의 뜻대로)"
         },
         "publishedAt": "2026-06-05",
@@ -2165,8 +2165,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "aACJnJRuCLs",
         "duration": 256,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 67,
+            "end": 103,
             "title": "후렴구: かわいいだけじゃだめですか？ (귀엽기만 하면 안 되나요?)"
         },
         "publishedAt": "2026-06-04",
@@ -2186,8 +2186,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "GhHcaH6bAHQ",
         "duration": 174,
         "sabi": {
-            "start": 40,
-            "end": 74,
+            "start": 43,
+            "end": 79,
             "title": "후렴구: 유니x린의 신나는 에고 록"
         },
         "publishedAt": "2026-06-03",
@@ -2207,8 +2207,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "BXAuMEpIJjw",
         "duration": 215,
         "sabi": {
-            "start": 53,
-            "end": 88,
+            "start": 94,
+            "end": 130,
             "title": "후렴구: 雑魚 (잡어)"
         },
         "publishedAt": "2026-06-03",
@@ -2228,8 +2228,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Rn7Vns5RJIk",
         "duration": 215,
         "sabi": {
-            "start": 53,
-            "end": 88,
+            "start": 45,
+            "end": 81,
             "title": "후렴구: ねぇねぇねぇ。 (있잖아 있잖아 있잖아.)"
         },
         "publishedAt": "2026-06-01",
@@ -2248,8 +2248,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "52c6CGaZBD8",
         "duration": 197,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 45,
+            "end": 81,
             "title": "후렴구: ダンスロボットダンス (댄스 로봇 댄스)"
         },
         "publishedAt": "2026-05-31",
@@ -2268,8 +2268,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "L_QZzYfB9Ro",
         "duration": 247,
         "sabi": {
-            "start": 61,
-            "end": 96,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: 여우비"
         },
         "publishedAt": "2026-05-29",
@@ -2289,8 +2289,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xKA5wKYMFhM",
         "duration": 204,
         "sabi": {
-            "start": 50,
-            "end": 86,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: 마시로x리코의 통통 튀는 보컬"
         },
         "publishedAt": "2026-05-28",
@@ -2309,8 +2309,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yRKJ5-vcMUI",
         "duration": 186,
         "sabi": {
-            "start": 65,
-            "end": 100,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: Mrs. GREEN APPLE - 춘"
         },
         "publishedAt": "2026-05-27",
@@ -2329,8 +2329,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "MiDetUXu1hw",
         "duration": 306,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 194,
+            "end": 230,
             "title": "후렴구: かくれんぼ (숨바꼭질)"
         },
         "publishedAt": "2026-05-27",
@@ -2349,8 +2349,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "SUJm8SX87DY",
         "duration": 245,
         "sabi": {
-            "start": 85,
-            "end": 120,
+            "start": 115,
+            "end": 151,
             "title": "후렴구: drivers license - Ol"
         },
         "publishedAt": "2026-05-24",
@@ -2369,8 +2369,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "L-pn_xrqQkQ",
         "duration": 321,
         "sabi": {
-            "start": 112,
-            "end": 147,
+            "start": 224,
+            "end": 260,
             "title": "후렴구: Hollowness - 「 美波」ㅣA"
         },
         "publishedAt": "2026-05-23",
@@ -2389,8 +2389,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "4-m0OyXFbQ4",
         "duration": 265,
         "sabi": {
-            "start": 66,
-            "end": 101,
+            "start": 173,
+            "end": 209,
             "title": "후렴구: メルト (멜트)"
         },
         "publishedAt": "2026-05-22",
@@ -2410,8 +2410,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bRa_zAaaCCE",
         "duration": 195,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 38,
+            "end": 74,
             "title": "후렴구: Onegai Darling \"Oneg"
         },
         "publishedAt": "2026-05-21",
@@ -2433,8 +2433,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "XR81lQrRceg",
         "duration": 216,
         "sabi": {
-            "start": 52,
-            "end": 86,
+            "start": 132,
+            "end": 168,
             "title": "유성우"
         },
         "publishedAt": "2026-05-19",
@@ -2453,8 +2453,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xwuVYaJYERo",
         "duration": 228,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 148,
+            "end": 184,
             "title": "후렴구: 나에게 꽃다발 [わたしに花束 - Ad"
         },
         "publishedAt": "2026-05-18",
@@ -2475,8 +2475,8 @@ const DEFAULT_SONGS = [
         "duration": 175,
         "publishedAt": "2026-05-13",
         "sabi": {
-            "start": 55,
-            "end": 85,
+            "start": 108,
+            "end": 144,
             "title": "사비: 가슴속 타오르는 불꽃"
         },
         "mood": "upbeat"
@@ -2494,8 +2494,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "KmH0RhhenzE",
         "duration": 218,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 82,
+            "end": 118,
             "title": "후렴구: Deja vu (Olivia Rodr"
         },
         "publishedAt": "2026-05-10",
@@ -2514,8 +2514,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "tD9N1BhSrCI",
         "duration": 221,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 125,
+            "end": 161,
             "title": "후렴구: 별을 쫓던 빛에게"
         },
         "publishedAt": "2026-05-08",
@@ -2534,8 +2534,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "v094-E3Pmtk",
         "duration": 236,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 47,
+            "end": 83,
             "title": "후렴구: 스텔라이브 (StelLive) I"
         },
         "publishedAt": "2026-05-08",
@@ -2560,8 +2560,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6mVByQMyxdY",
         "duration": 1234,
         "sabi": {
-            "start": 120,
-            "end": 160,
+            "start": 675,
+            "end": 711,
             "title": "후렴구: 그때 그 시절, 추억의 투니버스 메들리"
         },
         "publishedAt": "2026-05-05",
@@ -2580,8 +2580,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "jTUOSAmCqeI",
         "duration": 202,
         "sabi": {
-            "start": 70,
-            "end": 105,
+            "start": 103,
+            "end": 139,
             "title": "후렴구: Dancehall (Mrs. GREE"
         },
         "publishedAt": "2026-05-03",
@@ -2600,8 +2600,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "-RrbCkl3YJo",
         "duration": 271,
         "sabi": {
-            "start": 94,
-            "end": 129,
+            "start": 61,
+            "end": 97,
             "title": "후렴구: Melt CPK! Remix (初音ミ"
         },
         "publishedAt": "2026-04-30",
@@ -2620,8 +2620,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "C0hOHzutBRI",
         "duration": 352,
         "sabi": {
-            "start": 123,
-            "end": 158,
+            "start": 256,
+            "end": 292,
             "title": "후렴구: Orange [ オレンジ / Your"
         },
         "publishedAt": "2026-04-30",
@@ -2640,8 +2640,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CU8hsIhmkwc",
         "duration": 287,
         "sabi": {
-            "start": 100,
-            "end": 135,
+            "start": 53,
+            "end": 89,
             "title": "후렴구: orion - [Kenshi Yone"
         },
         "publishedAt": "2026-04-19",
@@ -2660,8 +2660,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5rQSMZLi5z4",
         "duration": 289,
         "sabi": {
-            "start": 101,
-            "end": 136,
+            "start": 68,
+            "end": 104,
             "title": "후렴구: Eine Kleine (アイネクライネ"
         },
         "publishedAt": "2026-04-19",
@@ -2680,8 +2680,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "LxqwR1KE81o",
         "duration": 263,
         "sabi": {
-            "start": 92,
-            "end": 127,
+            "start": 198,
+            "end": 234,
             "title": "후렴구: Acacia (BUMP OF CHIC"
         },
         "publishedAt": "2026-04-18",
@@ -2700,8 +2700,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "fLLX2R-RwVE",
         "duration": 300,
         "sabi": {
-            "start": 105,
-            "end": 140,
+            "start": 200,
+            "end": 236,
             "title": "후렴구: 숨바꼭질"
         },
         "publishedAt": "2026-04-13",
@@ -2720,8 +2720,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "m-rIYEw5uAs",
         "duration": 197,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: StelLive | 'I Want t"
         },
         "publishedAt": "2026-04-10",
@@ -2740,8 +2740,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Xo1Q-RPAk2c",
         "duration": 278,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 90,
+            "end": 126,
             "title": "후렴구: 마음을 울리는 푸른 하늘의 랩소디"
         },
         "publishedAt": "2026-03-30",
@@ -2760,8 +2760,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DHG3s8GF1DM",
         "duration": 303,
         "sabi": {
-            "start": 106,
-            "end": 141,
+            "start": 83,
+            "end": 119,
             "title": "후렴구: Stellar Stellar - [星"
         },
         "publishedAt": "2026-03-29",
@@ -2780,8 +2780,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "prBtBX0wGxc",
         "duration": 256,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 34,
+            "end": 70,
             "title": "후렴구: Carried on a Love Co"
         },
         "publishedAt": "2026-03-28",
@@ -2800,8 +2800,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "cWnykOC5b_c",
         "duration": 190,
         "sabi": {
-            "start": 66,
-            "end": 101,
+            "start": 45,
+            "end": 81,
             "title": "후렴구: phony"
         },
         "publishedAt": "2026-03-26",
@@ -2820,8 +2820,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "RLKm8ymJPlo",
         "duration": 222,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 97,
+            "end": 133,
             "title": "후렴구: Oh..."
         },
         "publishedAt": "2026-03-25",
@@ -2840,8 +2840,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "IoBUWPQ3dwc",
         "duration": 258,
         "sabi": {
-            "start": 90,
-            "end": 125,
+            "start": 107,
+            "end": 143,
             "title": "후렴구: One Last Kiss - 『宇多田"
         },
         "publishedAt": "2026-03-22",
@@ -2860,8 +2860,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yA25-F9SJh0",
         "duration": 242,
         "sabi": {
-            "start": 64,
-            "end": 102,
+            "start": 49,
+            "end": 85,
             "title": "후렴구: 마음에 스며드는 시부키의 노래"
         },
         "publishedAt": "2026-03-21",
@@ -2881,8 +2881,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "UcFBb927-kU",
         "duration": 312,
         "sabi": {
-            "start": 84,
-            "end": 124,
+            "start": 61,
+            "end": 97,
             "title": "후렴구: 히나x리제의 감동적인 듀엣 하모니"
         },
         "publishedAt": "2026-03-17",
@@ -2902,8 +2902,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5uOxZswwBx4",
         "duration": 149,
         "sabi": {
-            "start": 52,
-            "end": 87,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: Maid Supremacy [メイド☆"
         },
         "publishedAt": "2026-03-14",
@@ -2922,8 +2922,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "jFF_fNhYua0",
         "duration": 202,
         "sabi": {
-            "start": 50,
-            "end": 85,
+            "start": 113,
+            "end": 149,
             "title": "후렴구: 여로 (Live Clip)"
         },
         "publishedAt": "2026-03-06",
@@ -2942,8 +2942,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "PwxagSVntS4",
         "duration": 249,
         "sabi": {
-            "start": 62,
-            "end": 97,
+            "start": 163,
+            "end": 199,
             "title": "후렴구: 純恋愛のインゴット (순연애의 잉곳)"
         },
         "publishedAt": "2026-03-02",
@@ -2962,8 +2962,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "LOpOiL7S_0I",
         "duration": 276,
         "sabi": {
-            "start": 96,
-            "end": 131,
+            "start": 156,
+            "end": 192,
             "title": "후렴구: 주름 맞추기 [しわあわせ - Vaun"
         },
         "publishedAt": "2026-02-27",
@@ -2982,8 +2982,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QXUxnxoOIOI",
         "duration": 218,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 136,
+            "end": 172,
             "title": "후렴구: AIZO"
         },
         "publishedAt": "2026-02-24",
@@ -3002,8 +3002,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "he2W_4xY5Zo",
         "duration": 230,
         "sabi": {
-            "start": 80,
-            "end": 115,
+            "start": 141,
+            "end": 177,
             "title": "후렴구: 스텔라이브 (StelLive) | T"
         },
         "publishedAt": "2026-02-23",
@@ -3022,8 +3022,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "mdPLl3he6A0",
         "duration": 218,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 145,
+            "end": 181,
             "title": "후렴구: 부드러운 타비의 시티팝 감성"
         },
         "publishedAt": "2026-02-18",
@@ -3042,8 +3042,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "noKfckxJ2PU",
         "duration": 287,
         "sabi": {
-            "start": 100,
-            "end": 135,
+            "start": 151,
+            "end": 187,
             "title": "후렴구: 죄와 벌(罪と罰) [椎名林檎(시이나"
         },
         "publishedAt": "2026-02-17",
@@ -3062,8 +3062,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "NAu_CVmP-bw",
         "duration": 235,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 141,
+            "end": 177,
             "title": "후렴구: 바다의 유령 (海の幽霊) - Kens"
         },
         "publishedAt": "2026-02-16",
@@ -3082,8 +3082,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "LOD3cnxgoZ0",
         "duration": 240,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 62,
+            "end": 98,
             "title": "후렴구: 시원하고 힘찬 멜라 사비"
         },
         "publishedAt": "2026-02-15",
@@ -3102,8 +3102,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "X4nHbp5Rm08",
         "duration": 212,
         "sabi": {
-            "start": 52,
-            "end": 88,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: 청춘의 한 페이지가 될 수 있게"
         },
         "publishedAt": "2026-02-14",
@@ -3123,8 +3123,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "9a_qB79ntPQ",
         "duration": 239,
         "sabi": {
-            "start": 83,
-            "end": 118,
+            "start": 72,
+            "end": 108,
             "title": "후렴구: choco"
         },
         "publishedAt": "2026-02-14",
@@ -3144,8 +3144,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Sj51pWOnW1o",
         "duration": 181,
         "sabi": {
-            "start": 63,
-            "end": 98,
+            "start": 85,
+            "end": 121,
             "title": "후렴구: CHEWING LUV [아야츠노 유니"
         },
         "publishedAt": "2026-02-14",
@@ -3164,8 +3164,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vD5g9qVz4zg",
         "duration": 219,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 133,
+            "end": 169,
             "title": "후렴구: ラブレター (YOASOBI)"
         },
         "publishedAt": "2026-02-14",
@@ -3184,8 +3184,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "PcM0MCXeWgE",
         "duration": 132,
         "sabi": {
-            "start": 33,
-            "end": 68,
+            "start": 67,
+            "end": 103,
             "title": "후렴구: Yin and Yang"
         },
         "publishedAt": "2026-02-10",
@@ -3204,8 +3204,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "2Wr4WCH1leY",
         "duration": 319,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 66,
+            "end": 102,
             "title": "후렴구: 世界は恋に落ちている (세계는 사랑에 빠져있어)"
         },
         "publishedAt": "2026-02-10",
@@ -3224,8 +3224,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "X5FVn2gCvQ0",
         "duration": 179,
         "sabi": {
-            "start": 44,
-            "end": 79,
+            "start": 107,
+            "end": 143,
             "title": "후렴구: 이 지금"
         },
         "publishedAt": "2026-02-06",
@@ -3250,8 +3250,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "hGzklPRul4w",
         "duration": 228,
         "sabi": {
-            "start": 66,
-            "end": 104,
+            "start": 34,
+            "end": 70,
             "title": "후렴구: 끝없이 펼쳐진 세카이"
         },
         "publishedAt": "2026-02-01",
@@ -3270,8 +3270,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "7idkUwtf-0I",
         "duration": 218,
         "sabi": {
-            "start": 56,
-            "end": 92,
+            "start": 146,
+            "end": 182,
             "title": "후렴구: 계절을 넘어 퍼지는 목소리"
         },
         "publishedAt": "2026-01-31",
@@ -3290,8 +3290,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "I8hFyN32Ysk",
         "duration": 214,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 116,
+            "end": 152,
             "title": "후렴구: 새벽을 가르는 질주 보컬"
         },
         "publishedAt": "2026-01-31",
@@ -3310,8 +3310,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_4Pv7kBbT-4",
         "duration": 251,
         "sabi": {
-            "start": 62,
-            "end": 97,
+            "start": 74,
+            "end": 110,
             "title": "후렴구: ファンサ (팬서비스)"
         },
         "publishedAt": "2026-01-29",
@@ -3330,8 +3330,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bohC14KnON0",
         "duration": 273,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 198,
+            "end": 234,
             "title": "후렴구: Alice in 冷凍庫 (앨리스 인 냉동고)"
         },
         "publishedAt": "2026-01-27",
@@ -3350,8 +3350,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lBtlpVXmbYY",
         "duration": 260,
         "sabi": {
-            "start": 91,
-            "end": 126,
+            "start": 185,
+            "end": 221,
             "title": "후렴구: 밤을 달리다 夜に駆ける - YOASO"
         },
         "publishedAt": "2026-01-25",
@@ -3370,8 +3370,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Nmkp68aUw1o",
         "duration": 309,
         "sabi": {
-            "start": 108,
-            "end": 143,
+            "start": 215,
+            "end": 251,
             "title": "후렴구: 카가리비토 [カガリビト - mills"
         },
         "publishedAt": "2026-01-24",
@@ -3390,8 +3390,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "aurVmylo4_Y",
         "duration": 256,
         "sabi": {
-            "start": 64,
-            "end": 102,
+            "start": 75,
+            "end": 111,
             "title": "후렴구: 가슴을 파고드는 나나의 비장한 보컬"
         },
         "publishedAt": "2026-01-19",
@@ -3410,8 +3410,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "WykYeuqGxh8",
         "duration": 264,
         "sabi": {
-            "start": 92,
-            "end": 127,
+            "start": 48,
+            "end": 84,
             "title": "후렴구: Melt (メルト/supercell"
         },
         "publishedAt": "2026-01-05",
@@ -3430,8 +3430,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "jyU6GkzD2CA",
         "duration": 182,
         "sabi": {
-            "start": 63,
-            "end": 98,
+            "start": 103,
+            "end": 139,
             "title": "후렴구: 사신 (요네즈 켄시)"
         },
         "publishedAt": "2025-12-30",
@@ -3450,8 +3450,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "qao2gYtY7bs",
         "duration": 296,
         "sabi": {
-            "start": 78,
-            "end": 118,
+            "start": 182,
+            "end": 218,
             "title": "후렴구: 겨울 눈꽃처럼 내려앉는 감성"
         },
         "publishedAt": "2025-12-25",
@@ -3470,8 +3470,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YorjOBy85ck",
         "duration": 257,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 100,
+            "end": 136,
             "title": "후렴구: 크리스마스 송(クリスマスソング)"
         },
         "publishedAt": "2025-12-25",
@@ -3491,7 +3491,7 @@ const DEFAULT_SONGS = [
         "duration": 217,
         "sabi": {
             "start": 75,
-            "end": 110,
+            "end": 111,
             "title": "후렴구: 메리크리(メリクリ) BoA"
         },
         "publishedAt": "2025-12-25",
@@ -3510,8 +3510,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "e2Jn_8JWtNw",
         "duration": 174,
         "sabi": {
-            "start": 60,
-            "end": 95,
+            "start": 108,
+            "end": 144,
             "title": "후렴구: Number one rockstar"
         },
         "publishedAt": "2025-12-25",
@@ -3530,8 +3530,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vPFzWl54pt0",
         "duration": 243,
         "sabi": {
-            "start": 85,
-            "end": 120,
+            "start": 47,
+            "end": 83,
             "title": "후렴구: 참생활 「真生活」 (KAKASHI)"
         },
         "publishedAt": "2025-12-25",
@@ -3550,8 +3550,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "zHbh6KO1dFo",
         "duration": 133,
         "sabi": {
-            "start": 46,
-            "end": 81,
+            "start": 95,
+            "end": 128,
             "title": "후렴구: All I Want For Chris"
         },
         "publishedAt": "2025-12-24",
@@ -3570,8 +3570,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rRvumOvx21Y",
         "duration": 308,
         "sabi": {
-            "start": 107,
-            "end": 142,
+            "start": 161,
+            "end": 197,
             "title": "후렴구: 케세라세라 [Mrs. GREEN AP"
         },
         "publishedAt": "2025-12-18",
@@ -3591,8 +3591,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yitS4QCqCdU",
         "duration": 192,
         "sabi": {
-            "start": 48,
-            "end": 82,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: 나나x히나의 감각적인 R&B 조화"
         },
         "publishedAt": "2025-12-14",
@@ -3611,8 +3611,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6RKyMwilHJ0",
         "duration": 203,
         "sabi": {
-            "start": 65,
-            "end": 95,
+            "start": 129,
+            "end": 165,
             "title": "후렴구: 피어나는 꽃처럼 개화"
         },
         "publishedAt": "2025-12-07",
@@ -3631,8 +3631,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "td73oLSQug0",
         "duration": 179,
         "sabi": {
-            "start": 62,
-            "end": 97,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 토도로키 하지메 (轟はじめ) x 하나"
         },
         "publishedAt": "2025-12-05",
@@ -3651,8 +3651,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "R_B4tmy2DVA",
         "duration": 208,
         "sabi": {
-            "start": 72,
-            "end": 107,
+            "start": 141,
+            "end": 177,
             "title": "후렴구: Weigh Anchor [抜錨 (Ba"
         },
         "publishedAt": "2025-12-04",
@@ -3671,8 +3671,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eYaX9aDtlmA",
         "duration": 254,
         "sabi": {
-            "start": 88,
-            "end": 123,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 목마름을 외치다 (美波 - カワキヲア"
         },
         "publishedAt": "2025-11-27",
@@ -3692,8 +3692,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "NYN7FHVktsk",
         "duration": 224,
         "sabi": {
-            "start": 52,
-            "end": 88,
+            "start": 115,
+            "end": 151,
             "title": "후렴구: 유니x후야의 달콤한 듀엣 피버"
         },
         "publishedAt": "2025-11-25",
@@ -3712,8 +3712,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "9kvoxFiYmWU",
         "duration": 326,
         "sabi": {
-            "start": 114,
-            "end": 149,
+            "start": 74,
+            "end": 110,
             "title": "후렴구: 깜빡임 (瞬き, back number"
         },
         "publishedAt": "2025-11-21",
@@ -3732,8 +3732,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bJqdy8925Oc",
         "duration": 257,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 170,
+            "end": 206,
             "title": "후렴구: 생명에게 미움받고 있어 (命に嫌われて"
         },
         "publishedAt": "2025-11-14",
@@ -3752,8 +3752,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lZHyUw7LWSw",
         "duration": 286,
         "sabi": {
-            "start": 100,
-            "end": 135,
+            "start": 184,
+            "end": 220,
             "title": "후렴구: 수평선 (水平線, back numbe"
         },
         "publishedAt": "2025-11-13",
@@ -3772,8 +3772,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "TDn37k6Ccw0",
         "duration": 180,
         "sabi": {
-            "start": 62,
-            "end": 97,
+            "start": 23,
+            "end": 59,
             "title": "후렴구: CHEWING LUV"
         },
         "publishedAt": "2025-11-12",
@@ -3792,8 +3792,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "IQbeBUIVmdw",
         "duration": 144,
         "sabi": {
-            "start": 50,
-            "end": 85,
+            "start": 76,
+            "end": 112,
             "title": "후렴구: 아야츠노 유니 ( Ayatsuno Y"
         },
         "publishedAt": "2025-11-12",
@@ -3812,8 +3812,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "KSCTkOn5Niw",
         "duration": 142,
         "sabi": {
-            "start": 36,
-            "end": 68,
+            "start": 70,
+            "end": 106,
             "title": "후렴구: 린의 리드미컬한 팝 스타일"
         },
         "publishedAt": "2025-11-11",
@@ -3832,12 +3832,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "tKKyDS5lJkA",
         "duration": 207,
         "sabi": {
-            "start": 51,
-            "end": 86,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: 裸の勇者 (벌거벗은 용사)"
         },
         "publishedAt": "2025-11-10",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "stel-Ip25Jhh5zU0",
@@ -3852,8 +3852,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Ip25Jhh5zU0",
         "duration": 148,
         "sabi": {
-            "start": 51,
-            "end": 86,
+            "start": 83,
+            "end": 119,
             "title": "후렴구: IRIS OUT (요네즈 켄시)"
         },
         "publishedAt": "2025-11-09",
@@ -3872,8 +3872,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bEgwL-XL05U",
         "duration": 217,
         "sabi": {
-            "start": 75,
-            "end": 110,
+            "start": 119,
+            "end": 155,
             "title": "후렴구: Lil Nas X - Star Wal"
         },
         "publishedAt": "2025-11-09",
@@ -3892,8 +3892,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "v8uHfZ1jLWo",
         "duration": 216,
         "sabi": {
-            "start": 54,
-            "end": 89,
+            "start": 69,
+            "end": 105,
             "title": "후렴구: スイートマジック (스위트 매직)"
         },
         "publishedAt": "2025-11-09",
@@ -3912,8 +3912,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gnS4fR3H-As",
         "duration": 158,
         "sabi": {
-            "start": 39,
-            "end": 74,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: モエチャッカファイア (차가운상어아가씨)"
         },
         "publishedAt": "2025-11-07",
@@ -3932,8 +3932,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "dxsiVSbpm8k",
         "duration": 185,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 38,
+            "end": 74,
             "title": "후렴구: Utatane (Leina) / Ak"
         },
         "publishedAt": "2025-10-30",
@@ -3953,8 +3953,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "EIii4EXsfsU",
         "duration": 235,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 85,
+            "end": 121,
             "title": "후렴구: JANE DOE (Kenshi Yon"
         },
         "publishedAt": "2025-10-27",
@@ -3973,8 +3973,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eHiPI6fybFo",
         "duration": 202,
         "sabi": {
-            "start": 70,
-            "end": 105,
+            "start": 130,
+            "end": 166,
             "title": "후렴구: Nerissa Ravencroft x"
         },
         "publishedAt": "2025-10-26",
@@ -3993,8 +3993,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "nknH0KshgpY",
         "duration": 283,
         "sabi": {
-            "start": 99,
-            "end": 134,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 숙명 (Official髭男dism -"
         },
         "publishedAt": "2025-10-25",
@@ -4013,8 +4013,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "aH8Io8klASU",
         "duration": 236,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 54,
+            "end": 90,
             "title": "후렴구: JANE DOE (Kenshi Yon"
         },
         "publishedAt": "2025-10-23",
@@ -4034,8 +4034,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6gEc7lUi6xs",
         "duration": 261,
         "sabi": {
-            "start": 91,
-            "end": 126,
+            "start": 42,
+            "end": 78,
             "title": "후렴구: 울려퍼져라 (Hibikase ヒビカセ"
         },
         "publishedAt": "2025-10-21",
@@ -4054,8 +4054,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rxarDgejkZg",
         "duration": 150,
         "sabi": {
-            "start": 52,
-            "end": 87,
+            "start": 88,
+            "end": 124,
             "title": "후렴구: IRIS OUT (요네즈 켄시)"
         },
         "publishedAt": "2025-10-19",
@@ -4074,8 +4074,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5iYsqcKaQuw",
         "duration": 199,
         "sabi": {
-            "start": 69,
-            "end": 104,
+            "start": 108,
+            "end": 144,
             "title": "후렴구: Enemy - Imagine Drag"
         },
         "publishedAt": "2025-10-19",
@@ -4094,8 +4094,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "O8p_SsnHGhM",
         "duration": 244,
         "sabi": {
-            "start": 85,
-            "end": 120,
+            "start": 130,
+            "end": 166,
             "title": "후렴구: Animal Farm (BIBI) /"
         },
         "publishedAt": "2025-10-18",
@@ -4114,8 +4114,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "D0DBLDv_HJM",
         "duration": 236,
         "sabi": {
-            "start": 59,
-            "end": 94,
+            "start": 55,
+            "end": 91,
             "title": "후렴구: JANE DOE"
         },
         "publishedAt": "2025-10-15",
@@ -4134,8 +4134,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "c_xvBZNKa9g",
         "duration": 262,
         "sabi": {
-            "start": 91,
-            "end": 126,
+            "start": 179,
+            "end": 215,
             "title": "후렴구: オドループ(Oddloop) - フレデ"
         },
         "publishedAt": "2025-10-13",
@@ -4154,8 +4154,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "fc8eV7D-ANs",
         "duration": 141,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 32,
+            "end": 68,
             "title": "후렴구: テレパシ(텔레파시) - DECO*27"
         },
         "publishedAt": "2025-10-12",
@@ -4174,8 +4174,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QgqiJKX0yq0",
         "duration": 242,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 165,
+            "end": 201,
             "title": "후렴구: Henceforth - Oranges"
         },
         "publishedAt": "2025-10-11",
@@ -4194,8 +4194,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "P51Wh7FO28I",
         "duration": 248,
         "sabi": {
-            "start": 86,
-            "end": 121,
+            "start": 90,
+            "end": 126,
             "title": "후렴구: No title - REOL"
         },
         "publishedAt": "2025-10-08",
@@ -4214,8 +4214,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xn1sosP6kKw",
         "duration": 183,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 56,
+            "end": 92,
             "title": "후렴구: 네모네모(NEMONEMO) - YEN"
         },
         "publishedAt": "2025-10-05",
@@ -4234,8 +4234,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "SIBtVNjRois",
         "duration": 218,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 150,
+            "end": 186,
             "title": "후렴구: Bunny Girl (AKASAKI)"
         },
         "publishedAt": "2025-10-01",
@@ -4254,7 +4254,7 @@ const DEFAULT_SONGS = [
         "youtubeId": "PlbkHHlKO7U",
         "duration": 185,
         "sabi": {
-            "start": 46,
+            "start": 42,
             "end": 78,
             "title": "후렴구: Dive to Fight"
         },
@@ -4274,8 +4274,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Am36NHSuCWQ",
         "duration": 238,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 153,
+            "end": 189,
             "title": "후렴구: 히나의 독보적인 감성 보컬"
         },
         "publishedAt": "2025-09-28",
@@ -4294,8 +4294,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "aUZPqPyLD9s",
         "duration": 95,
         "sabi": {
-            "start": 33,
-            "end": 68,
+            "start": 36,
+            "end": 72,
             "title": "후렴구: とんとんまーえ！(쿵쿵 앞-으로!) -"
         },
         "publishedAt": "2025-09-28",
@@ -4314,8 +4314,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "icR-Tg7YZwY",
         "duration": 241,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 32,
+            "end": 68,
             "title": "후렴구: 프로포즈(プロポーズ)ㅣ아카네 리"
         },
         "publishedAt": "2025-09-27",
@@ -4334,8 +4334,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "1rPwUSi_1SA",
         "duration": 151,
         "sabi": {
-            "start": 52,
-            "end": 87,
+            "start": 59,
+            "end": 95,
             "title": "후렴구: SODA POP"
         },
         "publishedAt": "2025-09-27",
@@ -4354,8 +4354,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Tejq1P1TF-M",
         "duration": 220,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 62,
+            "end": 98,
             "title": "후렴구: 미소녀무죄♡파이레츠 (美少女無罪♡パイ"
         },
         "publishedAt": "2025-09-21",
@@ -4374,8 +4374,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "q2uHl6EJh-k",
         "duration": 186,
         "sabi": {
-            "start": 46,
-            "end": 80,
+            "start": 76,
+            "end": 112,
             "title": "후렴구: 청춘의 파도처럼 벅차오르는 Surges"
         },
         "publishedAt": "2025-09-20",
@@ -4394,8 +4394,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eeIMg68ug9Y",
         "duration": 258,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 62,
+            "end": 98,
             "title": "후렴구: 별자리가 될 수 있다면"
         },
         "publishedAt": "2025-09-19",
@@ -4414,8 +4414,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DeXGjW0baLo",
         "duration": 204,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 53,
+            "end": 89,
             "title": "후렴구: 찬란하게 만개하는 라이락"
         },
         "publishedAt": "2025-09-18",
@@ -4434,8 +4434,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xlXotzq2NqM",
         "duration": 188,
         "sabi": {
-            "start": 44,
-            "end": 78,
+            "start": 54,
+            "end": 90,
             "title": "후렴구: 그루비한 서머 멜로디"
         },
         "publishedAt": "2025-09-18",
@@ -4454,8 +4454,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "B5tz8rOMPlU",
         "duration": 233,
         "sabi": {
-            "start": 81,
-            "end": 116,
+            "start": 40,
+            "end": 76,
             "title": "후렴구: 악마의 아이 (悪魔の子)"
         },
         "publishedAt": "2025-09-18",
@@ -4474,8 +4474,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Dy90S1wHTpM",
         "duration": 129,
         "sabi": {
-            "start": 45,
-            "end": 80,
+            "start": 30,
+            "end": 66,
             "title": "후렴구: 전방향 미소녀 (全方向美少女 / no"
         },
         "publishedAt": "2025-09-17",
@@ -4494,8 +4494,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8gDsaqNwUbo",
         "duration": 202,
         "sabi": {
-            "start": 48,
-            "end": 84,
+            "start": 46,
+            "end": 82,
             "title": "후렴구: Ready to Fire!"
         },
         "publishedAt": "2025-09-15",
@@ -4514,8 +4514,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "-uRxUMJ-exw",
         "duration": 228,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 167,
+            "end": 203,
             "title": "후렴구: Healer"
         },
         "publishedAt": "2025-09-07",
@@ -4534,8 +4534,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "AXfEu8_-d-k",
         "duration": 171,
         "sabi": {
-            "start": 59,
-            "end": 94,
+            "start": 105,
+            "end": 141,
             "title": "후렴구: シャンティ(SHANTI) [wotak"
         },
         "publishedAt": "2025-08-31",
@@ -4556,8 +4556,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "WICzT2lsQa8",
         "duration": 268,
         "sabi": {
-            "start": 93,
-            "end": 128,
+            "start": 95,
+            "end": 131,
             "title": "후렴구: POP IN 2 (최애의 아이 OST"
         },
         "publishedAt": "2025-08-30",
@@ -4576,8 +4576,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "m0Db3CAxzsE",
         "duration": 249,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 157,
+            "end": 193,
             "title": "후렴구: YOASOBI - 군청(群青)"
         },
         "publishedAt": "2025-08-27",
@@ -4596,8 +4596,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "1HCo6-YL9AY",
         "duration": 290,
         "sabi": {
-            "start": 101,
-            "end": 136,
+            "start": 191,
+            "end": 227,
             "title": "후렴구: Ref:rain - Aimer"
         },
         "publishedAt": "2025-08-26",
@@ -4617,8 +4617,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Nt9LQLycIZk",
         "duration": 137,
         "sabi": {
-            "start": 47,
-            "end": 82,
+            "start": 74,
+            "end": 110,
             "title": "후렴구: KING (Kanaria)"
         },
         "publishedAt": "2025-08-24",
@@ -4637,8 +4637,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Bhe35DpMlzk",
         "duration": 194,
         "sabi": {
-            "start": 48,
-            "end": 80,
+            "start": 94,
+            "end": 130,
             "title": "후렴구: 비트를 지배하는 린의 랩&보컬"
         },
         "publishedAt": "2025-08-21",
@@ -4658,8 +4658,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "HgHP9deY17g",
         "duration": 333,
         "sabi": {
-            "start": 116,
-            "end": 151,
+            "start": 65,
+            "end": 101,
             "title": "후렴구: 잿빛과 푸름 (灰色と青)"
         },
         "publishedAt": "2025-08-17",
@@ -4678,8 +4678,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "qCUeBAUMv80",
         "duration": 141,
         "sabi": {
-            "start": 49,
-            "end": 84,
+            "start": 31,
+            "end": 67,
             "title": "후렴구: 체리 팝 (チェリーポップ)"
         },
         "publishedAt": "2025-08-14",
@@ -4698,8 +4698,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "d281GlN0nWo",
         "duration": 276,
         "sabi": {
-            "start": 96,
-            "end": 131,
+            "start": 67,
+            "end": 103,
             "title": "후렴구: 푸름과 여름 (Mrs. GREEN A"
         },
         "publishedAt": "2025-08-09",
@@ -4718,8 +4718,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5u6yVIVXF60",
         "duration": 192,
         "sabi": {
-            "start": 67,
-            "end": 102,
+            "start": 118,
+            "end": 154,
             "title": "후렴구: Shinunoga E-Wa [Fuji"
         },
         "publishedAt": "2025-08-07",
@@ -4739,8 +4739,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "m5XU_4r1yV0",
         "duration": 239,
         "sabi": {
-            "start": 83,
-            "end": 118,
+            "start": 159,
+            "end": 195,
             "title": "후렴구: 하나 둘 팬클럽 (いーあるふぁんくらぶ"
         },
         "publishedAt": "2025-08-06",
@@ -4759,8 +4759,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "cu9oCSWGFIM",
         "duration": 220,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: 걘 아니야 Pt.2 [페노메코 (PE"
         },
         "publishedAt": "2025-08-05",
@@ -4779,8 +4779,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "KJzmhOkm4-E",
         "duration": 218,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 163,
+            "end": 199,
             "title": "후렴구: 걘 아니야 Pt.1 [지코 (ZICO"
         },
         "publishedAt": "2025-08-05",
@@ -4801,8 +4801,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "JarYu85ctNY",
         "duration": 198,
         "sabi": {
-            "start": 69,
-            "end": 104,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: Golden - HUNTR/X (KP"
         },
         "publishedAt": "2025-08-01",
@@ -4822,8 +4822,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "WKY-KFCvm-A",
         "duration": 251,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 53,
+            "end": 89,
             "title": "후렴구: Summertime (cinnamon"
         },
         "publishedAt": "2025-07-30",
@@ -4843,8 +4843,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "wfZANe71KcM",
         "duration": 201,
         "sabi": {
-            "start": 70,
-            "end": 105,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: Ｗ●ＲＫ (ꉈꀧ꒒꒒ꁄꍈꍈꀧ꒦ꉈ ꉣꅔꎡ"
         },
         "publishedAt": "2025-07-24",
@@ -4863,8 +4863,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vW2U2ZheON4",
         "duration": 248,
         "sabi": {
-            "start": 78,
-            "end": 114,
+            "start": 86,
+            "end": 122,
             "title": "후렴구: 희망의 씨앗 불꽃"
         },
         "publishedAt": "2025-07-17",
@@ -4883,8 +4883,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "209_dJOJa0Y",
         "duration": 164,
         "sabi": {
-            "start": 38,
-            "end": 70,
+            "start": 86,
+            "end": 122,
             "title": "후렴구: 매혹적인 리제의 그루브"
         },
         "publishedAt": "2025-07-13",
@@ -4904,8 +4904,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "hasPSCi2Q0g",
         "duration": 95,
         "sabi": {
-            "start": 33,
-            "end": 68,
+            "start": 40,
+            "end": 76,
             "title": "후렴구: とんとんまーえ！(쿵쿵 앞-으로!)"
         },
         "publishedAt": "2025-07-13",
@@ -4924,8 +4924,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "i5ZEIsWt0Fk",
         "duration": 223,
         "sabi": {
-            "start": 78,
-            "end": 113,
+            "start": 101,
+            "end": 137,
             "title": "후렴구: Summertime [이터널 리턴 O"
         },
         "publishedAt": "2025-07-11",
@@ -4944,8 +4944,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8vQfO5tT85k",
         "duration": 178,
         "sabi": {
-            "start": 42,
-            "end": 74,
+            "start": 100,
+            "end": 136,
             "title": "후렴구: 나나의 파워풀한 영어 랩&보컬"
         },
         "publishedAt": "2025-07-06",
@@ -4964,8 +4964,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ZJ7TFaFyYwc",
         "duration": 186,
         "sabi": {
-            "start": 65,
-            "end": 100,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 도쿄 섄디 랑데부 (トウキョウ・シャン"
         },
         "publishedAt": "2025-07-06",
@@ -4984,8 +4984,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "1HSTjpAEgVY",
         "duration": 260,
         "sabi": {
-            "start": 91,
-            "end": 126,
+            "start": 53,
+            "end": 89,
             "title": "후렴구: If I could be a cons"
         },
         "publishedAt": "2025-07-05",
@@ -5004,8 +5004,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "9KFsI34I1bs",
         "duration": 187,
         "sabi": {
-            "start": 65,
-            "end": 100,
+            "start": 82,
+            "end": 118,
             "title": "후렴구: UNDEAD (YOASOBI)"
         },
         "publishedAt": "2025-07-05",
@@ -5024,8 +5024,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "fAgAE9JmnOs",
         "duration": 209,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 136,
+            "end": 172,
             "title": "후렴구: LADY - KenshiYonezu("
         },
         "publishedAt": "2025-06-30",
@@ -5045,8 +5045,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "PdiTCYldc6k",
         "duration": 155,
         "sabi": {
-            "start": 54,
-            "end": 89,
+            "start": 65,
+            "end": 101,
             "title": "후렴구: That's Right Frank!"
         },
         "publishedAt": "2025-06-25",
@@ -5065,8 +5065,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DLFDx_CZwf8",
         "duration": 160,
         "sabi": {
-            "start": 42,
-            "end": 75,
+            "start": 81,
+            "end": 117,
             "title": "후렴구: Colorful Tempo"
         },
         "publishedAt": "2025-06-21",
@@ -5086,8 +5086,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3qRN6mQJ4K4",
         "duration": 265,
         "sabi": {
-            "start": 92,
-            "end": 127,
+            "start": 180,
+            "end": 216,
             "title": "후렴구: 야화"
         },
         "publishedAt": "2025-06-15",
@@ -5106,8 +5106,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VsRyh2LOtBk",
         "duration": 217,
         "sabi": {
-            "start": 75,
-            "end": 110,
+            "start": 80,
+            "end": 116,
             "title": "후렴구: 晩餐歌 (tuki.)"
         },
         "publishedAt": "2025-06-14",
@@ -5126,8 +5126,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xDsvYAnq324",
         "duration": 182,
         "sabi": {
-            "start": 63,
-            "end": 98,
+            "start": 112,
+            "end": 148,
             "title": "후렴구: 뱀파이어 (ヴァンパイア)ㅣ아카네 리제"
         },
         "publishedAt": "2025-06-11",
@@ -5146,8 +5146,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "x534cEGwAEA",
         "duration": 209,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 131,
+            "end": 167,
             "title": "후렴구: 새봄의 노래 (Beginning)"
         },
         "publishedAt": "2025-06-11",
@@ -5166,8 +5166,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bW_htBZ_emA",
         "duration": 259,
         "sabi": {
-            "start": 90,
-            "end": 125,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: 병명 상사병(病名恋ワズライ)"
         },
         "publishedAt": "2025-06-10",
@@ -5189,8 +5189,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CbuiRlGeA-g",
         "duration": 254,
         "sabi": {
-            "start": 88,
-            "end": 123,
+            "start": 62,
+            "end": 98,
             "title": "후렴구: 스텔라이브 (StelLive) Uni"
         },
         "publishedAt": "2025-06-10",
@@ -5209,8 +5209,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "apj5_-osMd4",
         "duration": 208,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 155,
+            "end": 191,
             "title": "후렴구: 여름 하늘을 날아오르는 청량 보컬"
         },
         "publishedAt": "2025-06-07",
@@ -5229,8 +5229,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ffF1XHKR5Ug",
         "duration": 161,
         "sabi": {
-            "start": 56,
-            "end": 91,
+            "start": 86,
+            "end": 122,
             "title": "후렴구: 눈싸움 (睨めっ娘)"
         },
         "publishedAt": "2025-06-01",
@@ -5249,8 +5249,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6Q78RPXk2es",
         "duration": 205,
         "sabi": {
-            "start": 62,
-            "end": 96,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: 폭발적인 리제의 고음 샤우팅"
         },
         "publishedAt": "2025-05-30",
@@ -5270,8 +5270,8 @@ const DEFAULT_SONGS = [
         "duration": 222,
         "publishedAt": "2025-05-26",
         "sabi": {
-            "start": 50,
-            "end": 82,
+            "start": 146,
+            "end": 182,
             "title": "사비: Lulala! Lululala!"
         },
         "mood": "bright"
@@ -5290,8 +5290,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YVplo9mgtcs",
         "duration": 222,
         "sabi": {
-            "start": 77,
-            "end": 112,
+            "start": 135,
+            "end": 171,
             "title": "후렴구: Lonely Universe(ロンリー"
         },
         "publishedAt": "2025-05-23",
@@ -5310,8 +5310,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_iNHQuaKuig",
         "duration": 257,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 175,
+            "end": 211,
             "title": "후렴구: 연애 서큘레이션 (恋愛サーキュレーショ"
         },
         "publishedAt": "2025-05-20",
@@ -5331,8 +5331,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "7gYDCoiV7cc",
         "duration": 72,
         "sabi": {
-            "start": 25,
-            "end": 60,
+            "start": 20,
+            "end": 56,
             "title": "후렴구: 마시로"
         },
         "publishedAt": "2025-05-20",
@@ -5354,8 +5354,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xqaLEv-Vff4",
         "duration": 232,
         "sabi": {
-            "start": 70,
-            "end": 108,
+            "start": 164,
+            "end": 200,
             "title": "후렴구: 사랑을 노래해줘 마더구스"
         },
         "publishedAt": "2025-05-18",
@@ -5377,8 +5377,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "L-GJ9pYICDM",
         "duration": 298,
         "sabi": {
-            "start": 82,
-            "end": 124,
+            "start": 217,
+            "end": 253,
             "title": "후렴구: 하늘을 향해 날아오르는 그랜드 이스케이프"
         },
         "publishedAt": "2025-05-10",
@@ -5397,8 +5397,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5kTp7SQCR_Y",
         "duration": 265,
         "sabi": {
-            "start": 92,
-            "end": 127,
+            "start": 152,
+            "end": 188,
             "title": "후렴구: STELLIVE  | ' Tell Y"
         },
         "publishedAt": "2025-05-05",
@@ -5417,8 +5417,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "RpX0r_l7FzI",
         "duration": 257,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: Stand By You (Offici"
         },
         "publishedAt": "2025-05-03",
@@ -5437,8 +5437,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "zVNbcnSQrCU",
         "duration": 226,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 126,
+            "end": 162,
             "title": "후렴구: Unbreakable Sphere ("
         },
         "publishedAt": "2025-05-01",
@@ -5457,8 +5457,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DzSb5b8ehdg",
         "duration": 360,
         "sabi": {
-            "start": 125,
-            "end": 160,
+            "start": 262,
+            "end": 298,
             "title": "후렴구: 「Orange(オレンジ) / 4월은"
         },
         "publishedAt": "2025-04-27",
@@ -5478,8 +5478,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "4OzmA6a8sqY",
         "duration": 211,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 95,
+            "end": 131,
             "title": "후렴구: 있잖아 있잖아 있잖아 (ねぇねぇねぇ。"
         },
         "publishedAt": "2025-04-26",
@@ -5498,8 +5498,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "00pp5w9_Cr0",
         "duration": 224,
         "sabi": {
-            "start": 60,
-            "end": 96,
+            "start": 69,
+            "end": 105,
             "title": "후렴구: 꿈의 신호가 닿는 곳으로"
         },
         "publishedAt": "2025-04-23",
@@ -5518,8 +5518,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "N_vYUNEktsA",
         "duration": 191,
         "sabi": {
-            "start": 55,
-            "end": 90,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 피어나는 도깨비 꽃"
         },
         "publishedAt": "2025-04-15",
@@ -5538,8 +5538,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vT3xY5UE4Q4",
         "duration": 182,
         "sabi": {
-            "start": 63,
-            "end": 98,
+            "start": 88,
+            "end": 124,
             "title": "후렴구: 모니터링 [モニタリング - DECO*"
         },
         "publishedAt": "2025-04-14",
@@ -5558,8 +5558,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "EPRYt6d8oEY",
         "duration": 286,
         "sabi": {
-            "start": 100,
-            "end": 135,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 증표(シルシ)"
         },
         "publishedAt": "2025-04-13",
@@ -5578,8 +5578,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "TFkPG0r-W5U",
         "duration": 200,
         "sabi": {
-            "start": 70,
-            "end": 105,
+            "start": 86,
+            "end": 122,
             "title": "후렴구: 슈가로스(シュガーロス)"
         },
         "publishedAt": "2025-04-11",
@@ -5598,8 +5598,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "76CJ6U2nxeY",
         "duration": 177,
         "sabi": {
-            "start": 61,
-            "end": 96,
+            "start": 33,
+            "end": 69,
             "title": "후렴구: BOW AND ARROW (Yonez"
         },
         "publishedAt": "2025-04-05",
@@ -5618,8 +5618,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8m8xom23aDY",
         "duration": 219,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: シックス・フィート・アンダー (식스 피"
         },
         "publishedAt": "2025-04-01",
@@ -5638,8 +5638,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Ho-tW7OsO54",
         "duration": 242,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: SOS (마유즈미 후유코)"
         },
         "publishedAt": "2025-03-21",
@@ -5659,8 +5659,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lsshc8umnE4",
         "duration": 314,
         "sabi": {
-            "start": 109,
-            "end": 144,
+            "start": 80,
+            "end": 116,
             "title": "후렴구: 역몽 (逆夢, King Gnu) -"
         },
         "publishedAt": "2025-03-17",
@@ -5679,8 +5679,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "y84L-0bz4zo",
         "duration": 159,
         "sabi": {
-            "start": 55,
-            "end": 90,
+            "start": 92,
+            "end": 128,
             "title": "후렴구: ラビットホール(래빗 홀)"
         },
         "publishedAt": "2025-03-11",
@@ -5699,8 +5699,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "f3bB5GgEZxw",
         "duration": 204,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 126,
+            "end": 162,
             "title": "후렴구: Sakura kimi watashi"
         },
         "publishedAt": "2025-03-09",
@@ -5719,8 +5719,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "I6bslYOW8Xk",
         "duration": 278,
         "sabi": {
-            "start": 72,
-            "end": 110,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: 감미로운 R&B 보컬"
         },
         "publishedAt": "2025-03-08",
@@ -5739,8 +5739,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QQYjoOGbUSQ",
         "duration": 204,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: ももいろの鍵 (복숭아색 열쇠)"
         },
         "publishedAt": "2025-03-03",
@@ -5759,8 +5759,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Nse1CbmfIj4",
         "duration": 208,
         "sabi": {
-            "start": 72,
-            "end": 107,
+            "start": 66,
+            "end": 102,
             "title": "후렴구: 연예인 (PSY)"
         },
         "publishedAt": "2025-02-22",
@@ -5781,8 +5781,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "JTMAVnFAff0",
         "duration": 184,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 27,
+            "end": 63,
             "title": "후렴구: Beyond the way"
         },
         "publishedAt": "2025-02-20",
@@ -5801,8 +5801,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ItUC9TPcb08",
         "duration": 178,
         "sabi": {
-            "start": 44,
-            "end": 78,
+            "start": 69,
+            "end": 105,
             "title": "후렴구: 섬세하고 감각적인 To. X"
         },
         "publishedAt": "2025-02-15",
@@ -5821,8 +5821,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "HVBL6xHcMRY",
         "duration": 202,
         "sabi": {
-            "start": 70,
-            "end": 105,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: 心予報(마음 예보)"
         },
         "publishedAt": "2025-02-14",
@@ -5841,8 +5841,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "TqQFF_wLlR4",
         "duration": 177,
         "sabi": {
-            "start": 61,
-            "end": 96,
+            "start": 29,
+            "end": 65,
             "title": "후렴구: 모니터링 (モニタリング - DECO*"
         },
         "publishedAt": "2025-02-06",
@@ -5861,8 +5861,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "fTqvR0U0EC4",
         "duration": 188,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 24,
+            "end": 60,
             "title": "후렴구: 하늘을 찌르는 사이다 고음"
         },
         "publishedAt": "2025-02-04",
@@ -5882,8 +5882,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "PBh8a0GaNFs",
         "duration": 165,
         "sabi": {
-            "start": 57,
-            "end": 92,
+            "start": 104,
+            "end": 140,
             "title": "후렴구: 절대적대완전싫어"
         },
         "publishedAt": "2025-01-28",
@@ -5902,8 +5902,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YC-QnlIEbJU",
         "duration": 260,
         "sabi": {
-            "start": 66,
-            "end": 104,
+            "start": 180,
+            "end": 216,
             "title": "후렴구: 거침없이 나아가는 비행정"
         },
         "publishedAt": "2025-01-27",
@@ -5922,8 +5922,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lXB628gwlzs",
         "duration": 195,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 107,
+            "end": 143,
             "title": "후렴구: 꿈의 카니발"
         },
         "publishedAt": "2025-01-23",
@@ -5942,8 +5942,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "EtkolJZEmpg",
         "duration": 279,
         "sabi": {
-            "start": 97,
-            "end": 132,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: 꽃의 탑 (花の塔"
         },
         "publishedAt": "2025-01-10",
@@ -5962,8 +5962,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "L1haw5kPB7Q",
         "duration": 226,
         "sabi": {
-            "start": 79,
-            "end": 114,
+            "start": 145,
+            "end": 181,
             "title": "후렴구: 만찬가『晩餐歌"
         },
         "publishedAt": "2025-01-05",
@@ -5982,8 +5982,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vCHNh5E4eDU",
         "duration": 235,
         "sabi": {
-            "start": 82,
-            "end": 117,
+            "start": 38,
+            "end": 74,
             "title": "후렴구: SPECIALZ(King Gnu)"
         },
         "publishedAt": "2025-01-04",
@@ -6002,8 +6002,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "JCJyXMJMLRM",
         "duration": 194,
         "sabi": {
-            "start": 67,
-            "end": 102,
+            "start": 79,
+            "end": 115,
             "title": "후렴구: シル・ヴ・プレジデント (실・부・프레지"
         },
         "publishedAt": "2024-12-31",
@@ -6022,8 +6022,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QbSMSvVMHqU",
         "duration": 302,
         "sabi": {
-            "start": 105,
-            "end": 140,
+            "start": 77,
+            "end": 113,
             "title": "후렴구: 겨울의 선물 (冬のプレゼント)"
         },
         "publishedAt": "2024-12-25",
@@ -6042,8 +6042,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gXJMNur50m8",
         "duration": 341,
         "sabi": {
-            "start": 119,
-            "end": 154,
+            "start": 66,
+            "end": 102,
             "title": "후렴구: 크리스마스송(クリスマスソング/back"
         },
         "publishedAt": "2024-12-25",
@@ -6062,8 +6062,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ebnM6X6B1Yg",
         "duration": 322,
         "sabi": {
-            "start": 112,
-            "end": 147,
+            "start": 72,
+            "end": 108,
             "title": "후렴구: ハッピーエンド (back number"
         },
         "publishedAt": "2024-12-19",
@@ -6082,8 +6082,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "cGjgCLuyAro",
         "duration": 274,
         "sabi": {
-            "start": 95,
-            "end": 130,
+            "start": 162,
+            "end": 198,
             "title": "후렴구: 주름맞추기 (しわあわせ / Vaund"
         },
         "publishedAt": "2024-12-13",
@@ -6102,8 +6102,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "H4T4ihraPic",
         "duration": 128,
         "sabi": {
-            "start": 35,
-            "end": 65,
+            "start": 56,
+            "end": 92,
             "title": "후렴구: Born to run"
         },
         "publishedAt": "2024-12-12",
@@ -6122,8 +6122,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "G5tTozKJRD4",
         "duration": 226,
         "sabi": {
-            "start": 60,
-            "end": 96,
+            "start": 116,
+            "end": 152,
             "title": "후렴구: 발걸음이 닿는 여로"
         },
         "publishedAt": "2024-12-11",
@@ -6143,8 +6143,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3EPEqL_ap-M",
         "duration": 233,
         "sabi": {
-            "start": 81,
-            "end": 116,
+            "start": 51,
+            "end": 87,
             "title": "후렴구:"
         },
         "publishedAt": "2024-12-06",
@@ -6163,8 +6163,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6cv-HiNVgqA",
         "duration": 243,
         "sabi": {
-            "start": 85,
-            "end": 120,
+            "start": 175,
+            "end": 211,
             "title": "후렴구: Sabotage (緑黄色社会)"
         },
         "publishedAt": "2024-12-06",
@@ -6184,8 +6184,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "QDIdN_eBvl0",
         "duration": 308,
         "sabi": {
-            "start": 82,
-            "end": 122,
+            "start": 192,
+            "end": 228,
             "title": "후렴구: 유니x칸나의 감미로운 듀엣 화음"
         },
         "publishedAt": "2024-12-01",
@@ -6205,8 +6205,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lqU0yh_u7Qo",
         "duration": 173,
         "sabi": {
-            "start": 60,
-            "end": 95,
+            "start": 56,
+            "end": 92,
             "title": "후렴구: APT. (ROSÉ & Bruno"
         },
         "publishedAt": "2024-12-01",
@@ -6226,8 +6226,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CmaLZo-DTlU",
         "duration": 203,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 91,
+            "end": 127,
             "title": "후렴구: さよーならまたいつか！(안녕, 또 언젠"
         },
         "publishedAt": "2024-11-30",
@@ -6246,8 +6246,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_C4t1yi0WDQ",
         "duration": 204,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 36,
+            "end": 72,
             "title": "후렴구: 神っぽいな(신 같네)"
         },
         "publishedAt": "2024-11-26",
@@ -6272,8 +6272,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DMk4_4Xytz4",
         "duration": 624,
         "sabi": {
-            "start": 218,
-            "end": 253,
+            "start": 464,
+            "end": 500,
             "title": "후렴구: ✧Alice in Musicland✧"
         },
         "publishedAt": "2024-11-24",
@@ -6292,8 +6292,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "c6G7vRuJyhs",
         "duration": 267,
         "sabi": {
-            "start": 93,
-            "end": 128,
+            "start": 174,
+            "end": 210,
             "title": "후렴구: 경화수월(鏡花水月)"
         },
         "publishedAt": "2024-11-21",
@@ -6312,8 +6312,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "pM8_wnJ7JsE",
         "duration": 193,
         "sabi": {
-            "start": 67,
-            "end": 102,
+            "start": 42,
+            "end": 78,
             "title": "후렴구: Overdose (なとり)"
         },
         "publishedAt": "2024-11-17",
@@ -6332,8 +6332,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "9hLbsRU2neM",
         "duration": 248,
         "sabi": {
-            "start": 86,
-            "end": 121,
+            "start": 50,
+            "end": 86,
             "title": "후렴구: 하루카「ハルカ"
         },
         "publishedAt": "2024-11-16",
@@ -6352,8 +6352,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "090EFw_FDjU",
         "duration": 348,
         "sabi": {
-            "start": 90,
-            "end": 136,
+            "start": 52,
+            "end": 88,
             "title": "후렴구: 환상적인 J-POP 킬링파트 메들리"
         },
         "publishedAt": "2024-11-09",
@@ -6372,8 +6372,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "J49wnPBsyrU",
         "duration": 279,
         "sabi": {
-            "start": 97,
-            "end": 132,
+            "start": 157,
+            "end": 193,
             "title": "후렴구: 케세라세라 (Mrs. GREEN AP"
         },
         "publishedAt": "2024-11-01",
@@ -6392,8 +6392,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Pgd_XVwBVU0",
         "duration": 183,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 120,
+            "end": 156,
             "title": "후렴구: 死神(사신)"
         },
         "publishedAt": "2024-10-31",
@@ -6412,8 +6412,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "D938bjFYmII",
         "duration": 313,
         "sabi": {
-            "start": 109,
-            "end": 144,
+            "start": 212,
+            "end": 248,
             "title": "후렴구: 새벽과 반딧불이(夜明けと蛍)"
         },
         "publishedAt": "2024-10-26",
@@ -6433,8 +6433,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "-yY4Ijb06zg",
         "duration": 159,
         "sabi": {
-            "start": 55,
-            "end": 90,
+            "start": 42,
+            "end": 78,
             "title": "후렴구: アイデンティティ(아이덴티티) - 아오"
         },
         "publishedAt": "2024-10-26",
@@ -6453,8 +6453,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DrZMMirj4zo",
         "duration": 252,
         "sabi": {
-            "start": 88,
-            "end": 123,
+            "start": 71,
+            "end": 107,
             "title": "후렴구: 끝나지 않은 노래"
         },
         "publishedAt": "2024-10-22",
@@ -6473,8 +6473,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "dglNAGJiDT8",
         "duration": 196,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 111,
+            "end": 147,
             "title": "후렴구: 톤데모 원더즈『トンデモワンダーズ"
         },
         "publishedAt": "2024-10-18",
@@ -6493,8 +6493,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_8uoathMY0A",
         "duration": 208,
         "sabi": {
-            "start": 52,
-            "end": 88,
+            "start": 135,
+            "end": 171,
             "title": "후렴구: 따스하게 스며드는 봄꿈"
         },
         "publishedAt": "2024-10-16",
@@ -6513,8 +6513,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "-a6y64hn4DA",
         "duration": 248,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 35,
+            "end": 71,
             "title": "후렴구: 감각적인 린의 그루브"
         },
         "publishedAt": "2024-10-12",
@@ -6533,8 +6533,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "qpBCZ6kYVb4",
         "duration": 192,
         "sabi": {
-            "start": 67,
-            "end": 102,
+            "start": 24,
+            "end": 60,
             "title": "후렴구: サムライハート(Some Like It"
         },
         "publishedAt": "2024-10-05",
@@ -6554,8 +6554,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "7CQuc6Jf4UE",
         "duration": 233,
         "sabi": {
-            "start": 81,
-            "end": 116,
+            "start": 33,
+            "end": 69,
             "title": "후렴구: GETCHA! (Giga & KIRA"
         },
         "publishedAt": "2024-10-04",
@@ -6574,8 +6574,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "7zsY6Ex9dMI",
         "duration": 256,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 78,
+            "end": 114,
             "title": "후렴구: 밀월 Un・Deux・Trois (蜜月"
         },
         "publishedAt": "2024-10-01",
@@ -6594,8 +6594,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "G5A-UDCxUiI",
         "duration": 238,
         "sabi": {
-            "start": 83,
-            "end": 118,
+            "start": 147,
+            "end": 183,
             "title": "후렴구: Leo (レオ)"
         },
         "publishedAt": "2024-09-30",
@@ -6614,8 +6614,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3_0Ut2tlxLM",
         "duration": 215,
         "sabi": {
-            "start": 75,
-            "end": 110,
+            "start": 119,
+            "end": 155,
             "title": "후렴구: 아카네 리제(Akane Lize) |"
         },
         "publishedAt": "2024-09-29",
@@ -6634,8 +6634,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Rr2GjXAgJ9E",
         "duration": 276,
         "sabi": {
-            "start": 96,
-            "end": 131,
+            "start": 40,
+            "end": 76,
             "title": "후렴구: 맑은 날(ヨルシカ - 晴る)"
         },
         "publishedAt": "2024-09-23",
@@ -6654,8 +6654,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "O1MqvWf7q58",
         "duration": 230,
         "sabi": {
-            "start": 80,
-            "end": 115,
+            "start": 152,
+            "end": 188,
             "title": "후렴구: 무희 (Vaundy)"
         },
         "publishedAt": "2024-09-15",
@@ -6674,8 +6674,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "rQaluJS-Tc0",
         "duration": 255,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 56,
+            "end": 92,
             "title": "후렴구: 시라유키 히나(Shirayuki Hi"
         },
         "publishedAt": "2024-09-11",
@@ -6694,8 +6694,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "PybjJ4CUDF8",
         "duration": 183,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 67,
+            "end": 103,
             "title": "후렴구: BE SOMEBODY (육성재)"
         },
         "publishedAt": "2024-09-07",
@@ -6714,8 +6714,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6A04OifrfR0",
         "duration": 251,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 166,
+            "end": 202,
             "title": "후렴구: 空奏列車 (Orangestar) Co"
         },
         "publishedAt": "2024-09-06",
@@ -6734,8 +6734,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Pag28N1mzxg",
         "duration": 255,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 95,
+            "end": 131,
             "title": "후렴구: 8.32 feat.flower - *"
         },
         "publishedAt": "2024-09-01",
@@ -6754,8 +6754,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "OzncrMNY7cw",
         "duration": 219,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: Viva La Vida (Coldpl"
         },
         "publishedAt": "2024-08-31",
@@ -6774,8 +6774,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "vM_XT3MeLrc",
         "duration": 223,
         "sabi": {
-            "start": 78,
-            "end": 113,
+            "start": 29,
+            "end": 65,
             "title": "후렴구: 푸른 산호초 (青い珊瑚礁)"
         },
         "publishedAt": "2024-08-30",
@@ -6797,8 +6797,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "GN-rdF8tEpU",
         "duration": 204,
         "sabi": {
-            "start": 54,
-            "end": 88,
+            "start": 97,
+            "end": 133,
             "title": "후렴구: 우리가 함께 써 내려갈 이야기"
         },
         "publishedAt": "2024-08-24",
@@ -6817,8 +6817,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "T10fmu7T4eA",
         "duration": 278,
         "sabi": {
-            "start": 97,
-            "end": 132,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: 지구를 줄게 (地球をあげる)"
         },
         "publishedAt": "2024-08-23",
@@ -6837,8 +6837,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Nr3AhMP1lVg",
         "duration": 269,
         "sabi": {
-            "start": 94,
-            "end": 129,
+            "start": 180,
+            "end": 216,
             "title": "후렴구: Love wins all (IU)"
         },
         "publishedAt": "2024-08-18",
@@ -6857,8 +6857,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "oAa_PoRopSs",
         "duration": 177,
         "sabi": {
-            "start": 61,
-            "end": 96,
+            "start": 26,
+            "end": 62,
             "title": "후렴구: Rumor ルーマー (Police P"
         },
         "publishedAt": "2024-08-11",
@@ -6877,8 +6877,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CGYa8wsbii4",
         "duration": 66,
         "sabi": {
-            "start": 23,
-            "end": 58,
+            "start": 25,
+            "end": 61,
             "title": "후렴구: SUPERPOWER (2024 발로란"
         },
         "publishedAt": "2024-08-11",
@@ -6897,8 +6897,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "sWZoIawG0tA",
         "duration": 248,
         "sabi": {
-            "start": 68,
-            "end": 106,
+            "start": 116,
+            "end": 152,
             "title": "후렴구: 애절하고 아련한 여우비 감성"
         },
         "publishedAt": "2024-08-09",
@@ -6917,8 +6917,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gq3gzxPBOK0",
         "duration": 242,
         "sabi": {
-            "start": 72,
-            "end": 110,
+            "start": 162,
+            "end": 198,
             "title": "후렴구: 용의 숨결과 푸른 보석"
         },
         "publishedAt": "2024-07-25",
@@ -6937,8 +6937,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CtXv2_NBBOU",
         "duration": 224,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 112,
+            "end": 148,
             "title": "후렴구: 리코만의 맑고 순수한 열창"
         },
         "publishedAt": "2024-07-21",
@@ -6957,8 +6957,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "zcaAsuA54pI",
         "duration": 205,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 110,
+            "end": 146,
             "title": "후렴구: 안녕, 또 언젠가! (요네즈 켄시)"
         },
         "publishedAt": "2024-07-21",
@@ -6977,8 +6977,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "CyOAmEihVHs",
         "duration": 252,
         "sabi": {
-            "start": 68,
-            "end": 108,
+            "start": 147,
+            "end": 183,
             "title": "후렴구: 깊게 빠져드는 감성 보컬"
         },
         "publishedAt": "2024-07-20",
@@ -6997,8 +6997,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "RbQv87f4mvg",
         "duration": 235,
         "sabi": {
-            "start": 66,
-            "end": 102,
+            "start": 61,
+            "end": 97,
             "title": "후렴구: 얼어붙은 일식의 세계"
         },
         "publishedAt": "2024-07-06",
@@ -7017,12 +7017,12 @@ const DEFAULT_SONGS = [
         "youtubeId": "VLOeGwI_xgk",
         "duration": 215,
         "sabi": {
-            "start": 53,
-            "end": 88,
+            "start": 39,
+            "end": 75,
             "title": "후렴구: Frozen Eclipse (Japanese Version)"
         },
         "publishedAt": "2024-07-06",
-        "mood": "intense"
+        "mood": "upbeat"
     },
     {
         "id": "mashiro-dance-robot",
@@ -7037,8 +7037,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "DvFUMLxvyvw",
         "duration": 190,
         "sabi": {
-            "start": 44,
-            "end": 78,
+            "start": 54,
+            "end": 90,
             "title": "후렴구: 중독성 넘치는 댄스 로봇 댄스"
         },
         "publishedAt": "2024-07-05",
@@ -7057,8 +7057,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ZMgLAy-VKe4",
         "duration": 259,
         "sabi": {
-            "start": 90,
-            "end": 125,
+            "start": 108,
+            "end": 144,
             "title": "후렴구: Melt (メルト)"
         },
         "publishedAt": "2024-06-30",
@@ -7077,8 +7077,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "RGrSmTKmBA4",
         "duration": 242,
         "sabi": {
-            "start": 70,
-            "end": 108,
+            "start": 57,
+            "end": 93,
             "title": "후렴구: 달빛 아래 아련한 선율"
         },
         "publishedAt": "2024-06-29",
@@ -7097,8 +7097,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "R_RAWjqdgTs",
         "duration": 155,
         "sabi": {
-            "start": 54,
-            "end": 89,
+            "start": 91,
+            "end": 127,
             "title": "후렴구: 아야츠노 유니 ( Ayatsuno Y"
         },
         "publishedAt": "2024-06-19",
@@ -7117,8 +7117,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "pKPPV1RMk-c",
         "duration": 238,
         "sabi": {
-            "start": 83,
-            "end": 118,
+            "start": 176,
+            "end": 212,
             "title": "후렴구: 프라이드 혁명 (プライド革命)"
         },
         "publishedAt": "2024-06-11",
@@ -7137,8 +7137,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gGQqeRJub3E",
         "duration": 198,
         "sabi": {
-            "start": 69,
-            "end": 104,
+            "start": 63,
+            "end": 99,
             "title": "후렴구: 히어로 (LUCY)"
         },
         "publishedAt": "2024-06-11",
@@ -7157,8 +7157,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "VhBXWT6Oqto",
         "duration": 312,
         "sabi": {
-            "start": 109,
-            "end": 144,
+            "start": 208,
+            "end": 244,
             "title": "후렴구: 17살의 노래(17さいのうた。)"
         },
         "publishedAt": "2024-06-10",
@@ -7177,8 +7177,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "q-QjjmJjU_8",
         "duration": 238,
         "sabi": {
-            "start": 66,
-            "end": 104,
+            "start": 34,
+            "end": 70,
             "title": "후렴구: 파워풀한 역광 샤우팅"
         },
         "publishedAt": "2024-06-09",
@@ -7200,8 +7200,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6-Kz5sWJBg4",
         "duration": 218,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 150,
+            "end": 186,
             "title": "후렴구: 스텔라이브 (StelLive) Uni"
         },
         "publishedAt": "2024-06-09",
@@ -7220,8 +7220,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "sEYBQaw1vRs",
         "duration": 272,
         "sabi": {
-            "start": 95,
-            "end": 130,
+            "start": 56,
+            "end": 92,
             "title": "후렴구: 안녕, 꽃도둑씨 (さようなら、花泥棒さ"
         },
         "publishedAt": "2024-05-27",
@@ -7240,8 +7240,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lfxl4YlY0lE",
         "duration": 196,
         "sabi": {
-            "start": 68,
-            "end": 103,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: 용사(YOASOBI)"
         },
         "publishedAt": "2024-05-17",
@@ -7260,8 +7260,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "v7UNI2YuqFc",
         "duration": 151,
         "sabi": {
-            "start": 52,
-            "end": 87,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: 가짜 얼굴(yama)"
         },
         "publishedAt": "2024-05-17",
@@ -7280,8 +7280,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "KtZi0BN6lwg",
         "duration": 196,
         "sabi": {
-            "start": 48,
-            "end": 82,
+            "start": 37,
+            "end": 73,
             "title": "후렴구: 시부키의 장난기 가득한 메롱"
         },
         "publishedAt": "2024-05-16",
@@ -7300,8 +7300,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "UWa_OiXDiQA",
         "duration": 203,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 58,
+            "end": 94,
             "title": "후렴구: 유령도쿄(Ayase)"
         },
         "publishedAt": "2024-05-16",
@@ -7320,8 +7320,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "IRvrDhVYXHQ",
         "duration": 210,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 136,
+            "end": 172,
             "title": "후렴구: If I Can Stop One He"
         },
         "publishedAt": "2024-05-15",
@@ -7340,8 +7340,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Tmjy9uLbMFc",
         "duration": 266,
         "sabi": {
-            "start": 93,
-            "end": 128,
+            "start": 35,
+            "end": 71,
             "title": "후렴구: 봄을 기다리다(春を待つ)"
         },
         "publishedAt": "2024-05-10",
@@ -7360,8 +7360,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yCVZq40vqLk",
         "duration": 229,
         "sabi": {
-            "start": 80,
-            "end": 115,
+            "start": 124,
+            "end": 160,
             "title": "후렴구: 괴수의 꽃노래 (怪獣の花唄)"
         },
         "publishedAt": "2024-05-04",
@@ -7383,8 +7383,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Jt6UCd7JhAA",
         "duration": 222,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 112,
+            "end": 148,
             "title": "후렴구: 밤하늘을 수놓는 별들의 화음"
         },
         "publishedAt": "2024-04-30",
@@ -7404,8 +7404,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "uTj88854gZ0",
         "duration": 214,
         "sabi": {
-            "start": 60,
-            "end": 96,
+            "start": 71,
+            "end": 107,
             "title": "후렴구: 동화 같은 몽환적 선율"
         },
         "publishedAt": "2024-04-21",
@@ -7424,8 +7424,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "a6imWKGILZA",
         "duration": 219,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 45,
+            "end": 81,
             "title": "후렴구:  두근어질 (큐 큐라"
         },
         "publishedAt": "2024-04-16",
@@ -7445,8 +7445,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "suyhkCwKX48",
         "duration": 196,
         "sabi": {
-            "start": 48,
-            "end": 82,
+            "start": 64,
+            "end": 100,
             "title": "후렴구: 폭발하는 락 스피릿 하모니"
         },
         "publishedAt": "2024-04-03",
@@ -7465,8 +7465,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "tmk0qlr4AeM",
         "duration": 242,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 134,
+            "end": 170,
             "title": "후렴구: 사랑하고 있는거야 (恋しているのさ)"
         },
         "publishedAt": "2024-03-31",
@@ -7485,8 +7485,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "NcXfMM_TL3A",
         "duration": 268,
         "sabi": {
-            "start": 93,
-            "end": 128,
+            "start": 142,
+            "end": 178,
             "title": "후렴구: ラプンツェル(Rapunzel)"
         },
         "publishedAt": "2024-03-29",
@@ -7505,8 +7505,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "HBoqsgRoDw4",
         "duration": 190,
         "sabi": {
-            "start": 66,
-            "end": 101,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: 첫사랑 ( 백아 )"
         },
         "publishedAt": "2024-03-27",
@@ -7525,8 +7525,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "xRkZVxvk55U",
         "duration": 186,
         "sabi": {
-            "start": 65,
-            "end": 100,
+            "start": 90,
+            "end": 126,
             "title": "후렴구: Sweet Dreams, My Dea"
         },
         "publishedAt": "2024-03-15",
@@ -7545,8 +7545,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "iCCqSFvz9kM",
         "duration": 247,
         "sabi": {
-            "start": 86,
-            "end": 121,
+            "start": 163,
+            "end": 199,
             "title": "후렴구: 최종화 (Acoustic Ver.)"
         },
         "publishedAt": "2024-03-03",
@@ -7565,8 +7565,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "t6EzltrzGNo",
         "duration": 240,
         "sabi": {
-            "start": 64,
-            "end": 100,
+            "start": 85,
+            "end": 121,
             "title": "후렴구: 깊은 새벽의 감성 멜로디"
         },
         "publishedAt": "2024-03-02",
@@ -7590,8 +7590,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YcyDo-jp4YM",
         "duration": 218,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 127,
+            "end": 163,
             "title": "후렴구: 은하수를 건너 빛나는 우리"
         },
         "publishedAt": "2024-02-24",
@@ -7615,8 +7615,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "d6MyuSLx4pY",
         "duration": 188,
         "sabi": {
-            "start": 47,
-            "end": 82,
+            "start": 31,
+            "end": 67,
             "title": "후렴구: Starry Way"
         },
         "publishedAt": "2024-02-21",
@@ -7635,8 +7635,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "0nVQggWAzyE",
         "duration": 185,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 53,
+            "end": 89,
             "title": "후렴구: 츄 다양성 (ちゅ、多様性 )"
         },
         "publishedAt": "2024-02-18",
@@ -7655,8 +7655,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "d_YvT_ULGkc",
         "duration": 184,
         "sabi": {
-            "start": 64,
-            "end": 99,
+            "start": 135,
+            "end": 171,
             "title": "후렴구: 절정찬가 (絶頂讃歌) / Akane"
         },
         "publishedAt": "2024-02-17",
@@ -7675,8 +7675,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "_-uHa5KiR90",
         "duration": 236,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 158,
+            "end": 194,
             "title": "후렴구: 아름다운 밤의 피날레"
         },
         "publishedAt": "2024-02-11",
@@ -7695,8 +7695,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "of5l0st1kA8",
         "duration": 220,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: 감성 록 보컬의 정점"
         },
         "publishedAt": "2024-02-10",
@@ -7715,8 +7715,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "cOLX5n5q4yc",
         "duration": 244,
         "sabi": {
-            "start": 85,
-            "end": 120,
+            "start": 70,
+            "end": 106,
             "title": "후렴구: 雪解け (tayori) / Akane"
         },
         "publishedAt": "2024-02-04",
@@ -7735,8 +7735,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8z-2uO9Cg2c",
         "duration": 148,
         "sabi": {
-            "start": 37,
-            "end": 72,
+            "start": 87,
+            "end": 123,
             "title": "후렴구: 내꺼 하는 법 (Aiobahn Remix)"
         },
         "publishedAt": "2024-01-31",
@@ -7755,8 +7755,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "bdapY46xR7A",
         "duration": 204,
         "sabi": {
-            "start": 71,
-            "end": 106,
+            "start": 44,
+            "end": 80,
             "title": "후렴구: 그저 네게 맑아라 (ただ君に晴れ)"
         },
         "publishedAt": "2024-01-13",
@@ -7775,8 +7775,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "66axQApR3rM",
         "duration": 224,
         "sabi": {
-            "start": 58,
-            "end": 94,
+            "start": 92,
+            "end": 128,
             "title": "후렴구: 밤하늘을 유영하는 마시로의 음색"
         },
         "publishedAt": "2023-12-25",
@@ -7795,8 +7795,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "h7l0Ho1Fjkg",
         "duration": 178,
         "sabi": {
-            "start": 62,
-            "end": 97,
+            "start": 88,
+            "end": 124,
             "title": "후렴구: 아카네 리제(Akane Lize )ㅣ"
         },
         "publishedAt": "2023-12-10",
@@ -7815,8 +7815,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "6eb-U8R0nHQ",
         "duration": 240,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 141,
+            "end": 177,
             "title": "후렴구:  Mela!"
         },
         "publishedAt": "2023-12-09",
@@ -7835,8 +7835,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "5j8voUwxzmU",
         "duration": 224,
         "sabi": {
-            "start": 58,
-            "end": 96,
+            "start": 115,
+            "end": 151,
             "title": "후렴구: 동양풍 서정미 넘치는 보컬"
         },
         "publishedAt": "2023-12-08",
@@ -7855,8 +7855,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eLJENPbBe8A",
         "duration": 251,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 38,
+            "end": 74,
             "title": "후렴구: 勘ぐれい (ZUTOMAYO)"
         },
         "publishedAt": "2023-11-18",
@@ -7875,8 +7875,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ajDAmJYPQ-U",
         "duration": 234,
         "sabi": {
-            "start": 68,
-            "end": 106,
+            "start": 157,
+            "end": 193,
             "title": "후렴구: 마지막 꽃이 피어나는 순간"
         },
         "publishedAt": "2023-11-09",
@@ -7895,8 +7895,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "lbBbNysWWCo",
         "duration": 236,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 42,
+            "end": 78,
             "title": "후렴구: 마음을 울리는 리제의 열창"
         },
         "publishedAt": "2023-11-04",
@@ -7915,8 +7915,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "OgwD6f_tdIY",
         "duration": 251,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 151,
+            "end": 187,
             "title": "후렴구: 愛して愛して愛して (Kikuo)"
         },
         "publishedAt": "2023-10-31",
@@ -7935,8 +7935,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "8VdlQZQ46D4",
         "duration": 272,
         "sabi": {
-            "start": 80,
-            "end": 120,
+            "start": 200,
+            "end": 236,
             "title": "후렴구: 회전하는 지구본 위에 새긴 기억"
         },
         "publishedAt": "2023-10-25",
@@ -7955,8 +7955,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "pnU-h63twZM",
         "duration": 196,
         "sabi": {
-            "start": 50,
-            "end": 84,
+            "start": 58,
+            "end": 94,
             "title": "후렴구: 투명하고 아련한 피아노와 보컬"
         },
         "publishedAt": "2023-10-21",
@@ -7975,8 +7975,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Ei1WobzwsVI",
         "duration": 196,
         "sabi": {
-            "start": 48,
-            "end": 84,
+            "start": 123,
+            "end": 159,
             "title": "후렴구: 강렬한 킥백 록 에너지"
         },
         "publishedAt": "2023-10-14",
@@ -7995,8 +7995,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "GdH0TsPznUs",
         "duration": 210,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 136,
+            "end": 172,
             "title": "후렴구: LADY (米津玄師)"
         },
         "publishedAt": "2023-09-23",
@@ -8015,8 +8015,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Y52kljOrCsc",
         "duration": 256,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 63,
+            "end": 99,
             "title": "후렴구: 그 여름에 피어나 (あの夏に咲け)"
         },
         "publishedAt": "2023-09-18",
@@ -8035,8 +8035,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "nYgMMdYDGak",
         "duration": 199,
         "sabi": {
-            "start": 69,
-            "end": 104,
+            "start": 78,
+            "end": 114,
             "title": "후렴구: ねむるまち (くじら)"
         },
         "publishedAt": "2023-09-02",
@@ -8055,8 +8055,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "RoPzUi4rt9A",
         "duration": 100,
         "sabi": {
-            "start": 35,
-            "end": 70,
+            "start": 24,
+            "end": 60,
             "title": "후렴구: 메루메루메루메루메루메 [ 마시로 co"
         },
         "publishedAt": "2023-08-27",
@@ -8076,7 +8076,7 @@ const DEFAULT_SONGS = [
         "duration": 132,
         "sabi": {
             "start": 46,
-            "end": 81,
+            "end": 82,
             "title": "후렴구: 드라마(Drama)"
         },
         "publishedAt": "2023-07-28",
@@ -8095,8 +8095,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "pkypi5nXSYM",
         "duration": 182,
         "sabi": {
-            "start": 42,
-            "end": 74,
+            "start": 128,
+            "end": 164,
             "title": "후렴구: 내꺼 하는 법을 알려줄게"
         },
         "publishedAt": "2023-07-20",
@@ -8115,8 +8115,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ZL5m1EDh-z8",
         "duration": 214,
         "sabi": {
-            "start": 60,
-            "end": 96,
+            "start": 28,
+            "end": 64,
             "title": "후렴구: 완벽하고 궁극적인 아이돌"
         },
         "publishedAt": "2023-07-15",
@@ -8135,8 +8135,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "AsoPg-h-644",
         "duration": 230,
         "sabi": {
-            "start": 80,
-            "end": 115,
+            "start": 152,
+            "end": 188,
             "title": "후렴구: 色彩 / Team. Palette 【"
         },
         "publishedAt": "2023-07-07",
@@ -8155,8 +8155,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "W-Xr4ceMOXI",
         "duration": 248,
         "sabi": {
-            "start": 86,
-            "end": 121,
+            "start": 67,
+            "end": 103,
             "title": "후렴구: 그 여름의 어느 날은 (あの夏のいつか"
         },
         "publishedAt": "2023-06-09",
@@ -8175,8 +8175,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "naWmFCbwi3M",
         "duration": 209,
         "sabi": {
-            "start": 73,
-            "end": 108,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: 괴물 (怪物)"
         },
         "publishedAt": "2023-06-09",
@@ -8195,8 +8195,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "Y3McmrSFy1E",
         "duration": 166,
         "sabi": {
-            "start": 58,
-            "end": 93,
+            "start": 102,
+            "end": 138,
             "title": "후렴구: 퀘스천 (Question)"
         },
         "publishedAt": "2023-06-08",
@@ -8215,8 +8215,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "gBWIv6NvLcU",
         "duration": 251,
         "sabi": {
-            "start": 87,
-            "end": 122,
+            "start": 58,
+            "end": 94,
             "title": "후렴구: 낙향(都落ち)"
         },
         "publishedAt": "2023-06-08",
@@ -8235,8 +8235,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "kPdB6iGYBBc",
         "duration": 217,
         "sabi": {
-            "start": 75,
-            "end": 110,
+            "start": 138,
+            "end": 174,
             "title": "후렴구: 藍璃かんな(Airi Kanna) |"
         },
         "publishedAt": "2023-05-26",
@@ -8255,8 +8255,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "4_Aknw7fm_8",
         "duration": 215,
         "sabi": {
-            "start": 75,
-            "end": 110,
+            "start": 146,
+            "end": 182,
             "title": "후렴구: アイドル (YOASOBI)"
         },
         "publishedAt": "2023-05-24",
@@ -8275,8 +8275,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "ZokeGI54Kqo",
         "duration": 178,
         "sabi": {
-            "start": 44,
-            "end": 76,
+            "start": 108,
+            "end": 144,
             "title": "후렴구: 굿바이 선언 포즈"
         },
         "publishedAt": "2023-05-20",
@@ -8295,8 +8295,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eNlXPUp9WBw",
         "duration": 224,
         "sabi": {
-            "start": 62,
-            "end": 98,
+            "start": 145,
+            "end": 181,
             "title": "후렴구: 폭발적인 샤우팅 ERROR"
         },
         "publishedAt": "2023-04-22",
@@ -8315,8 +8315,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "v8MjiqzLKTs",
         "duration": 241,
         "sabi": {
-            "start": 84,
-            "end": 119,
+            "start": 171,
+            "end": 207,
             "title": "후렴구: すずめ Suzume (RADWIMPS"
         },
         "publishedAt": "2023-04-09",
@@ -8335,8 +8335,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "3PxbqWrDCz4",
         "duration": 283,
         "sabi": {
-            "start": 99,
-            "end": 134,
+            "start": 191,
+            "end": 227,
             "title": "후렴구: 三文小説 (King Gnu)"
         },
         "publishedAt": "2023-03-19",
@@ -8356,7 +8356,7 @@ const DEFAULT_SONGS = [
         "duration": 228,
         "sabi": {
             "start": 60,
-            "end": 98,
+            "end": 96,
             "title": "후렴구: 신시대를 여는 청량한 보컬"
         },
         "publishedAt": "2023-03-04",
@@ -8375,8 +8375,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "yXemOzx8Cw8",
         "duration": 219,
         "sabi": {
-            "start": 76,
-            "end": 111,
+            "start": 144,
+            "end": 180,
             "title": "후렴구:  사랑의 말 Ⅳ"
         },
         "publishedAt": "2023-02-14",
@@ -8395,8 +8395,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "YJJbVAPTZLg",
         "duration": 234,
         "sabi": {
-            "start": 74,
-            "end": 112,
+            "start": 40,
+            "end": 76,
             "title": "후렴구: 영원히 빛나는 베텔기우스처럼"
         },
         "publishedAt": "2023-01-28",
@@ -8415,8 +8415,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "futqIdI0rOY",
         "duration": 226,
         "sabi": {
-            "start": 56,
-            "end": 92,
+            "start": 54,
+            "end": 90,
             "title": "후렴구: 마음을 울리는 칸나의 감성 고백"
         },
         "publishedAt": "2023-01-14",
@@ -8435,8 +8435,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "UKzvG2SP5wg",
         "duration": 236,
         "sabi": {
-            "start": 68,
-            "end": 104,
+            "start": 54,
+            "end": 90,
             "title": "후렴구: 누구에게도 지지 않는 아이돌의 긍지"
         },
         "publishedAt": "2023-01-04",
@@ -8455,8 +8455,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "MhtScZvcsiQ",
         "duration": 257,
         "sabi": {
-            "start": 89,
-            "end": 124,
+            "start": 174,
+            "end": 210,
             "title": "후렴구: I'm Invincible (Ado)"
         },
         "publishedAt": "2022-08-20",
@@ -8476,8 +8476,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "2jSW47-0smE",
         "duration": 163,
         "sabi": {
-            "start": 40,
-            "end": 75,
+            "start": 99,
+            "end": 135,
             "title": "후렴구: 마지막으로"
         },
         "publishedAt": "2021-04-13",
@@ -8497,8 +8497,8 @@ const DEFAULT_SONGS = [
         "youtubeId": "eEnEH7IpQtc",
         "duration": 191,
         "sabi": {
-            "start": 48,
-            "end": 85,
+            "start": 121,
+            "end": 157,
             "title": "후렴구: 어젯밤도"
         },
         "publishedAt": "2020-06-30",
@@ -8519,6 +8519,7 @@ const BANNED_NON_SONG_IDS = new Set([
 // 헬퍼 함수들 (O(1) 메모리 캐시 + 정규식 사전 컴파일 최적화)
 let _cachedAllSongs = null;
 let _cachedSongByIdMap = null;
+let _songIdsMigratedOnce = false;
 const _titleCleanCache = new Map();
 
 function invalidateSongsCache() {
@@ -8591,7 +8592,7 @@ function getAllSongs() {
 
     all.forEach(song => {
         if (song) {
-            if (song.title) {
+            if (song.title && !song.titleVerified && !defaultIds.has(song.id)) {
                 song.title = cleanAndKoreanizeTitle(song.title);
             }
             if (!song.releaseDate && song.publishedAt) {
@@ -8681,6 +8682,15 @@ function getAllSongs() {
 
     _cachedAllSongs = all;
     _cachedSongByIdMap = byIdMap;
+    if (!_songIdsMigratedOnce && typeof window !== 'undefined' && window.StorageManager && typeof window.StorageManager.migrateSongIds === 'function') {
+        _songIdsMigratedOnce = true;
+        try {
+            const migRes = window.StorageManager.migrateSongIds(all);
+            if (migRes && migRes.migratedCount > 0) {
+                console.info(`[StellPlay] auto-/stel- 곡 ID 자동 마이그레이션 완료: ${migRes.migratedCount}건`);
+            }
+        } catch (_) {}
+    }
     return all;
 }
 

@@ -15,7 +15,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-12-22",
-      "mood": "intense"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 39,
+        "end": 75,
+        "source": "verified"
+      },
+      "titleVerified": true
     },
     {
       "id": "y8IsPXkhjwM",
@@ -30,7 +36,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-12-21",
-      "mood": "intense"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 60,
+        "end": 96,
+        "source": "verified"
+      },
+      "titleVerified": true
     },
     {
       "id": "P030aTaTgyY",
@@ -44,7 +56,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-12-21",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 51,
+        "end": 87,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "FyfWg4CLLJE",
@@ -71,7 +89,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-12-21",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 52,
+        "end": 88,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "UwtJiwxKfGU",
@@ -98,7 +122,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-12-21",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 75,
+        "end": 111,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "uZELKBLxx5k",
@@ -112,7 +142,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-12-16",
-      "mood": "intense"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 158,
+        "end": 194,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "wdoM12AJtpk",
@@ -126,7 +162,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-12-13",
-      "mood": "intense"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 93,
+        "end": 129,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "TCPva25tZg8",
@@ -140,7 +182,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-12-12",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 127,
+        "end": 163,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "FQbUxtR2kuM",
@@ -154,7 +202,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-30",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 137,
+        "end": 173,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "2h-xow2kpDs",
@@ -168,7 +222,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-29",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 133,
+        "end": 169,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "rFOYNcD51S0",
@@ -182,7 +242,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-28",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 95,
+        "end": 131,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "BWNQ5n8ONBk",
@@ -196,7 +262,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-11-27",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 101,
+        "end": 137,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "QuPmTX-GcAU",
@@ -210,7 +282,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-22",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 101,
+        "end": 137,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "lae-GcDKZjo",
@@ -224,7 +302,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-11-20",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 38,
+        "end": 74,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "8lD-6Xyq4Lg",
@@ -238,7 +322,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-11",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 122,
+        "end": 158,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Z5N_XqM9Nl8",
@@ -252,7 +342,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-08",
-      "mood": "dreamy"
+      "mood": "dreamy",
+      "sabi": {
+        "start": 132,
+        "end": 168,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "TM-uVDKQxhg",
@@ -266,7 +362,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-07",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 74,
+        "end": 110,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "liPEQZJLQh4",
@@ -280,7 +382,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-11-06",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 139,
+        "end": 175,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "qNOFi7GzpfM",
@@ -303,7 +411,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-31",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 91,
+        "end": 127,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "v2qdpBGHUrE",
@@ -317,7 +431,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-10-25",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 148,
+        "end": 184,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "SRMTyNLUnZY",
@@ -331,7 +451,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-10-23",
-      "mood": "emotional"
+      "mood": "emotional",
+      "sabi": {
+        "start": 168,
+        "end": 204,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "LmOl01G4DR4",
@@ -346,7 +472,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-21",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 149,
+        "end": 185,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "3Xf1Wt7Z-RY",
@@ -360,7 +492,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-20",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 108,
+        "end": 144,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "EKEts5IShas",
@@ -377,7 +515,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-10-20",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 138,
+        "end": 174,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "VuyZF2VYAfU",
@@ -391,7 +535,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-19",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 64,
+        "end": 100,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "VjLC811FeTc",
@@ -405,7 +555,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-10-18",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 126,
+        "end": 162,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "ObfmBcrG6D4",
@@ -419,7 +575,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-10-17",
-      "mood": "dreamy"
+      "mood": "dreamy",
+      "sabi": {
+        "start": 79,
+        "end": 115,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "rKQptWhAvO0",
@@ -433,7 +595,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-16",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 134,
+        "end": 170,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "ouKcRBeyKbk",
@@ -447,7 +615,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-16",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 99,
+        "end": 135,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "iAoU1UGPoXc",
@@ -461,7 +635,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-15",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 87,
+        "end": 123,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "MZNKiadMo3U",
@@ -475,7 +655,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-15",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 124,
+        "end": 160,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "JLM7z8afU4s",
@@ -489,7 +675,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-12",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 128,
+        "end": 164,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "fXoGiuE6e-I",
@@ -503,7 +695,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-10-11",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 69,
+        "end": 105,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "bmFg-paLaMI",
@@ -517,7 +715,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-11",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 69,
+        "end": 105,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "kNzGpNEdBqw",
@@ -531,7 +735,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-10-09",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 32,
+        "end": 68,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Qi_JLmXBFFo",
@@ -545,7 +755,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-30",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 127,
+        "end": 163,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "OlJ-7k9Trm0",
@@ -559,7 +775,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-27",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 76,
+        "end": 112,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "Qngf5HNfl6Q",
@@ -574,7 +796,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-27",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 190,
+        "end": 226,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Da77IyHlwao",
@@ -588,7 +816,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-26",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 126,
+        "end": 162,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "FzefgoF26Ac",
@@ -602,7 +836,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-09-26",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 144,
+        "end": 180,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "j_RAn7yvq_0",
@@ -616,7 +856,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-25",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 52,
+        "end": 88,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "F7kdEX0VRss",
@@ -630,7 +876,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-25",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 77,
+        "end": 113,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "jHc5yW6iOPk",
@@ -644,7 +896,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-24",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 116,
+        "end": 152,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "y-rdBQSrzSs",
@@ -658,7 +916,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-21",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 84,
+        "end": 120,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "JsnnXkxNGQU",
@@ -673,7 +937,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-20",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 140,
+        "end": 176,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "qv_VVUJOt0M",
@@ -687,7 +957,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-17",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 100,
+        "end": 136,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "npwilOOckxY",
@@ -701,7 +977,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-14",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 55,
+        "end": 91,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "blFr5w6o2jQ",
@@ -715,7 +997,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-13",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 203,
+        "end": 239,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Zetk77I6_s8",
@@ -730,7 +1018,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-12",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 87,
+        "end": 123,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "WpdA5SeBras",
@@ -744,7 +1038,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-10",
-      "mood": "intense"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 208,
+        "end": 244,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "uBtFoUXR9Qc",
@@ -758,7 +1058,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-07",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 28,
+        "end": 64,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Rkd03AguDJ4",
@@ -772,7 +1078,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-09-07",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 231,
+        "end": 267,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "LcGrXP-xfHY",
@@ -786,7 +1098,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-09-04",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 94,
+        "end": 130,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "yuxa6o1_scc",
@@ -800,7 +1118,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-02",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 51,
+        "end": 87,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "zQp6ZZAT6ew",
@@ -814,7 +1138,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-02",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 35,
+        "end": 71,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "ekINzN4PQmo",
@@ -828,7 +1158,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-01",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 52,
+        "end": 88,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "SiBzI2htX2o",
@@ -842,7 +1178,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-09-01",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 59,
+        "end": 95,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "nwqIoe_3zbE",
@@ -856,7 +1198,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-31",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 122,
+        "end": 158,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "8shKFjkHabo",
@@ -870,7 +1218,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-31",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 144,
+        "end": 180,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "2qEGFmXROQ4",
@@ -885,7 +1239,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-29",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 92,
+        "end": 128,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "rRMDL8lcSOY",
@@ -899,7 +1259,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-08-22",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 196,
+        "end": 232,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "YXIz7U42pgk",
@@ -913,7 +1279,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-16",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 136,
+        "end": 172,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "xhBUCzzfcw8",
@@ -929,7 +1301,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-08-11",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 35,
+        "end": 71,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "9S3if_u5n_Q",
@@ -943,7 +1321,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-11",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 193,
+        "end": 229,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "wu2a0AeQOCc",
@@ -957,7 +1341,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-08-10",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 145,
+        "end": 181,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "gkmnG2pWzys",
@@ -971,7 +1361,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-08-07",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 158,
+        "end": 194,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "SeDPbIKzmmI",
@@ -985,7 +1381,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-08-04",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 110,
+        "end": 146,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "MhdJaaEhiHc",
@@ -1000,7 +1402,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-07-31",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 95,
+        "end": 131,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "_g29-2fUPSA",
@@ -1015,7 +1423,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-07-28",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 59,
+        "end": 95,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "ZYSQLv_L26Y",
@@ -1029,7 +1443,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-07-27",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 107,
+        "end": 143,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "jvZRK7W7S9Y",
@@ -1043,7 +1463,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-07-26",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 103,
+        "end": 139,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "nsZmnwC9ukE",
@@ -1057,7 +1483,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-07-25",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 127,
+        "end": 163,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "P_oxx3_VpIY",
@@ -1071,7 +1503,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-07-24",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 121,
+        "end": 157,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Akx45HCYgf0",
@@ -1085,7 +1523,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-07-21",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 159,
+        "end": 195,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "CokAlegAnsM",
@@ -1099,7 +1543,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-07-19",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 80,
+        "end": 116,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "dhudKbeIMJg",
@@ -1113,7 +1563,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-07-15",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 189,
+        "end": 225,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "VITNdv2ZywY",
@@ -1127,7 +1583,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-07-07",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 96,
+        "end": 132,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "3Y7Ek6YSGPE",
@@ -1141,7 +1603,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-07-04",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 76,
+        "end": 112,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "AH8sMk7otKU",
@@ -1155,7 +1623,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-29",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 107,
+        "end": 143,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "y1nUYj_D1Es",
@@ -1169,7 +1643,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-28",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 185,
+        "end": 221,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "_BrWJ31tzYs",
@@ -1186,7 +1666,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-25",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 87,
+        "end": 123,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "imggwZXeePQ",
@@ -1203,7 +1689,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-24",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 90,
+        "end": 126,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "_pTBkDP1TE0",
@@ -1217,7 +1709,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-22",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 84,
+        "end": 120,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "39_zaFVluAw",
@@ -1231,7 +1729,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-20",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 149,
+        "end": 185,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "2Vbktv5zLgc",
@@ -1245,7 +1749,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-13",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 187,
+        "end": 223,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "yiprl7-dU04",
@@ -1262,7 +1772,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-06-11",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 106,
+        "end": 142,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "4nVjnxK4j0c",
@@ -1276,7 +1792,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-11",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 158,
+        "end": 194,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "_t4OxKtCHrg",
@@ -1290,7 +1812,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-11",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 137,
+        "end": 173,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "VTTQJNcmlD0",
@@ -1304,7 +1832,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-10",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 239,
+        "end": 275,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "f7uaxrWNIdE",
@@ -1318,7 +1852,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-06-10",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 36,
+        "end": 72,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "zxVe7IxFbgU",
@@ -1332,7 +1872,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-09",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 109,
+        "end": 145,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "pgxzbTzvYdY",
@@ -1346,7 +1892,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-07",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 167,
+        "end": 203,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "tZQOhC9Ktas",
@@ -1360,7 +1912,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-06",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 55,
+        "end": 91,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "So0ba8NuUq0",
@@ -1377,7 +1935,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-05",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 191,
+        "end": 227,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "aACJnJRuCLs",
@@ -1393,7 +1957,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-04",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 67,
+        "end": 103,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "GhHcaH6bAHQ",
@@ -1408,7 +1978,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-03",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 43,
+        "end": 79,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "BXAuMEpIJjw",
@@ -1423,7 +1999,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-03",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 94,
+        "end": 130,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "Rn7Vns5RJIk",
@@ -1438,7 +2020,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-06-01",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 45,
+        "end": 81,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "52c6CGaZBD8",
@@ -1452,7 +2040,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-05-31",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 45,
+        "end": 81,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "L_QZzYfB9Ro",
@@ -1466,7 +2060,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-05-29",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 138,
+        "end": 174,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "xKA5wKYMFhM",
@@ -1481,7 +2081,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-28",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 37,
+        "end": 73,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "yRKJ5-vcMUI",
@@ -1495,7 +2101,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-27",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 110,
+        "end": 146,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "MiDetUXu1hw",
@@ -1509,7 +2121,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-05-27",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 194,
+        "end": 230,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "SUJm8SX87DY",
@@ -1523,7 +2141,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-24",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 115,
+        "end": 151,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "L-pn_xrqQkQ",
@@ -1537,7 +2161,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-23",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 224,
+        "end": 260,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "4-m0OyXFbQ4",
@@ -1551,7 +2181,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-05-22",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 173,
+        "end": 209,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "bRa_zAaaCCE",
@@ -1566,7 +2202,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-21",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 38,
+        "end": 74,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "XR81lQrRceg",
@@ -1583,7 +2225,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-05-19",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 132,
+        "end": 168,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "xwuVYaJYERo",
@@ -1597,7 +2245,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-18",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 148,
+        "end": 184,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "NGyCzUHjorI",
@@ -1612,7 +2266,13 @@
       ],
       "defaultType": "ost",
       "publishedAt": "2026-05-13",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 108,
+        "end": 144,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "KmH0RhhenzE",
@@ -1626,7 +2286,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-10",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 82,
+        "end": 118,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "tD9N1BhSrCI",
@@ -1640,7 +2306,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-05-08",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 125,
+        "end": 161,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "v094-E3Pmtk",
@@ -1654,7 +2326,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-05-08",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 47,
+        "end": 83,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "6mVByQMyxdY",
@@ -1674,7 +2352,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-05",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 675,
+        "end": 711,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "jTUOSAmCqeI",
@@ -1688,7 +2372,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-05-03",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 103,
+        "end": 139,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "-RrbCkl3YJo",
@@ -1702,7 +2392,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-30",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 61,
+        "end": 97,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "C0hOHzutBRI",
@@ -1716,7 +2412,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-30",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 256,
+        "end": 292,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "CU8hsIhmkwc",
@@ -1730,7 +2432,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-19",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 53,
+        "end": 89,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "5rQSMZLi5z4",
@@ -1744,7 +2452,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-19",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 68,
+        "end": 104,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "LxqwR1KE81o",
@@ -1758,7 +2472,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-18",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 198,
+        "end": 234,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "fLLX2R-RwVE",
@@ -1772,7 +2492,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-04-13",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 200,
+        "end": 236,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "m-rIYEw5uAs",
@@ -1786,7 +2512,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-04-10",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 52,
+        "end": 88,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "Xo1Q-RPAk2c",
@@ -1800,7 +2532,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-30",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 90,
+        "end": 126,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "DHG3s8GF1DM",
@@ -1814,7 +2552,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-29",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 83,
+        "end": 119,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "prBtBX0wGxc",
@@ -1828,7 +2572,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-28",
-      "mood": "groovy"
+      "mood": "groovy",
+      "sabi": {
+        "start": 34,
+        "end": 70,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "cWnykOC5b_c",
@@ -1842,7 +2592,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-26",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 45,
+        "end": 81,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "RLKm8ymJPlo",
@@ -1856,7 +2612,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-25",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 97,
+        "end": 133,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "IoBUWPQ3dwc",
@@ -1870,7 +2632,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-22",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 107,
+        "end": 143,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
     },
     {
       "id": "yA25-F9SJh0",
@@ -1884,7 +2652,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-21",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 49,
+        "end": 85,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "UcFBb927-kU",
@@ -1899,7 +2673,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-17",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 61,
+        "end": 97,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "5uOxZswwBx4",
@@ -1914,7 +2694,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-03-14",
-      "mood": "cute"
+      "mood": "cute",
+      "sabi": {
+        "start": 37,
+        "end": 73,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "jFF_fNhYua0",
@@ -1928,7 +2714,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-03-06",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 113,
+        "end": 149,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "PwxagSVntS4",
@@ -1942,7 +2734,13 @@
       ],
       "defaultType": "live",
       "publishedAt": "2026-03-02",
-      "mood": "chill"
+      "mood": "chill",
+      "sabi": {
+        "start": 163,
+        "end": 199,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "LOpOiL7S_0I",
@@ -1956,7 +2754,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-02-27",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 156,
+        "end": 192,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "QXUxnxoOIOI",
@@ -1970,7 +2774,13 @@
       ],
       "defaultType": "cover",
       "publishedAt": "2026-02-24",
-      "mood": "upbeat"
+      "mood": "upbeat",
+      "sabi": {
+        "start": 136,
+        "end": 172,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     },
     {
       "id": "he2W_4xY5Zo",
@@ -1984,7 +2794,13 @@
       ],
       "defaultType": "original",
       "publishedAt": "2026-02-23",
-      "mood": "bright"
+      "mood": "bright",
+      "sabi": {
+        "start": 141,
+        "end": 177,
+        "source": "heatmap"
+      },
+      "titleVerified": true
     }
   ]
 }

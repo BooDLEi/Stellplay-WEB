@@ -93,9 +93,7 @@
 }
 
 [data-theme="light"] .mobile-header {
-    background: rgba(248, 250, 252, 0.96) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
+    background: rgba(248, 250, 252, 0.98) !important;
     border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
@@ -479,9 +477,7 @@ body::before {
     top: 0;
     z-index: 50;
     padding: 13px 14px 11px;
-    background: rgba(9, 10, 16, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(9, 10, 16, 0.97);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -2011,7 +2007,8 @@ body::before {
     transition: background 0.15s;
     position: relative;
     content-visibility: auto;
-    contain-intrinsic-size: auto 62px;
+    contain-intrinsic-size: 0 64px;
+    contain: layout style;
 }
 
 .m-track-row:active {
@@ -2060,6 +2057,9 @@ body::before {
 
 .m-track-row.playing .m-track-playing-indicator {
     display: flex;
+}
+.m-track-row.playing.is-paused .eq-bar {
+    animation-play-state: paused;
 }
 
 .m-track-playing-indicator .eq-bar {
@@ -2252,9 +2252,7 @@ body::before {
     left: 10px;
     right: 10px;
     height: var(--mini-player-height);
-    background: rgba(25, 29, 48, 0.90);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+    background: rgba(25, 29, 48, 0.96);
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 16px;
     display: flex;
@@ -2364,9 +2362,7 @@ body::before {
     right: 0;
     height: calc(var(--tab-height) + var(--safe-bottom));
     padding-bottom: var(--safe-bottom);
-    background: linear-gradient(180deg, rgba(38, 44, 70, 0.94) 0%, rgba(33, 39, 63, 0.97) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: linear-gradient(180deg, rgba(38, 44, 70, 0.97) 0%, rgba(33, 39, 63, 0.99) 100%);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     display: flex;
@@ -2433,15 +2429,15 @@ body::before {
     bottom: 0;
     width: 100%;
     max-width: 100%;
-    background: rgba(9, 10, 16, 0.98);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
+    background: rgba(9, 10, 16, 0.99);
     z-index: 200;
     display: flex;
     flex-direction: column;
     padding: calc(env(safe-area-inset-top) + 16px) 24px calc(env(safe-area-inset-bottom) + 24px);
-    transform: translateY(100%);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 100%, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.22s;
     will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -2451,7 +2447,10 @@ body::before {
 }
 
 .fullscreen-sheet.open {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
 }
 
 .sheet-topbar {
@@ -2883,9 +2882,7 @@ body::before {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.72);
     opacity: 0;
     transition: opacity 0.2s ease;
 }
@@ -2907,7 +2904,7 @@ body::before {
     border-top-right-radius: 20px;
     display: flex;
     flex-direction: column;
-    transform: translateY(100%);
+    transform: translate3d(0, 100%, 0);
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
@@ -2915,7 +2912,7 @@ body::before {
 }
 
 .queue-sheet.open .queue-sheet-content {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
 }
 
 .queue-sheet-handle {
@@ -3430,9 +3427,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.72);
     opacity: 0;
     transition: opacity 0.25s ease;
 }
@@ -3577,9 +3572,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.76);
 }
 
 .mobile-modal .modal-content {
@@ -7651,8 +7644,168 @@ body.m-overlay-open .mobile-header,
 body.m-overlay-open .mobile-bottom-tabs,
 body.m-overlay-open .mobile-mini-player {
     pointer-events: none !important;
-    overflow: hidden !important;
     touch-action: none !important;
+}
+
+/* ===================================================================
+   Phase 2-A: 재생목록 내부 검색 및 필터링 UI
+=================================================================== */
+.playlist-search-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 8px;
+}
+
+.playlist-search-input-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+}
+
+.playlist-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.playlist-search-clear-btn {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 2px 4px;
+    cursor: pointer;
+}
+
+.playlist-filter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.playlist-filter-toggle-btn.active {
+    border-color: var(--theme-color);
+    background: rgba(124, 92, 252, 0.16);
+}
+
+.playlist-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+}
+
+.playlist-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.playlist-filter-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.playlist-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.playlist-filter-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.playlist-filter-chip.active {
+    background: var(--theme-color);
+    border-color: var(--theme-color);
+    color: #ffffff;
+}
+
+.playlist-filtered-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: rgba(124, 92, 252, 0.1);
+    border: 1px solid rgba(124, 92, 252, 0.25);
+}
+
+.playlist-filtered-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.playlist-filtered-btns {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.playlist-mini-action-btn {
+    height: 28px !important;
+    padding: 0 9px !important;
+    font-size: 0.72rem !important;
+    border-radius: 7px !important;
+    white-space: nowrap;
+}
+
+[data-theme="light"] .playlist-search-input-box,
+[data-theme="light"] .playlist-filter-toggle-btn,
+[data-theme="light"] .playlist-filter-panel {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .playlist-filter-chip {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #334155;
+}
+
+[data-theme="light"] .playlist-filter-chip.active {
+    background: var(--theme-color);
+    color: #ffffff;
 }
 
 .modal-backdrop,
