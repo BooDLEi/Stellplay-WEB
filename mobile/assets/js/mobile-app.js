@@ -10,8 +10,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const CURRENT_APP_VERSION = '1.14.0';
-    const CURRENT_OTA_BUILD = 2026122401;
+    const CURRENT_APP_VERSION = '1.14.1';
+    const CURRENT_OTA_BUILD = 2026122402;
 
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
@@ -856,6 +856,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             el.textContent = `네이티브 엔진: ${window.AndroidBridge.getNativeEngineStatus()}`;
         } catch (_) {}
     }
+    window.refreshNativeEngineStatus = refreshNativeEngineStatus;
 
     // ===================================================================
     // 실시간 웹 에셋(OTA) & APK 인앱 업데이트 관리 UI
@@ -3064,6 +3065,95 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ===================================================================
+    // 3단 URL 전용 선행 프리페치 (터치 즉시 + 상위 3곡 저부하 워밍업)
+    // ===================================================================
+    const prefetchedUrlIds = new Set();
+    let lastTouchPrefetchTime = 0;
+    let lastTouchPrefetchId = '';
+    let touchPrefetchCount = 0;
+    const MAX_TOUCH_PREFETCH_SESSION = 80;
+    let warmupPrefetchCount = 0;
+    const MAX_WARMUP_PREFETCH_SESSION = 18;
+    let topWarmupTimer = null;
+    let homeInitialWarmupDone = false;
+
+    function isTrackReadyLocally(song) {
+        if (!song) return true;
+        if (state.offlineSongIds && (state.offlineSongIds.has(song.id) || (song.youtubeId && state.offlineSongIds.has(song.youtubeId)))) {
+            return true;
+        }
+        if (state.cachedSongIds && ((song.youtubeId && state.cachedSongIds.has(song.youtubeId)) || state.cachedSongIds.has(song.id))) {
+            return true;
+        }
+        return false;
+    }
+
+    function requestTouchPrefetch(song) {
+        if (!song || !song.youtubeId) return;
+        if (!window.AndroidBridge || typeof window.AndroidBridge.prefetchTrackUrl !== 'function') return;
+        const ytId = song.youtubeId;
+        if (!/^[a-zA-Z0-9_-]{11}$/.test(ytId)) return;
+        if (isTrackReadyLocally(song)) return;
+        if (Date.now() - lastGlobalScrollTime < 150) return;
+        if (ytId === lastTouchPrefetchId || prefetchedUrlIds.has(ytId)) return;
+        const now = Date.now();
+        if (now - lastTouchPrefetchTime < 300) return;
+        if (touchPrefetchCount >= MAX_TOUCH_PREFETCH_SESSION) return;
+
+        lastTouchPrefetchTime = now;
+        lastTouchPrefetchId = ytId;
+        touchPrefetchCount++;
+        prefetchedUrlIds.add(ytId);
+        try {
+            window.AndroidBridge.prefetchTrackUrl(ytId);
+        } catch (_) {}
+    }
+
+    function scheduleTopTracksWarmup(tracks) {
+        if (!Array.isArray(tracks) || tracks.length === 0) return;
+        if (!window.AndroidBridge || typeof window.AndroidBridge.prefetchTrackUrl !== 'function') return;
+        if (warmupPrefetchCount >= MAX_WARMUP_PREFETCH_SESSION) return;
+
+        const isWifi = typeof window.AndroidBridge.isWifiConnected === 'function'
+            ? !!window.AndroidBridge.isWifiConnected()
+            : true;
+        const limit = isWifi ? 3 : 2;
+        const candidates = [];
+        for (let i = 0; i < Math.min(tracks.length, 8) && candidates.length < limit; i++) {
+            const s = tracks[i];
+            if (!s || !s.youtubeId || !/^[a-zA-Z0-9_-]{11}$/.test(s.youtubeId)) continue;
+            if (isTrackReadyLocally(s)) continue;
+            if (prefetchedUrlIds.has(s.youtubeId)) continue;
+            candidates.push(s.youtubeId);
+        }
+        if (candidates.length === 0) return;
+
+        if (topWarmupTimer) {
+            clearTimeout(topWarmupTimer);
+            topWarmupTimer = null;
+        }
+
+        let idx = 0;
+        const runNext = () => {
+            topWarmupTimer = null;
+            if (idx >= candidates.length || warmupPrefetchCount >= MAX_WARMUP_PREFETCH_SESSION) return;
+            const ytId = candidates[idx++];
+            if (!prefetchedUrlIds.has(ytId)) {
+                prefetchedUrlIds.add(ytId);
+                warmupPrefetchCount++;
+                try {
+                    window.AndroidBridge.prefetchTrackUrl(ytId);
+                } catch (_) {}
+            }
+            if (idx < candidates.length && warmupPrefetchCount < MAX_WARMUP_PREFETCH_SESSION) {
+                topWarmupTimer = setTimeout(runNext, 500);
+            }
+        };
+        const initialDelay = isWifi ? 900 : 1600;
+        topWarmupTimer = setTimeout(runNext, initialDelay);
+    }
+
+    // ===================================================================
     // 트랙 컨테이너 레벨 이벤트 위임 (개별 리스너 1,650개 -> 컨테이너 1개로 압축)
     // ===================================================================
     function handleTrackContainerClick(e, getSongsFn) {
@@ -3724,6 +3814,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         dom.trackListHome.appendChild(frag);
         updateMobileHomeSentinelUI();
         setupMobileHomePaginationObserver();
+        if (!homeInitialWarmupDone && songs.length > 0) {
+            homeInitialWarmupDone = true;
+            scheduleTopTracksWarmup(songs);
+        }
     }
 
     async function renderOfflineTracks() {
@@ -4367,6 +4461,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (dom.playlistsListContainer) dom.playlistsListContainer.style.display = 'none';
         if (dom.playlistDetailContainer) dom.playlistDetailContainer.style.display = 'block';
         syncNativeUiLayer();
+        if (tracks.length > 0) {
+            scheduleTopTracksWarmup(tracks);
+        }
     }
     window.openPlaylistDetail = openPlaylistDetail;
 
@@ -6739,7 +6836,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 크로스페이드 상태 표시
         const isCfEnabled = player.isCrossfadeEnabled ? player.isCrossfadeEnabled() : true;
-        const curCrossfade = Math.max(1, Math.min(10, player.getCrossfade() || 4));
+        const curCrossfade = Math.max(3, Math.min(15, player.getCrossfade() || 5));
 
         if (dom.crossfadeToggle) dom.crossfadeToggle.checked = isCfEnabled;
         if (dom.crossfadeToggleSwitch) {
@@ -6770,8 +6867,88 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ===================================================================
-    // 11. 이벤트 리스너 바인딩
+    // 11. 이벤트 리스너 바인딩 (외부 스코프 공유 헬퍼 포함)
     // ===================================================================
+    let splitCloseTimer = null;
+
+    function dockYouTubePlayer(isDocked) {
+        const wrap = document.getElementById('m-youtube-player-wrap');
+        const sheetBox = dom.sheetVideoBox || document.getElementById('m-sheet-video-box');
+        if (sheetBox) {
+            sheetBox.classList.toggle('active-video', !!isDocked);
+        }
+        if (wrap) {
+            wrap.classList.toggle('docked', !!isDocked);
+        }
+    }
+
+    function closeMobilePlayerSheet(fromDragEnd = false) {
+        if (typeof window.toggleVideoFullscreen === 'function') {
+            window.toggleVideoFullscreen(false);
+        }
+        const fsSheet = dom.fullscreenSheet || document.getElementById('m-fullscreen-sheet');
+        if (!fsSheet) return;
+        const splitActive = isTabletLayout() && !document.body.classList.contains('tablet-queue-collapsed') && dom.queueSheet;
+        if (!fromDragEnd && fsSheet.classList.contains('closing-split')) {
+            return;
+        }
+        if (splitCloseTimer) {
+            clearTimeout(splitCloseTimer);
+            splitCloseTimer = null;
+        }
+        const finalizeCloseImmediate = () => {
+            fsSheet.style.transition = 'none';
+            if (dom.queueSheet) dom.queueSheet.style.transition = 'none';
+            fsSheet.classList.remove('open', 'closing-split');
+            syncNativeUiLayer();
+            requestAnimationFrame(() => {
+                fsSheet.style.transform = '';
+                fsSheet.style.transition = '';
+                if (dom.queueSheet) {
+                    dom.queueSheet.style.transform = '';
+                    dom.queueSheet.style.transition = '';
+                }
+            });
+        };
+        if (!fromDragEnd && splitActive && fsSheet.classList.contains('open')) {
+            fsSheet.classList.add('closing-split');
+            fsSheet.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+            fsSheet.style.transform = 'translate3d(0, 100%, 0)';
+            dom.queueSheet.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+            dom.queueSheet.style.transform = 'translate3d(0, 100%, 0)';
+            dockYouTubePlayer(false);
+            splitCloseTimer = setTimeout(() => {
+                splitCloseTimer = null;
+                finalizeCloseImmediate();
+            }, 290);
+            return;
+        }
+        if (fromDragEnd) {
+            finalizeCloseImmediate();
+            dockYouTubePlayer(false);
+            return;
+        }
+        // 세로(단일) 모드 버튼 닫기: GPU 레이어 유지(visibility/translate3d)로 깜빡임 제거
+        fsSheet.style.transform = '';
+        fsSheet.style.transition = '';
+        fsSheet.classList.remove('open', 'closing-split');
+        syncNativeUiLayer();
+        if (dom.queueSheet) {
+            dom.queueSheet.style.transition = 'none';
+            dom.queueSheet.style.transform = '';
+            requestAnimationFrame(() => {
+                if (dom.queueSheet) dom.queueSheet.style.transition = '';
+            });
+        }
+        dockYouTubePlayer(false);
+    }
+    window.closeMobilePlayerSheet = closeMobilePlayerSheet;
+
+    function closeHiddenSongsModal() {
+        const modal = dom.modalHiddenSongs || document.getElementById('m-modal-hidden-songs');
+        if (modal) modal.classList.remove('open');
+    }
+
     function bindEvents() {
         // 하단 탭 전환 (0ms 즉각 반응 터치 & 중복 클릭 방지 & 불필요한 DOM 재렌더링 제거)
         dom.tabBtns.forEach(btn => {
@@ -6928,6 +7105,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 }, 110);
             };
+
+            // 터치 순간(pointerdown) URL 선행 프리페치 (오프라인/다중선택/액션 버튼 제외)
+            container.addEventListener('pointerdown', (e) => {
+                if (selectModeType === 'offline') return;
+                if (state.isMultiSelectHome || state.isOfflineSelectMode || state.isPlaylistSelectMode) return;
+                if (e.target && e.target.closest('.m-track-actions, .m-custom-checkbox, .m-track-select-box')) return;
+                const row = e.target && e.target.closest('.m-track-row');
+                if (!row) return;
+                const songId = row.dataset.songId;
+                if (!songId) return;
+                const songs = typeof getSongsFn === 'function' ? getSongsFn() : (getSongsFn || state.currentHomeSongs || []);
+                const song = (songs && songs.find(s => s.id === songId)) || null;
+                if (song) requestTouchPrefetch(song);
+            }, { passive: true });
 
             container.addEventListener('touchstart', (e) => {
                 if (e.touches.length !== 1) {
@@ -8055,15 +8246,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (dom.crossfadeToggle) {
             dom.crossfadeToggle.addEventListener('change', (e) => {
                 const isEnabled = e.target.checked;
+                const sliderVal = dom.crossfadeSlider ? parseInt(dom.crossfadeSlider.value, 10) : 0;
+                const curSec = Math.max(3, Math.min(15, sliderVal || (player.getCrossfade ? player.getCrossfade() : 5) || 5));
                 player.setCrossfadeEnabled(isEnabled);
+                if (isEnabled && typeof player.setCrossfade === 'function') {
+                    player.setCrossfade(curSec);
+                }
                 updateSettingsCacheInfo();
-                showToast(isEnabled ? `곡 전환 크로스페이드가 켜졌습니다 (${player.getCrossfade()}초).` : '곡 전환 크로스페이드가 꺼졌습니다.');
+                showToast(isEnabled ? `곡 전환 크로스페이드가 켜졌습니다 (${curSec}초).` : '곡 전환 크로스페이드가 꺼졌습니다.');
             });
         }
 
         if (dom.crossfadeSlider) {
             const handleSlider = (e) => {
-                const sec = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 4));
+                const sec = Math.max(3, Math.min(15, parseInt(e.target.value, 10) || 5));
                 player.setCrossfade(sec);
                 if (dom.crossfadeBadge) {
                     dom.crossfadeBadge.textContent = `${sec}초`;
@@ -8074,7 +8270,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             dom.crossfadeSlider.addEventListener('input', handleSlider);
             dom.crossfadeSlider.addEventListener('change', (e) => {
                 handleSlider(e);
-                const sec = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 4));
+                const sec = Math.max(3, Math.min(15, parseInt(e.target.value, 10) || 5));
                 showToast(`곡 전환 크로스페이드가 ${sec}초로 설정되었습니다.`);
             });
         }
@@ -8108,10 +8304,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             renderHiddenSongsList();
             if (dom.modalHiddenSongs) dom.modalHiddenSongs.classList.add('open');
-        }
-
-        function closeHiddenSongsModal() {
-            if (dom.modalHiddenSongs) dom.modalHiddenSongs.classList.remove('open');
         }
 
         function renderHiddenSongsList() {
@@ -8370,17 +8562,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        function dockYouTubePlayer(isDocked) {
-            const wrap = document.getElementById('m-youtube-player-wrap');
-            const sheetBox = dom.sheetVideoBox || document.getElementById('m-sheet-video-box');
-            if (sheetBox) {
-                sheetBox.classList.toggle('active-video', !!isDocked);
-            }
-            if (wrap) {
-                wrap.classList.toggle('docked', !!isDocked);
-            }
-        }
-
         if (dom.btnViewArt) {
             dom.btnViewArt.addEventListener('click', () => switchMobilePlayerView('art'));
         }
@@ -8617,7 +8798,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         let miniTouchStartX = 0;
         let miniTouchStartY = 0;
         let miniIsSwiped = false;
-        let splitCloseTimer = null;
 
         if (dom.miniLeftContent) {
             dom.miniLeftContent.addEventListener('touchstart', (e) => {
@@ -8707,65 +8887,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 triggerOpenFullscreenSheet(e);
             });
         }
-        function closeMobilePlayerSheet(fromDragEnd = false) {
-            if (typeof toggleVideoFullscreen === 'function') {
-                toggleVideoFullscreen(false);
-            }
-            const splitActive = isTabletLayout() && !document.body.classList.contains('tablet-queue-collapsed') && dom.queueSheet;
-            if (!fromDragEnd && dom.fullscreenSheet.classList.contains('closing-split')) {
-                return;
-            }
-            if (splitCloseTimer) {
-                clearTimeout(splitCloseTimer);
-                splitCloseTimer = null;
-            }
-            const finalizeCloseImmediate = () => {
-                dom.fullscreenSheet.style.transition = 'none';
-                if (dom.queueSheet) dom.queueSheet.style.transition = 'none';
-                dom.fullscreenSheet.classList.remove('open', 'closing-split');
-                syncNativeUiLayer();
-                requestAnimationFrame(() => {
-                    dom.fullscreenSheet.style.transform = '';
-                    dom.fullscreenSheet.style.transition = '';
-                    if (dom.queueSheet) {
-                        dom.queueSheet.style.transform = '';
-                        dom.queueSheet.style.transition = '';
-                    }
-                });
-            };
-            if (!fromDragEnd && splitActive && dom.fullscreenSheet.classList.contains('open')) {
-                dom.fullscreenSheet.classList.add('closing-split');
-                dom.fullscreenSheet.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
-                dom.fullscreenSheet.style.transform = 'translate3d(0, 100%, 0)';
-                dom.queueSheet.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
-                dom.queueSheet.style.transform = 'translate3d(0, 100%, 0)';
-                dockYouTubePlayer(false);
-                splitCloseTimer = setTimeout(() => {
-                    splitCloseTimer = null;
-                    finalizeCloseImmediate();
-                }, 290);
-                return;
-            }
-            if (fromDragEnd) {
-                finalizeCloseImmediate();
-                dockYouTubePlayer(false);
-                return;
-            }
-            // 세로(단일) 모드 버튼 닫기: GPU 레이어 유지(visibility/translate3d)로 깜빡임 제거
-            dom.fullscreenSheet.style.transform = '';
-            dom.fullscreenSheet.style.transition = '';
-            dom.fullscreenSheet.classList.remove('open', 'closing-split');
-            syncNativeUiLayer();
-            if (dom.queueSheet) {
-                dom.queueSheet.style.transition = 'none';
-                dom.queueSheet.style.transform = '';
-                requestAnimationFrame(() => {
-                    if (dom.queueSheet) dom.queueSheet.style.transition = '';
-                });
-            }
-            dockYouTubePlayer(false);
-        }
-
         bindFastControl(dom.sheetCloseBtn, () => closeMobilePlayerSheet());
 
         // 대기열 열기/닫기 및 메뉴 버튼 (0ms 즉각 반응 Fast-Control)
@@ -9986,9 +10107,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // 시크 슬라이더 안전 제어 (드래그 중 실시간 UI 반응 & 손 뗐을 때 1회만 시크)
+        // 시크 슬라이더 안전 제어 (드래그 중 실시간 UI 반응 & 중복 이벤트 제거하여 1회만 시크)
         let isDraggingSeekSlider = false;
         let seekResumeTimeout = null;
+        let lastSeekCommitTime = 0;
 
         const onSeekStart = () => {
             isDraggingSeekSlider = true;
@@ -10010,12 +10132,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
 
         const onSeekCommit = (e) => {
+            const now = Date.now();
+            if (!isDraggingSeekSlider && (now - lastSeekCommitTime < 250)) {
+                return;
+            }
+            if (now - lastSeekCommitTime < 120) {
+                return;
+            }
+            lastSeekCommitTime = now;
             const pct = parseFloat(e.target.value) || 0;
             player.seekPercent(pct);
             if (seekResumeTimeout) clearTimeout(seekResumeTimeout);
             seekResumeTimeout = setTimeout(() => {
                 isDraggingSeekSlider = false;
-            }, 400);
+            }, 250);
+        };
+
+        const onSeekCancel = () => {
+            if (seekResumeTimeout) {
+                clearTimeout(seekResumeTimeout);
+                seekResumeTimeout = null;
+            }
+            isDraggingSeekSlider = false;
         };
 
         if (dom.sheetSeekSlider) {
@@ -10029,6 +10167,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             dom.sheetSeekSlider.addEventListener('pointerup', onSeekCommit);
             dom.sheetSeekSlider.addEventListener('touchend', onSeekCommit);
             dom.sheetSeekSlider.addEventListener('mouseup', onSeekCommit);
+            dom.sheetSeekSlider.addEventListener('pointercancel', onSeekCancel);
+            dom.sheetSeekSlider.addEventListener('touchcancel', onSeekCancel);
         }
 
         // 사비 전곡 재생 버튼 (사비 뷰 존재 시)
@@ -10323,174 +10463,175 @@ document.addEventListener('DOMContentLoaded', async () => {
     let lastBackPressTime = 0;
 
     window.handleAndroidBack = function() {
-        const done = () => { syncNativeUiLayer(); return true; };
-
-        // 0. 영상 모드 전체화면 상태인 경우 -> 전체화면 먼저 종료
-        const mVideoBox = document.getElementById('m-sheet-video-box');
-        if (mVideoBox && (mVideoBox.classList.contains('video-fullscreen-active') || !!document.fullscreenElement || !!document.webkitFullscreenElement)) {
-            if (typeof window.toggleVideoFullscreen === 'function') {
-                window.toggleVideoFullscreen(false);
-            } else {
-                mVideoBox.classList.remove('video-fullscreen-active');
-                document.body.classList.remove('video-fullscreen-mode');
-            }
-            return done();
-        }
-
-        // 1. 모달이 열려있는 경우 (텍스트 백업/복원 모달 포함)
-        const backupExportModal = document.getElementById('m-modal-backup-text-export');
-        if (backupExportModal && backupExportModal.classList.contains('open')) {
-            backupExportModal.classList.remove('open');
-            return done();
-        }
-        const backupImportModal = document.getElementById('m-modal-backup-text-import');
-        if (backupImportModal && backupImportModal.classList.contains('open')) {
-            backupImportModal.classList.remove('open');
-            return done();
-        }
-        const inAppColorModal = document.getElementById('m-modal-inapp-color-picker');
-        if (inAppColorModal && inAppColorModal.classList.contains('open')) {
-            closeInAppColorPicker();
-            return done();
-        }
-        const confirmModal = document.getElementById('m-modal-confirm');
-        if (confirmModal && confirmModal.classList.contains('open')) {
-            confirmModal.classList.remove('open');
-            return done();
-        }
-        if (dom.modalCustomGroup && dom.modalCustomGroup.classList.contains('open')) {
-            closeCustomGroupModal();
-            return done();
-        }
-        if (dom.filterSheet && dom.filterSheet.classList.contains('open')) {
-            closeFilterSheet();
-            return done();
-        }
-        if (dom.modalSabiEditor && dom.modalSabiEditor.classList.contains('open')) {
-            closeSabiEditor();
-            return done();
-        }
-        if (dom.modalPatchnotes && dom.modalPatchnotes.classList.contains('open')) {
-            dom.modalPatchnotes.classList.remove('open');
-            return done();
-        }
-        const bugModal = document.getElementById('m-modal-bug-report');
-        if (bugModal && bugModal.classList.contains('open')) {
-            bugModal.classList.remove('open');
-            return done();
-        }
-        if (dom.modalOtaRestore && dom.modalOtaRestore.classList.contains('open')) {
-            dom.modalOtaRestore.classList.remove('open');
-            return done();
-        }
-        if (dom.modalMoodDetail && dom.modalMoodDetail.classList.contains('open')) {
-            if (window.__moodModals && typeof window.__moodModals.closeMoodDetail === 'function') {
-                window.__moodModals.closeMoodDetail(true);
-            } else {
-                dom.modalMoodDetail.classList.remove('open');
-                if (dom.modalMoodPicker) dom.modalMoodPicker.classList.add('open');
-            }
-            return done();
-        }
-        if (dom.modalMoodPicker && dom.modalMoodPicker.classList.contains('open')) {
-            if (window.__moodModals && typeof window.__moodModals.closeMoodPicker === 'function') {
-                window.__moodModals.closeMoodPicker();
-            } else {
-                dom.modalMoodPicker.classList.remove('open');
-            }
-            return done();
-        }
-        if (dom.modalSelectPlaylist && dom.modalSelectPlaylist.classList.contains('open')) {
-            closeAddToPlaylistModal();
-            return done();
-        }
-        if (dom.modalCreatePlaylist && dom.modalCreatePlaylist.classList.contains('open')) {
-            closeCreatePlaylistModal();
-            return done();
-        }
-        if (dom.modalAddSong && dom.modalAddSong.classList.contains('open')) {
-            closeAddSongModal();
-            return done();
-        }
-        if (dom.modalEditSong && dom.modalEditSong.classList.contains('open')) {
-            closeEditSongModal();
-            return done();
-        }
-        if (dom.modalHiddenSongs && dom.modalHiddenSongs.classList.contains('open')) {
-            closeHiddenSongsModal();
-            return done();
-        }
-
-        // 2. 트랙 액션 바텀시트가 열려있는 경우 -> 시트 닫기
-        if (dom.sheetTrackActions && dom.sheetTrackActions.classList.contains('open')) {
-            closeTrackActions();
-            return done();
-        }
-
-        // 3. 대기열 시트가 열려있는 경우 -> 대기열 먼저 닫기
-        if (dom.queueSheet && dom.queueSheet.classList.contains('open')) {
-            closeQueueSheet();
-            return done();
-        }
-
-        // 4. 전체화면 재생중 창이 열려있는 경우 -> 최우선으로 닫기 (재생목록 상세/복수선택보다 우선)
-        if (dom.fullscreenSheet && dom.fullscreenSheet.classList.contains('open')) {
-            closeMobilePlayerSheet();
-            return done();
-        }
-
-        // 5. 검색 드로어가 열려있는 경우 -> 검색창 닫기
-        if (state.isSearchOpen && typeof window.__toggleHomeSearchDrawer === 'function') {
-            window.__toggleHomeSearchDrawer(false);
-            return done();
-        }
-
-        // 6. 복수 선택 모드 활성화 상태인 경우 -> 선택 모드 해제
-        if (state.isMultiSelectHome) {
-            toggleHomeMultiSelect(false);
-            return done();
-        }
-        if (state.isOfflineSelectMode) {
-            toggleOfflineSelectMode(false);
-            return done();
-        }
-        if (state.isPlaylistSelectMode) {
-            togglePlaylistSelectMode(false);
-            return done();
-        }
-
-        // 7. 재생목록 상세 화면이 열려있는 경우 -> 재생목록 목록으로 복귀
-        if (state.activePlaylistDetailId) {
-            closePlaylistDetail();
-            return done();
-        }
-
-        // 8. 홈 탭이 아닌 하위 탭에 있는 경우 -> 홈 탭으로 복귀
-        if (state.activeView !== 'view-home') {
-            const homeBtn = Array.from(dom.tabBtns).find(b => b.dataset.view === 'view-home');
-            if (homeBtn) {
-                homeBtn.click();
+        const done = () => { syncNativeUiLayer(); return 'handled'; };
+        try {
+            // 0. 영상 모드 전체화면 상태인 경우 -> 전체화면 먼저 종료
+            const mVideoBox = document.getElementById('m-sheet-video-box');
+            if (mVideoBox && (mVideoBox.classList.contains('video-fullscreen-active') || !!document.fullscreenElement || !!document.webkitFullscreenElement)) {
+                if (typeof window.toggleVideoFullscreen === 'function') {
+                    window.toggleVideoFullscreen(false);
+                } else {
+                    mVideoBox.classList.remove('video-fullscreen-active');
+                    document.body.classList.remove('video-fullscreen-mode');
+                }
                 return done();
             }
-        }
 
-        // 9. 메인 홈 화면: 신형 APK는 네이티브 OnBackPressedDispatcher에 위임 (재생 중 백그라운드 이동)
-        syncNativeUiLayer();
-        if (window.AndroidBridge && typeof window.AndroidBridge.setUiLayerState === 'function') {
-            return false;
-        }
-
-        // 구버전 APK(v1.13.15 이하) OTA 하위 호환 폴백
-        const now = Date.now();
-        if (now - lastBackPressTime < 2000) {
-            if (window.AndroidBridge && typeof window.AndroidBridge.exitApp === 'function') {
-                window.AndroidBridge.exitApp();
+            // 1. 모달이 열려있는 경우 (실시간 DOM 확인, 텍스트 백업/복원 모달 포함)
+            const backupExportModal = document.getElementById('m-modal-backup-text-export');
+            if (backupExportModal && backupExportModal.classList.contains('open')) {
+                backupExportModal.classList.remove('open');
+                return done();
             }
-            return false;
-        } else {
-            lastBackPressTime = now;
-            showToast("'뒤로' 버튼을 한 번 더 누르면 종료됩니다.");
-            return true;
+            const backupImportModal = document.getElementById('m-modal-backup-text-import');
+            if (backupImportModal && backupImportModal.classList.contains('open')) {
+                backupImportModal.classList.remove('open');
+                return done();
+            }
+            const inAppColorModal = document.getElementById('m-modal-inapp-color-picker');
+            if (inAppColorModal && inAppColorModal.classList.contains('open')) {
+                closeInAppColorPicker();
+                return done();
+            }
+            const confirmModal = document.getElementById('m-modal-confirm');
+            if (confirmModal && confirmModal.classList.contains('open')) {
+                confirmModal.classList.remove('open');
+                return done();
+            }
+            if (dom.modalCustomGroup && dom.modalCustomGroup.classList.contains('open')) {
+                closeCustomGroupModal();
+                return done();
+            }
+            if (dom.filterSheet && dom.filterSheet.classList.contains('open')) {
+                closeFilterSheet();
+                return done();
+            }
+            if (dom.modalSabiEditor && dom.modalSabiEditor.classList.contains('open')) {
+                closeSabiEditor();
+                return done();
+            }
+            if (dom.modalPatchnotes && dom.modalPatchnotes.classList.contains('open')) {
+                dom.modalPatchnotes.classList.remove('open');
+                return done();
+            }
+            const bugModal = document.getElementById('m-modal-bug-report');
+            if (bugModal && bugModal.classList.contains('open')) {
+                bugModal.classList.remove('open');
+                return done();
+            }
+            if (dom.modalOtaRestore && dom.modalOtaRestore.classList.contains('open')) {
+                dom.modalOtaRestore.classList.remove('open');
+                return done();
+            }
+            if (dom.modalMoodDetail && dom.modalMoodDetail.classList.contains('open')) {
+                if (window.__moodModals && typeof window.__moodModals.closeMoodDetail === 'function') {
+                    window.__moodModals.closeMoodDetail(true);
+                } else {
+                    dom.modalMoodDetail.classList.remove('open');
+                    if (dom.modalMoodPicker) dom.modalMoodPicker.classList.add('open');
+                }
+                return done();
+            }
+            if (dom.modalMoodPicker && dom.modalMoodPicker.classList.contains('open')) {
+                if (window.__moodModals && typeof window.__moodModals.closeMoodPicker === 'function') {
+                    window.__moodModals.closeMoodPicker();
+                } else {
+                    dom.modalMoodPicker.classList.remove('open');
+                }
+                return done();
+            }
+            if (dom.modalSelectPlaylist && dom.modalSelectPlaylist.classList.contains('open')) {
+                closeAddToPlaylistModal();
+                return done();
+            }
+            if (dom.modalCreatePlaylist && dom.modalCreatePlaylist.classList.contains('open')) {
+                closeCreatePlaylistModal();
+                return done();
+            }
+            if (dom.modalAddSong && dom.modalAddSong.classList.contains('open')) {
+                closeAddSongModal();
+                return done();
+            }
+            if (dom.modalEditSong && dom.modalEditSong.classList.contains('open')) {
+                closeEditSongModal();
+                return done();
+            }
+            if (dom.modalHiddenSongs && dom.modalHiddenSongs.classList.contains('open')) {
+                closeHiddenSongsModal();
+                return done();
+            }
+            const anyOpenModal = document.querySelector('.mobile-modal.open, .modal.open');
+            if (anyOpenModal) {
+                anyOpenModal.classList.remove('open');
+                return done();
+            }
+
+            // 2. 트랙 액션 바텀시트가 열려있는 경우 -> 시트 닫기
+            if (dom.sheetTrackActions && dom.sheetTrackActions.classList.contains('open')) {
+                closeTrackActions();
+                return done();
+            }
+
+            // 3. 대기열 시트가 열려있는 경우 -> 대기열 먼저 닫기
+            if (dom.queueSheet && dom.queueSheet.classList.contains('open')) {
+                closeQueueSheet();
+                return done();
+            }
+
+            // 4. 전체화면 재생중 창이 열려있는 경우 -> 최우선으로 닫기
+            const fsSheetEl = dom.fullscreenSheet || document.getElementById('m-fullscreen-sheet');
+            if (fsSheetEl && fsSheetEl.classList.contains('open')) {
+                closeMobilePlayerSheet();
+                fsSheetEl.classList.remove('open', 'closing-split');
+                return done();
+            }
+
+            // 5. 검색 드로어가 열려있는 경우 -> 검색창 닫기
+            const searchDrawerEl = document.getElementById('m-home-search-drawer');
+            if ((state.isSearchOpen || (searchDrawerEl && searchDrawerEl.classList.contains('open')))
+                    && typeof window.__toggleHomeSearchDrawer === 'function') {
+                window.__toggleHomeSearchDrawer(false);
+                return done();
+            }
+
+            // 6. 복수 선택 모드 활성화 상태인 경우 -> 선택 모드 해제
+            if (state.isMultiSelectHome) {
+                toggleHomeMultiSelect(false);
+                return done();
+            }
+            if (state.isOfflineSelectMode) {
+                toggleOfflineSelectMode(false);
+                return done();
+            }
+            if (state.isPlaylistSelectMode) {
+                togglePlaylistSelectMode(false);
+                return done();
+            }
+
+            // 7. 재생목록 상세 화면이 열려있는 경우 -> 재생목록 목록으로 복귀
+            const plDetailEl = dom.playlistDetailContainer || document.getElementById('m-playlist-detail-container');
+            if (state.activePlaylistDetailId || (plDetailEl && plDetailEl.style.display === 'block')) {
+                closePlaylistDetail();
+                return done();
+            }
+
+            // 8. 홈 탭이 아닌 하위 탭에 있는 경우 -> 홈 탭으로 복귀
+            const activeTabBtn = document.querySelector('.tab-btn.active');
+            const isOnHomeTab = state.activeView === 'view-home' && (!activeTabBtn || activeTabBtn.dataset.view === 'view-home');
+            if (!isOnHomeTab) {
+                const homeBtn = Array.from(dom.tabBtns).find(b => b.dataset.view === 'view-home');
+                if (homeBtn) {
+                    homeBtn.click();
+                    return done();
+                }
+            }
+
+            // 9. 진짜 메인 홈 루트: 네이티브 OnBackPressedDispatcher에 'home' 반환 (재생 중 백그라운드 이동)
+            syncNativeUiLayer();
+            return 'home';
+        } catch (err) {
+            console.error('[Back]', err);
+            return 'handled';
         }
     };
 

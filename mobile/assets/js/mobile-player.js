@@ -1328,6 +1328,7 @@ class MobilePlayer {
     }
 
     playNext() {
+        this.isUserPaused = false;
         if (this.playerViewMode === 'video' || this.activeEngine === 'youtube') {
             if (this.queue.length === 0) return;
             if (this.isShuffle) {
@@ -1359,6 +1360,7 @@ class MobilePlayer {
     }
 
     playPrev() {
+        this.isUserPaused = false;
         if (this.playerViewMode === 'video' || this.activeEngine === 'youtube') {
             if (this.queue.length === 0) return;
             const curTime = this.getCurrentTime();
@@ -1954,10 +1956,21 @@ class MobilePlayer {
 
     setCrossfadeEnabled(enabled) {
         const en = !!enabled;
+        const savedSec = Math.max(3, Math.min(15, parseInt(localStorage.getItem('stellplay_crossfade_sec') || '5', 10) || 5));
         localStorage.setItem('stellplay_crossfade_enabled', en ? 'true' : 'false');
         if (window.AndroidBridge && typeof window.AndroidBridge.setCrossfadeEnabled === 'function') {
             try {
                 window.AndroidBridge.setCrossfadeEnabled(en);
+            } catch (e) {}
+        }
+        if (en && window.AndroidBridge && typeof window.AndroidBridge.setCrossfadeDuration === 'function') {
+            try {
+                window.AndroidBridge.setCrossfadeDuration(savedSec);
+            } catch (e) {}
+        }
+        if (window.StorageManager && typeof window.StorageManager.setSetting === 'function') {
+            try {
+                window.StorageManager.setSetting('crossfade', en ? savedSec : 0);
             } catch (e) {}
         }
     }
@@ -1972,11 +1985,16 @@ class MobilePlayer {
     }
 
     setCrossfade(sec) {
-        const s = Math.max(1, Math.min(10, Number(sec) || 4));
+        const s = Math.max(3, Math.min(15, Number(sec) || 5));
         localStorage.setItem('stellplay_crossfade_sec', String(s));
         if (window.AndroidBridge && typeof window.AndroidBridge.setCrossfadeDuration === 'function') {
             try {
                 window.AndroidBridge.setCrossfadeDuration(s);
+            } catch (e) {}
+        }
+        if (this.isCrossfadeEnabled() && window.StorageManager && typeof window.StorageManager.setSetting === 'function') {
+            try {
+                window.StorageManager.setSetting('crossfade', s);
             } catch (e) {}
         }
     }
@@ -1984,10 +2002,10 @@ class MobilePlayer {
     getCrossfade() {
         if (window.AndroidBridge && typeof window.AndroidBridge.getCrossfadeDuration === 'function') {
             try {
-                return window.AndroidBridge.getCrossfadeDuration();
+                return Math.max(3, Math.min(15, parseInt(window.AndroidBridge.getCrossfadeDuration(), 10) || 5));
             } catch (e) {}
         }
-        return parseInt(localStorage.getItem('stellplay_crossfade_sec') || '4', 10);
+        return Math.max(3, Math.min(15, parseInt(localStorage.getItem('stellplay_crossfade_sec') || '5', 10) || 5));
     }
 
     setAudioQuality(mode) {

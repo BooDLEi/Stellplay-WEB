@@ -318,7 +318,7 @@ const StorageManager = {
                 repeatMode: 'all', // 'off', 'all', 'one'
                 isShuffle: false,
                 sabiMode: false,
-                crossfade: 0,
+                crossfade: 5,
                 engineMode: 'audio',
                 sabiDuration: 35,
                 activeMemberTheme: 'all',
@@ -330,7 +330,7 @@ const StorageManager = {
                 repeatMode: 'all',
                 isShuffle: false,
                 sabiMode: false,
-                crossfade: 0,
+                crossfade: 5,
                 engineMode: 'audio',
                 sabiDuration: 35,
                 activeMemberTheme: 'all',
@@ -868,7 +868,31 @@ const StorageManager = {
                 counts.history = Math.min(d.history.length, 100);
             }
             if (d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)) {
-                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(d.settings));
+                const restoredSettings = { ...d.settings };
+                if (restoredSettings.crossfade !== undefined && restoredSettings.crossfade !== null && restoredSettings.crossfade !== '') {
+                    const rawCf = Number(restoredSettings.crossfade);
+                    if (Number.isFinite(rawCf)) {
+                        if (rawCf <= 0) {
+                            restoredSettings.crossfade = 0;
+                            localStorage.setItem('stellplay_crossfade_enabled', 'false');
+                            if (typeof window !== 'undefined' && typeof window.AndroidBridge?.setCrossfadeEnabled === 'function') {
+                                try { window.AndroidBridge.setCrossfadeEnabled(false); } catch (e) {}
+                            }
+                        } else {
+                            const clampedCf = Math.max(3, Math.min(15, Math.round(rawCf)));
+                            restoredSettings.crossfade = clampedCf;
+                            localStorage.setItem('stellplay_crossfade_enabled', 'true');
+                            localStorage.setItem('stellplay_crossfade_sec', String(clampedCf));
+                            if (typeof window !== 'undefined' && typeof window.AndroidBridge?.setCrossfadeEnabled === 'function') {
+                                try { window.AndroidBridge.setCrossfadeEnabled(true); } catch (e) {}
+                            }
+                            if (typeof window !== 'undefined' && typeof window.AndroidBridge?.setCrossfadeDuration === 'function') {
+                                try { window.AndroidBridge.setCrossfadeDuration(clampedCf); } catch (e) {}
+                            }
+                        }
+                    }
+                }
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(restoredSettings));
             }
             if (d.customSabis && typeof d.customSabis === 'object' && !Array.isArray(d.customSabis)) {
                 localStorage.setItem('stellplay_custom_sabi', JSON.stringify(d.customSabis));

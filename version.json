@@ -1,7 +1,7 @@
 {
-  "otaVersion": 2026122401,
+  "otaVersion": 2026122403,
   "otaReleaseDate": "2026-12-24",
-  "apkVersionName": "1.14.0",
+  "apkVersionName": "1.14.2",
   "files": [
     "index.html",
     "assets/css/mobile.css",
@@ -71,20 +71,20 @@
     "assets/icons/members/mary.png"
   ],
   "apk": {
-    "versionCode": 33,
-    "versionName": "1.14.0",
+    "versionCode": 35,
+    "versionName": "1.14.2",
     "url": "https://github.com/BooDLEi/Stellplay-WEB/releases/latest/download/StellPlay-Mobile.apk",
-    "changelog": "v1.14.0 (OTA #2026122401): Media3(ExoPlayer)+SimpleCache·NewPipeExtractor 하이브리드 엔진, 텍스트 복사/붙여넣기 백업·복원 및 auto-/stel- ID 마이그레이션, 예측형 뒤로가기 스택, 재생목록 내부 검색/필터, 시트 닫힘 깜빡임 개선",
+    "changelog": "v1.14.2 (OTA #2026122403): 재생중 창 뒤로가기 스코프 버그 및 구버전 OTA 자동 무효화 수정, 오디오 전용 NewPipe 경량 추출, 3단 URL 선행 프리로드",
     "minRequiredVersionCode": 10,
     "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "875289bde0e517cd0a72d3b183afbeddf67d5e7ec5dc15f075c999bde74c6263",
+    "index.html": "e3b96feaabc36fe90299b4e4ea1e93c87e35e68f217581594406b3cd8d63edd4",
     "assets/css/mobile.css": "b384125006c8e3d0c61174bcd3aee8caadd3408299d53557ce0e2b246e94360a",
-    "assets/js/mobile-app.js": "583bfda1c29da4e30da03b9ad2ad58d14e10bc34c5fd7fefecf810b78f4d525d",
-    "assets/js/mobile-player.js": "4f3963dd6cfa77d5198d9c2f4f07884d5def0afccf0ef4021577a19155a9edeb",
+    "assets/js/mobile-app.js": "e5c4f523a7fc9ebcb2f5e656b8e80aafd4c877867ff83053d70c12057972efc7",
+    "assets/js/mobile-player.js": "b5fdf17f214d59d4056e21ff53f086e2ec1a0b31fc175187d9871c7c53389ad0",
     "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
-    "assets/js/storage.js": "61c3cc5e39ecb8c9ece46f42c827627ed5abbcea9e8d16d58726d89fa06ed9c3",
+    "assets/js/storage.js": "ae1c03751d566dc7da6193df2f86f16fd6c0cdf04473ba4342d265b114efda19",
     "assets/js/offline-db.js": "eac52870524c2160e79a46ccdf1bdb73eb492e74354be88289e47f1292499dcd",
     "songs-latest.json": "347aba696f403be7eef6e2739a14b006b14e71b5c315789af9ca6d1d772951fd",
     "patchnotes_android.txt": "a6ce763162d30f2fc28c4daf2aaab882618ab35b53d52dc49af51e317e7d342d",
@@ -146,6 +146,6 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.14.0",
+  "webVersionName": "1.14.1",
   "nativeRequired": false
 }

@@ -672,7 +672,7 @@
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                                     <span>곡 전환 크로스페이드</span>
                                 </div>
-                                <span id="m-crossfade-current-badge" style="font-size:0.75rem; padding:2px 8px; border-radius:10px; background:rgba(16,185,129,0.15); color:var(--color-green); font-weight:700;">4초</span>
+                                <span id="m-crossfade-current-badge" style="font-size:0.75rem; padding:2px 8px; border-radius:10px; background:rgba(16,185,129,0.15); color:var(--color-green); font-weight:700;">5초</span>
                             </div>
                             <label style="position:relative; display:inline-block; width:44px; height:24px; cursor:pointer; margin:0;">
                                 <input type="checkbox" id="m-crossfade-toggle" checked style="opacity:0; width:0; height:0;">
@@ -681,14 +681,14 @@
                             </label>
                         </div>
                         <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">
-                            곡 전환 시 다음 곡과 부드럽게 겹칩니다 (1~10초).
+                            곡 전환 시 다음 곡과 부드럽게 겹칩니다 (3~15초).
                         </div>
                         <div id="m-crossfade-slider-wrap" style="display:flex; flex-direction:column; gap:6px; padding:4px 0; transition:opacity 0.2s;">
-                            <input type="range" id="m-crossfade-slider" min="1" max="10" step="1" value="4" style="width:100%; accent-color:var(--theme-color); cursor:pointer; height:6px;">
+                            <input type="range" id="m-crossfade-slider" min="3" max="15" step="1" value="5" style="width:100%; accent-color:var(--theme-color); cursor:pointer; height:6px;">
                             <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
-                                <span>1초</span>
-                                <span style="color:var(--theme-color); font-weight:700;">4초(기본값)</span>
-                                <span>10초</span>
+                                <span>3초</span>
+                                <span style="color:var(--theme-color); font-weight:700;">5초(기본값)</span>
+                                <span>15초</span>
                             </div>
                         </div>
                     </div>
@@ -1884,11 +1884,11 @@
     </div>
 
     <!-- 스크립트 로드 순서 -->
-    <script src="./assets/js/storage.js?v=2026122401"></script>
-    <script src="./assets/js/songs.js?v=2026122401"></script>
-    <script src="./assets/js/offline-db.js?v=2026122401"></script>
-    <script src="./assets/js/mobile-player.js?v=2026122401"></script>
-    <script src="./assets/js/mobile-app.js?v=2026122401"></script>
+    <script src="./assets/js/storage.js?v=2026122402"></script>
+    <script src="./assets/js/songs.js?v=2026122402"></script>
+    <script src="./assets/js/offline-db.js?v=2026122402"></script>
+    <script src="./assets/js/mobile-player.js?v=2026122402"></script>
+    <script src="./assets/js/mobile-app.js?v=2026122402"></script>
 
     <!-- [핵심] PWA Service Worker 등록 스크립트 (네이티브 앱 내장 WebView에서는 OTA 최신 파일 우선 반영을 위해 SW 비활성화) -->
     <script>
