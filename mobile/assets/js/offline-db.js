@@ -129,13 +129,26 @@ const OfflineDB = {
     async deleteTracks(songIds) {
         if (!Array.isArray(songIds) || songIds.length === 0) return true;
 
+        // 0. 기존 IndexedDB 레코드에서 youtubeId도 함께 수집해 구 ID(auto-/stel-) 파일까지 물리 삭제
+        const nativeDeleteSet = new Set(songIds.filter(Boolean));
+        try {
+            const existing = await this.getAllTracks();
+            const targetSet = new Set(songIds);
+            for (const rec of existing) {
+                if (rec && targetSet.has(rec.id) && rec.song && rec.song.youtubeId) {
+                    nativeDeleteSet.add(rec.song.youtubeId);
+                }
+            }
+        } catch (e) {}
+        const nativeDeleteList = Array.from(nativeDeleteSet);
+
         // 1. 안드로이드 기기 로컬 파일 물리적 삭제
         if (window.AndroidBridge && typeof window.AndroidBridge.deleteOfflineTracks === 'function') {
             try {
-                window.AndroidBridge.deleteOfflineTracks(JSON.stringify(songIds));
+                window.AndroidBridge.deleteOfflineTracks(JSON.stringify(nativeDeleteList));
             } catch (e) {}
         } else if (window.AndroidBridge && typeof window.AndroidBridge.deleteOfflineTrack === 'function') {
-            for (const id of songIds) {
+            for (const id of nativeDeleteList) {
                 try { window.AndroidBridge.deleteOfflineTrack(id); } catch (e) {}
             }
         }
@@ -267,30 +280,52 @@ const OfflineDB = {
     async downloadSong(song, onProgress) {
         if (!song || !song.youtubeId) throw new Error('유효한 곡 정보가 없습니다.');
 
-        // 1. AndroidBridge 네이티브 yt-dlp 자체 다운로드 지원 시
+        // 1. AndroidBridge 네이티브 오프라인 다운로드 (NewPipe + 1MB 분할 Range + 원자적 저장)
         if (window.AndroidBridge && typeof window.AndroidBridge.downloadTrack === 'function') {
+            const safeSongId = String(song.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+            const matchesSongId = (detailId) => !!detailId && (detailId === song.id || detailId === safeSongId);
             return new Promise((resolve, reject) => {
+                let settled = false;
+                let watchdogTimer = null;
+
+                const resetWatchdog = () => {
+                    if (watchdogTimer) clearTimeout(watchdogTimer);
+                    watchdogTimer = setTimeout(() => {
+                        if (settled) return;
+                        settled = true;
+                        cleanup();
+                        reject(new Error('다운로드 응답 시간이 초과되었습니다.'));
+                    }, 90000);
+                };
+
                 const onProg = (e) => {
-                    if (e.detail && e.detail.id === song.id && onProgress) {
-                        onProgress(e.detail.progress);
+                    if (e.detail && matchesSongId(e.detail.id)) {
+                        resetWatchdog();
+                        if (onProgress) onProgress(e.detail.progress);
                     }
                 };
                 const onSucc = async (e) => {
-                    if (e.detail && e.detail.id === song.id) {
+                    if (e.detail && matchesSongId(e.detail.id) && !settled) {
+                        settled = true;
                         cleanup();
                         try {
-                            await this.saveTrack(song, new Blob(['native_audio'], { type: 'audio/mp3' }), 'audio/mp3');
+                            await this.saveTrack(song, new Blob(['native_audio'], { type: 'audio/mp4' }), 'audio/mp4');
                         } catch (err) {}
                         resolve(true);
                     }
                 };
                 const onErr = (e) => {
-                    if (e.detail && e.detail.id === song.id) {
+                    if (e.detail && matchesSongId(e.detail.id) && !settled) {
+                        settled = true;
                         cleanup();
-                        reject(new Error(e.detail.message || '네이티브 yt-dlp 다운로드 실패'));
+                        reject(new Error(e.detail.message || '네이티브 다운로드 실패'));
                     }
                 };
                 const cleanup = () => {
+                    if (watchdogTimer) {
+                        clearTimeout(watchdogTimer);
+                        watchdogTimer = null;
+                    }
                     window.removeEventListener('native:downloadProgress', onProg);
                     window.removeEventListener('native:downloadSuccess', onSucc);
                     window.removeEventListener('native:downloadError', onErr);
@@ -299,8 +334,17 @@ const OfflineDB = {
                 window.addEventListener('native:downloadProgress', onProg);
                 window.addEventListener('native:downloadSuccess', onSucc);
                 window.addEventListener('native:downloadError', onErr);
+                resetWatchdog();
 
-                window.AndroidBridge.downloadTrack(song.id, song.youtubeId, song.title, song.artist);
+                try {
+                    window.AndroidBridge.downloadTrack(song.id, song.youtubeId, song.title, song.artist);
+                } catch (syncErr) {
+                    if (!settled) {
+                        settled = true;
+                        cleanup();
+                        reject(syncErr);
+                    }
+                }
             });
         }
 

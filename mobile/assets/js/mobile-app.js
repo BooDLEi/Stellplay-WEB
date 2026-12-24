@@ -5353,7 +5353,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         dom.actionTrackTitle.textContent = song.title;
         dom.actionTrackArtist.textContent = `${song.artist} • ${song.originalArtist || '스텔라이브'}`;
 
-        const isSaved = state.offlineSongIds.has(song.id);
+        const isSaved = isSongOffline(song);
         if (dom.actDownloadText) {
             dom.actDownloadText.textContent = isSaved ? '오프라인 저장소에서 삭제' : '오프라인 저장소에 다운로드';
         }
@@ -6564,10 +6564,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ===================================================================
     // 9. 오프라인 다운로드 및 좋아요 핸들러
     // ===================================================================
-    async function handleDownloadToggle(song) {
-        if (state.downloadingIds.has(song.id)) return;
+    function isSongOffline(song) {
+        if (!song || !state.offlineSongIds) return false;
+        return state.offlineSongIds.has(song.id) || !!(song.youtubeId && state.offlineSongIds.has(song.youtubeId));
+    }
 
-        const isSaved = state.offlineSongIds.has(song.id);
+    function syncSheetDownloadButtonState(song, progressPercent = null) {
+        if (!dom.sheetDownloadBtn || !song || !player.currentSong || player.currentSong.id !== song.id) return;
+        const isDownloading = state.downloadingIds.has(song.id);
+        if (isDownloading) {
+            dom.sheetDownloadBtn.classList.remove('active');
+            dom.sheetDownloadBtn.style.opacity = '0.6';
+            dom.sheetDownloadBtn.style.color = 'var(--theme-color)';
+            dom.sheetDownloadBtn.title = progressPercent !== null ? `다운로드 중 (${progressPercent}%)` : '다운로드 중...';
+        } else {
+            const isDownloaded = isSongOffline(song);
+            dom.sheetDownloadBtn.style.opacity = '';
+            dom.sheetDownloadBtn.classList.toggle('active', isDownloaded);
+            dom.sheetDownloadBtn.style.color = isDownloaded ? '#10b981' : 'var(--text-secondary)';
+            dom.sheetDownloadBtn.title = isDownloaded ? '오프라인 저장됨 (탭하여 삭제)' : '오프라인 저장';
+        }
+    }
+
+    async function handleDownloadToggle(song) {
+        if (!song || !song.id) return;
+        if (state.downloadingIds.has(song.id)) {
+            showToast('이미 다운로드가 진행 중입니다.');
+            return;
+        }
+
+        const isSaved = isSongOffline(song);
         if (isSaved) {
             showAppConfirmModal({
                 title: '오프라인 저장소 삭제',
@@ -6578,6 +6604,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     await window.OfflineDB.deleteTrack(song.id);
                     showToast(`[${song.title}] 오프라인 저장소에서 삭제되었습니다.`);
                     await refreshOfflineCacheState();
+                    syncSheetDownloadButtonState(player.currentSong);
                     renderAllViews();
                 }
             });
@@ -6586,22 +6613,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 다운로드 진행
         state.downloadingIds.add(song.id);
+        syncSheetDownloadButtonState(song, 0);
         renderAllViews();
         showToast(`[${song.title}] 오프라인 다운로드를 시작합니다...`);
 
         try {
-            await window.OfflineDB.downloadSong(song, (percent) => {});
+            await window.OfflineDB.downloadSong(song, (percent) => {
+                syncSheetDownloadButtonState(song, percent);
+            });
             showToast(`[${song.title}] 오프라인 보관함에 저장되었습니다!`);
         } catch (err) {
             const hasPc = !!(localStorage.getItem('stellplay_pc_server') || '').trim();
             if (!hasPc && !window.AndroidBridge) {
-                showToast(`ℹ오프라인 음원 다운로드는 PC 서버 연동(설정 탭)이 필요합니다.`);
+                showToast(`오프라인 음원 다운로드는 PC 서버 연동(설정 탭)이 필요합니다.`);
             } else {
                 showToast(`다운로드 실패: ${err.message || '네트워크 오류'}`);
             }
         } finally {
             state.downloadingIds.delete(song.id);
             await refreshOfflineCacheState();
+            syncSheetDownloadButtonState(player.currentSong);
             renderAllViews();
         }
     }
@@ -6611,7 +6642,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             showToast('다운로드할 곡이 없습니다.');
             return;
         }
-        const toDownload = songs.filter(s => s && s.id && !state.offlineSongIds.has(s.id) && !state.downloadingIds.has(s.id));
+        const toDownload = songs.filter(s => s && s.id && !isSongOffline(s) && !state.downloadingIds.has(s.id));
         if (toDownload.length === 0) {
             showToast('선택한 모든 곡이 이미 오프라인 보관함에 있습니다.');
             return;
@@ -6620,25 +6651,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         showToast(`${toDownload.length}곡 오프라인 다운로드를 시작합니다...`);
         let successCount = 0;
         let failCount = 0;
+        let lastErrMsg = '';
         for (let i = 0; i < toDownload.length; i++) {
             const song = toDownload[i];
             state.downloadingIds.add(song.id);
+            syncSheetDownloadButtonState(song, 0);
             renderAllViews();
             try {
-                await window.OfflineDB.downloadSong(song, () => {});
+                await window.OfflineDB.downloadSong(song, (percent) => {
+                    syncSheetDownloadButtonState(song, percent);
+                });
                 successCount++;
             } catch (e) {
                 failCount++;
+                lastErrMsg = (e && e.message) ? e.message : '네트워크 오류';
             } finally {
                 state.downloadingIds.delete(song.id);
             }
         }
         await refreshOfflineCacheState();
+        syncSheetDownloadButtonState(player.currentSong);
         renderAllViews();
         if (failCount === 0) {
             showToast(`${successCount}곡 오프라인 다운로드가 완료되었습니다!`);
         } else {
-            showToast(`다운로드 완료: ${successCount}곡 성공, ${failCount}곡 실패`);
+            showToast(`다운로드 완료: ${successCount}곡 성공, ${failCount}곡 실패 (${lastErrMsg})`);
         }
     }
 
@@ -6720,11 +6757,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         syncSabiUI();
 
         // 시트 다운로드 버튼 상태
-        const isDownloaded = state.offlineSongIds.has(song.id);
-        if (dom.sheetDownloadBtn) {
-            dom.sheetDownloadBtn.classList.toggle('active', isDownloaded);
-            dom.sheetDownloadBtn.style.color = isDownloaded ? '#10b981' : 'var(--text-secondary)';
-        }
+        syncSheetDownloadButtonState(song);
 
         // O(1) 이전 재생 행·현재 재생 행 선별 갱신
         updatePlayingRowHighlight(song.id, player ? player.isPlaying : true);
