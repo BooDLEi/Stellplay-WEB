@@ -463,7 +463,7 @@
                                 </div>
                             </div>
                             <span id="m-app-version-badge" class="m-set-badge-accent">
-                                v1.13.18
+                                v1.14.3
                             </span>
                         </div>
                         <div id="m-ota-info-text" class="m-set-box">
@@ -483,15 +483,6 @@
                             <button id="btn-download-apk-browser" type="button" class="m-set-btn-ghost" style="width:100%; height:32px; font-size:0.76rem;">
                                 <span>브라우저로 APK 직접 받기</span>
                             </button>
-                            <div id="m-apk-progress-wrap" style="display:none; flex-direction:column; gap:4px;">
-                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
-                                    <span>APK 다운로드 중...</span>
-                                    <span id="m-apk-progress-text">0%</span>
-                                </div>
-                                <div style="width:100%; height:5px; background:rgba(128,128,128,0.2); border-radius:3px; overflow:hidden;">
-                                    <div id="m-apk-progress-bar" style="width:0%; height:100%; background:#eab308; transition:width 0.2s;"></div>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- 수동 APK 버전 다운로드 (버전 탐색 시 선택적 설치) -->
@@ -499,7 +490,7 @@
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <div style="display:flex; align-items:center; gap:6px;">
                                     <span style="font-size:0.8rem; font-weight:700; color:var(--text-primary);">최신 정식 APK 패키지</span>
-                                    <span id="m-apk-manual-badge" class="m-set-badge-accent" style="font-size:0.7rem; padding:1px 6px; border-radius:6px;">v1.13.15</span>
+                                    <span id="m-apk-manual-badge" class="m-set-badge-accent" style="font-size:0.7rem; padding:1px 6px; border-radius:6px;">v1.14.3</span>
                                 </div>
                                 <span style="font-size:0.7rem; color:var(--text-muted);">수동 설치</span>
                             </div>
@@ -513,6 +504,17 @@
                             <button id="btn-manual-download-apk-browser" type="button" class="m-set-btn-ghost" style="width:100%; height:32px; font-size:0.76rem;">
                                 <span>브라우저로 APK 직접 받기</span>
                             </button>
+                        </div>
+
+                        <!-- APK 다운로드 진행률 표시 (자동 배너 & 수동 설치 공용) -->
+                        <div id="m-apk-progress-wrap" style="display:none; flex-direction:column; gap:4px; padding:8px 10px; border-radius:8px; background:rgba(234,179,8,0.08); border:1px solid rgba(234,179,8,0.22);">
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+                                <span>APK 다운로드 중...</span>
+                                <span id="m-apk-progress-text">0%</span>
+                            </div>
+                            <div style="width:100%; height:5px; background:rgba(128,128,128,0.2); border-radius:3px; overflow:hidden;">
+                                <div id="m-apk-progress-bar" style="width:0%; height:100%; background:#eab308; transition:width 0.2s;"></div>
+                            </div>
                         </div>
 
                         <div class="m-settings-update-grid">

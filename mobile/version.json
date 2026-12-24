@@ -1,5 +1,5 @@
 {
-  "otaVersion": 2026122404,
+  "otaVersion": 2026122405,
   "otaReleaseDate": "2026-12-24",
   "apkVersionName": "1.14.3",
   "files": [
@@ -79,9 +79,9 @@
     "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "e3b96feaabc36fe90299b4e4ea1e93c87e35e68f217581594406b3cd8d63edd4",
+    "index.html": "41a81cd62ba84c924bb477995937f2b6c84f614e207ff9baa0ebc6a8fae20721",
     "assets/css/mobile.css": "b384125006c8e3d0c61174bcd3aee8caadd3408299d53557ce0e2b246e94360a",
-    "assets/js/mobile-app.js": "1c782c89bd6a8cfa8b83cf9a2a10950587e67baa700e1bd413805161e1f2b1a2",
+    "assets/js/mobile-app.js": "26e264693b68a27cbffae3d1819f37c6e916b7859d0c982f71d8743e6f789d41",
     "assets/js/mobile-player.js": "b5fdf17f214d59d4056e21ff53f086e2ec1a0b31fc175187d9871c7c53389ad0",
     "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
     "assets/js/storage.js": "ae1c03751d566dc7da6193df2f86f16fd6c0cdf04473ba4342d265b114efda19",
