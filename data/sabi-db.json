@@ -7,6 +7,14 @@
     "confidence": 0.83,
     "updatedAt": "2026-12-24"
   },
+  "-ZzdM-prO8w": {
+    "start": 47,
+    "end": 83,
+    "chorusStart": 51,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-25"
+  },
   "-a6y64hn4DA": {
     "start": 35,
     "end": 71,
@@ -351,6 +359,14 @@
     "confidence": 0.98,
     "updatedAt": "2026-12-24"
   },
+  "6wW4LMeLkjw": {
+    "start": 48,
+    "end": 84,
+    "chorusStart": 52,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-25"
+  },
   "76CJ6U2nxeY": {
     "start": 33,
     "end": 69,
@@ -446,6 +462,14 @@
     "source": "heatmap",
     "confidence": 0.74,
     "updatedAt": "2026-12-24"
+  },
+  "9FNFLI3izMo": {
+    "start": 57,
+    "end": 93,
+    "chorusStart": 61,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-25"
   },
   "9KFsI34I1bs": {
     "start": 82,
@@ -574,6 +598,14 @@
     "source": "heatmap",
     "confidence": 0.812,
     "updatedAt": "2026-12-24"
+  },
+  "C9J1wADTHWs": {
+    "start": 51,
+    "end": 87,
+    "chorusStart": 55,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-25"
   },
   "CGYa8wsbii4": {
     "start": 25,

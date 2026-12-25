@@ -1,8 +1,85 @@
 {
   "success": true,
-  "count": 139,
-  "updatedAt": "2026-12-24T09:40:45.628648+00:00",
+  "count": 143,
+  "updatedAt": "2026-12-25T09:43:07.555797+00:00",
   "tracks": [
+    {
+      "id": "C9J1wADTHWs",
+      "title": "Whoo (WISUE)",
+      "rawTitle": "Whoo (WISUE) - Neneko Mashiro Cover",
+      "duration": 184,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-25",
+      "sabi": {
+        "start": 51,
+        "end": 87,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "-ZzdM-prO8w",
+      "title": "10,000 Hours",
+      "rawTitle": "10,000 Hours [Dan + Shay, Justin Bieber]ㅣ아라하시 타비 Cover",
+      "duration": 173,
+      "uploader": "아라하시 타비 ARAHASHI TABI",
+      "defaultMember": "tabi",
+      "members": [
+        "tabi"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-25",
+      "sabi": {
+        "start": 47,
+        "end": 83,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "6wW4LMeLkjw",
+      "title": "回る空うさぎ",
+      "rawTitle": "Spinning Sky Rabbit [回る空うさぎ - Orange star] / Tenko Shibuki cover",
+      "duration": 174,
+      "uploader": "텐코 시부키 TENKO SHIBUKI",
+      "defaultMember": "group",
+      "members": [
+        "shibuki",
+        "rang"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-25",
+      "sabi": {
+        "start": 48,
+        "end": 84,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "9FNFLI3izMo",
+      "title": "Santa Tell Me",
+      "rawTitle": "Santa Tell Me [Ariana Grande] / Hanako Nana COVER",
+      "duration": 204,
+      "uploader": "하나코 나나 HANAKO NANA",
+      "defaultMember": "nana",
+      "members": [
+        "nana"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-24",
+      "sabi": {
+        "start": 57,
+        "end": 93,
+        "source": "fallback"
+      }
+    },
     {
       "id": "rZux_UZC9RI",
       "title": "Christmas just makes me happy",

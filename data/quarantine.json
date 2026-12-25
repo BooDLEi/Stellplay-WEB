@@ -5,7 +5,15 @@
     "uploader": "유즈하 리코 YUZUHA RIKO",
     "duration": 2374,
     "reason": "medley_or_playlist_filter",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
+  },
+  {
+    "id": "oQoYUMd_AhQ",
+    "rawTitle": "STELLIVE : OUR LITTLE CHRISTMAS 🎄 우리만의 소중한 크리스마스",
+    "uploader": "",
+    "duration": 8154,
+    "reason": "duration_over_420s",
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "u4ppNGfaq4w",
@@ -13,7 +21,7 @@
     "uploader": "",
     "duration": 625,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "srafMR5KWC8",
@@ -21,7 +29,7 @@
     "uploader": "",
     "duration": 543,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "RZw5RSV_wCg",
@@ -29,7 +37,7 @@
     "uploader": "",
     "duration": 985,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "ux4iU9JAf4k",
@@ -37,7 +45,7 @@
     "uploader": "",
     "duration": 948,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "nOvSKfE2Cdk",
@@ -45,7 +53,7 @@
     "uploader": "",
     "duration": 783,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "b_8xlo23zJA",
@@ -53,7 +61,7 @@
     "uploader": "",
     "duration": 901,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "I53aZ4LBO6Q",
@@ -61,7 +69,7 @@
     "uploader": "",
     "duration": 1113,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "hj7KPmcodYQ",
@@ -69,7 +77,15 @@
     "uploader": "",
     "duration": 1493,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
+  },
+  {
+    "id": "TCdBjyCHC1w",
+    "rawTitle": "후야는 차갑다...",
+    "uploader": "",
+    "duration": 1236,
+    "reason": "channel_keyword_mismatch",
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "JkUrg203xP0",
@@ -77,7 +93,7 @@
     "uploader": "",
     "duration": 628,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "dAjTtNYccVE",
@@ -85,7 +101,7 @@
     "uploader": "",
     "duration": 697,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "QZ5QsDE0c1k",
@@ -93,7 +109,7 @@
     "uploader": "",
     "duration": 862,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "T0szZuctAtc",
@@ -101,15 +117,7 @@
     "uploader": "",
     "duration": 793,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
-  },
-  {
-    "id": "duo1NIw9XZc",
-    "rawTitle": "나도 선배야 선배!",
-    "uploader": "",
-    "duration": 985,
-    "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "ssQ8OhWDPcI",
@@ -117,7 +125,7 @@
     "uploader": "",
     "duration": 977,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "I2rZ3zcuvsE",
@@ -125,7 +133,7 @@
     "uploader": "",
     "duration": 817,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "hB8VkbgUzuM",
@@ -133,7 +141,7 @@
     "uploader": "",
     "duration": 486,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "FCLMAJU273k",
@@ -141,7 +149,7 @@
     "uploader": "",
     "duration": 961,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "v87d5a3Cq5A",
@@ -149,15 +157,15 @@
     "uploader": "",
     "duration": 730,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
-    "id": "pak6-kq0-GY",
-    "rawTitle": "Would you like to visit our planet?",
+    "id": "cG1IFO8kYHo",
+    "rawTitle": "그냥 여친 버리고 언니랑 살까?",
     "uploader": "",
-    "duration": 814,
+    "duration": 775,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "4HdfUeAXtfo",
@@ -165,7 +173,7 @@
     "uploader": "",
     "duration": 801,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "aU9_5HENPAs",
@@ -173,7 +181,7 @@
     "uploader": "",
     "duration": 797,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "tK5An7JhwKM",
@@ -181,7 +189,7 @@
     "uploader": "",
     "duration": 921,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "cCmD9Dr8hbk",
@@ -189,7 +197,7 @@
     "uploader": "",
     "duration": 762,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "aT848Zm8c4I",
@@ -197,7 +205,7 @@
     "uploader": "",
     "duration": 767,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "gDSDqRhjSbw",
@@ -205,7 +213,7 @@
     "uploader": "",
     "duration": 490,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "L9vRgW0arlA",
@@ -213,7 +221,7 @@
     "uploader": "",
     "duration": 485,
     "reason": "duration_over_420s",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "v_jPwJCJe3o",
@@ -221,7 +229,7 @@
     "uploader": "",
     "duration": 869,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "ta39SlxOghk",
@@ -229,7 +237,7 @@
     "uploader": "",
     "duration": 858,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "SUsYc34fnOA",
@@ -237,7 +245,7 @@
     "uploader": "",
     "duration": 924,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "gYbCGsK58VY",
@@ -245,7 +253,7 @@
     "uploader": "",
     "duration": 557,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "idACZQLLlnY",
@@ -253,7 +261,7 @@
     "uploader": "",
     "duration": 849,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "Runf7KB1BeQ",
@@ -261,7 +269,7 @@
     "uploader": "",
     "duration": 534,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "xLBZaajHhzc",
@@ -269,7 +277,7 @@
     "uploader": "",
     "duration": 481,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "gKJaKCL1UCI",
@@ -277,15 +285,7 @@
     "uploader": "",
     "duration": 973,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
-  },
-  {
-    "id": "dqoiNjhUZ5g",
-    "rawTitle": "The risk of the collab being abandoned",
-    "uploader": "",
-    "duration": 483,
-    "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "6F-DOrpKfu8",
@@ -293,7 +293,7 @@
     "uploader": "",
     "duration": 606,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "5z9cNmPYQLc",
@@ -301,7 +301,7 @@
     "uploader": "",
     "duration": 624,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "8n_tSIAlg3Q",
@@ -309,7 +309,7 @@
     "uploader": "",
     "duration": 592,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "NX5spP9wv1E",
@@ -317,7 +317,7 @@
     "uploader": "",
     "duration": 624,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "QPDjmA5ifTQ",
@@ -325,7 +325,7 @@
     "uploader": "",
     "duration": 700,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "Y1FtvdG_lE8",
@@ -333,7 +333,7 @@
     "uploader": "",
     "duration": 577,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "eENGvEr7InI",
@@ -341,7 +341,7 @@
     "uploader": "",
     "duration": 656,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "MNLxpJesjvI",
@@ -349,7 +349,7 @@
     "uploader": "",
     "duration": 635,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "b2sm6mppWVA",
@@ -357,7 +357,7 @@
     "uploader": "",
     "duration": 713,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "ohoUZ8AXTAA",
@@ -365,7 +365,7 @@
     "uploader": "",
     "duration": 699,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "ZcpEejLdcUQ",
@@ -373,15 +373,15 @@
     "uploader": "",
     "duration": 891,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
-    "id": "lgG_R901xWo",
-    "rawTitle": "Stellive's Jangsan Tigers",
+    "id": "1zdTfxwkHxA",
+    "rawTitle": "Wanna see my new pajamas..? [New Outfit Reveal]",
     "uploader": "",
-    "duration": 1098,
-    "reason": "duration_over_420s",
-    "detectedAt": "2026-12-24"
+    "duration": 481,
+    "reason": "channel_keyword_mismatch",
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "EjtMOJeZ_rg",
@@ -389,7 +389,7 @@
     "uploader": "",
     "duration": 841,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   },
   {
     "id": "cPlgtWbvH_Y",
@@ -397,6 +397,6 @@
     "uploader": "",
     "duration": 659,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-24"
+    "detectedAt": "2026-12-25"
   }
 ]
