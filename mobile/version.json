@@ -1,6 +1,6 @@
 {
-  "otaVersion": 2026122405,
-  "otaReleaseDate": "2026-12-24",
+  "otaVersion": 2026122804,
+  "otaReleaseDate": "2026-12-28",
   "apkVersionName": "1.14.3",
   "files": [
     "index.html",
@@ -79,12 +79,12 @@
     "nativeRequired": false
   },
   "fileHashes": {
-    "index.html": "41a81cd62ba84c924bb477995937f2b6c84f614e207ff9baa0ebc6a8fae20721",
-    "assets/css/mobile.css": "b384125006c8e3d0c61174bcd3aee8caadd3408299d53557ce0e2b246e94360a",
-    "assets/js/mobile-app.js": "26e264693b68a27cbffae3d1819f37c6e916b7859d0c982f71d8743e6f789d41",
-    "assets/js/mobile-player.js": "b5fdf17f214d59d4056e21ff53f086e2ec1a0b31fc175187d9871c7c53389ad0",
+    "index.html": "12f7f4d99c87d9d357c2d52e0660c4e7d45f371f66f253447b432cfbe2cf87b1",
+    "assets/css/mobile.css": "07bcc54180598029096e1c836bd8803091e231aa42e7a99cbbc6894df1e7a179",
+    "assets/js/mobile-app.js": "9f97744f89a6e8c444f9167d6c5f11bbadea22a63990041e4fabfddeef006f09",
+    "assets/js/mobile-player.js": "b8eadcfd4e837f1b8f1fb6532d6f73d0b6fb07420ce441342d12971c578e54b7",
     "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
-    "assets/js/storage.js": "ae1c03751d566dc7da6193df2f86f16fd6c0cdf04473ba4342d265b114efda19",
+    "assets/js/storage.js": "e24c84cf1d6b38d15944260905ef2c4ec3c1f7f65fcc5acb472bbb20cd3fba51",
     "assets/js/offline-db.js": "0a54ee1e8d28fa52673b026578ef2e7bf9ec14991c3fce1decc114688b8a3887",
     "songs-latest.json": "b833b804299e84de4f4204bd0050db763d8c03e8dadd02a01218a015fb81b696",
     "patchnotes_android.txt": "a6ce763162d30f2fc28c4daf2aaab882618ab35b53d52dc49af51e317e7d342d",
@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "7b29ab94ba898909c43139a02d29edfea6fa1ec07c8627ea842f06782073936d",
-    "assets/css/style.css": "36e5c7a6c735d94f775559271604190180b570caac08fd66b6f89b84a9ad0c0b",
-    "assets/js/songs.js": "d382c08e26af77547bab6ab46f8f54387683375c2b98d71b80e1313e572e5c1c",
-    "assets/js/storage.js": "3a94eea5d647b89f81c79a1da17e1e9db96d63684501ecb96f1e10734b5cd560",
-    "assets/js/player.js": "b9631f5a5c80ddd6342a31b2148a7b81b0c7e8ab34a718a072777a825d08bb99",
-    "assets/js/app.js": "aeec307bec2cef6095dde23e59e3df93755e61487c03dab3fd8c80c1190d8c6e",
+    "index.html": "1be51837041956ca704ae840cd02592821d2990bc011d2f04b5d5d3bfa45f592",
+    "assets/css/style.css": "986af294fe9d7535999ded1b27964f20978a485ff2f0b4edc75981c54cccb399",
+    "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
+    "assets/js/storage.js": "21d44c471b832f90a090e850e35047719e56f67d10c7f26a7c427146ad3dafed",
+    "assets/js/player.js": "114853eff33d798a5bccc72e666b8b5a8eda16042db080e3a2c1a811bd850462",
+    "assets/js/app.js": "25175a845d7a49a7abd6a468cfdda9963c94012b18d26b4ca6acdbf678dd8dbe",
     "songs-latest.json": "b833b804299e84de4f4204bd0050db763d8c03e8dadd02a01218a015fb81b696",
     "patchnotes_pc.txt": "038eb9a6941d8881760057e26c40448cc7fbfc02c67eda6998e75d1854b97472",
-    "patchnotes_web.txt": "b1fb1ce6ab1c045c3817f90d1ca25827999019d8ce2c14390114cd6bf2d9f0ff",
+    "patchnotes_web.txt": "c792330c534782a0e4985d306c3dba6381a6066db5ad95ccfd345c88cf1c028e",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -146,6 +146,7 @@
     "assets/icons/members/hiyori.png": "ddc8ad822f6b9ea45a9136265b594e46bac7f667f3725cb1c6cd10d7f3e362a7",
     "assets/icons/members/mary.png": "a11ad419e35df185f1a2573aa0af4bf2c39e1c6549064ef806b5b33ff04517c8"
   },
-  "webVersionName": "1.14.1",
-  "nativeRequired": false
+  "webVersionName": "1.14.3",
+  "nativeRequired": false,
+  "pcOtaVersion": 2026122804
 }

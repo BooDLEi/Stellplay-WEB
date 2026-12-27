@@ -6,6 +6,11 @@
     <!-- 강화된 콘텐츠 보안 정책 (Content Security Policy) - 외부 악성 스크립트 주입 및 비인가 C2 통신 완벽 차단 -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://localhost; script-src 'self' https://localhost 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://s.ytimg.com; style-src 'self' https://localhost 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://localhost data: https://fonts.gstatic.com; img-src 'self' https://localhost data: blob: https://*.ytimg.com https://*.youtube.com https://raw.githubusercontent.com/BooDLEi/Stellplay-WEB/ https://boodlei.github.io/Stellplay-WEB/; media-src 'self' https://localhost blob: https://*.googlevideo.com https://*.youtube.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://localhost https://raw.githubusercontent.com/BooDLEi/Stellplay-WEB/ https://boodlei.github.io/Stellplay-WEB/ https://www.youtube.com https://noembed.com https://docs.google.com https://*.googlevideo.com https://*.ytimg.com https://invidious.jing.rocks https://iv.ggtyler.dev https://invidious.private.coffee https://yt.drgnz.club https://api.piped.privacydev.net https://pipedapi.kavin.rocks; object-src 'none'; base-uri 'self';">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <script>
+        if (!(window.AndroidBridge && typeof window.AndroidBridge.downloadTrack === 'function')) {
+            document.documentElement.classList.add('is-mobile-web');
+        }
+    </script>
     
     <!-- 안드로이드 & iOS 독립 앱(Standalone) 구동 메타태그 -->
     <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +24,7 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/x-icon" href="./assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-    <link rel="stylesheet" href="./assets/css/mobile.css?v=2026122301">
+    <link rel="stylesheet" href="./assets/css/mobile.css?v=2026122804">
 </head>
 <body>
     <div id="app-container">
@@ -592,10 +597,10 @@
                         </button>
                     </div>
 
-                    <hr class="m-settings-divider">
+                    <hr class="m-settings-divider" id="m-divider-streaming-cache">
 
                     <!-- 오디오 스트리밍 캐시 데이터 관리 -->
-                    <div class="m-settings-card">
+                    <div class="m-settings-card" id="m-card-streaming-cache">
                         <div class="m-settings-card-head">
                             <div>
                                 <div class="m-settings-title-row">
@@ -656,10 +661,10 @@
                                     브라우저에서 YouTube Premium 로그인 시 광고 없이 재생합니다.
                                 </div>
                             </div>
-                            <label style="position:relative; display:inline-block; width:44px; height:24px; cursor:pointer; flex-shrink:0; margin:0;">
-                                <input type="checkbox" id="m-yt-standard-host-toggle" style="opacity:0; width:0; height:0;">
-                                <span id="m-yt-host-toggle-switch" class="m-yt-toggle-track" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; transition:0.3s; border-radius:24px;"></span>
-                                <span id="m-yt-host-toggle-knob" style="position:absolute; height:18px; width:18px; left:3px; bottom:3px; background-color:white; transition:0.3s; border-radius:50%; transform:translateX(0); pointer-events:none;"></span>
+                            <label class="m-toggle-switch" title="YouTube Premium 호스트 연동 전환">
+                                <input type="checkbox" id="m-yt-standard-host-toggle">
+                                <span id="m-yt-host-toggle-switch" class="m-toggle-track m-yt-toggle-track"></span>
+                                <span id="m-yt-host-toggle-knob" class="m-toggle-knob"></span>
                             </label>
                         </div>
                     </div>
@@ -676,10 +681,10 @@
                                 </div>
                                 <span id="m-crossfade-current-badge" style="font-size:0.75rem; padding:2px 8px; border-radius:10px; background:rgba(16,185,129,0.15); color:var(--color-green); font-weight:700;">5초</span>
                             </div>
-                            <label style="position:relative; display:inline-block; width:44px; height:24px; cursor:pointer; margin:0;">
-                                <input type="checkbox" id="m-crossfade-toggle" checked style="opacity:0; width:0; height:0;">
-                                <span id="m-crossfade-toggle-switch" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:var(--theme-color); transition:0.3s; border-radius:24px;"></span>
-                                <span id="m-crossfade-toggle-knob" style="position:absolute; height:18px; width:18px; left:3px; bottom:3px; background-color:white; transition:0.3s; border-radius:50%; transform:translateX(20px); pointer-events:none;"></span>
+                            <label class="m-toggle-switch" title="곡 전환 크로스페이드 전환">
+                                <input type="checkbox" id="m-crossfade-toggle" checked>
+                                <span id="m-crossfade-toggle-switch" class="m-toggle-track"></span>
+                                <span id="m-crossfade-toggle-knob" class="m-toggle-knob"></span>
                             </label>
                         </div>
                         <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">
@@ -692,6 +697,9 @@
                                 <span style="color:var(--theme-color); font-weight:700;">5초(기본값)</span>
                                 <span>15초</span>
                             </div>
+                        </div>
+                        <div class="m-web-only-note" style="font-size:0.71rem; color:var(--text-muted); margin-top:4px; line-height:1.4;">
+                            ※ 모바일 웹에서는 일부 브라우저(iOS Safari 등) 정책상 볼륨 페이드가 제한될 수 있습니다.
                         </div>
                     </div>
 
@@ -845,7 +853,8 @@
             <div class="m-video-box" id="m-sheet-video-box">
                 <div id="m-video-dock-target" class="m-video-dock-target">
                     <div id="m-youtube-player-wrap" class="m-yt-player-wrap">
-                        <div id="m-youtube-hidden-player" style="width:100%; height:100%;"></div>
+                        <div id="m-youtube-hidden-player" class="m-yt-deck m-yt-deck-active" style="width:100%; height:100%;"></div>
+                        <div id="m-youtube-hidden-player-b" class="m-yt-deck" style="width:100%; height:100%; opacity:0; pointer-events:none;"></div>
                         <!-- 유튜브 외부 링크 오터치 완벽 차단 및 재생/일시정지 터치 쉴드 -->
                         <div id="m-video-touch-shield" class="m-video-touch-shield" aria-label="영상 터치 영역"></div>
                         <!-- 모바일 영상 전체화면 토글 버튼 (우측 하단 배치) -->
@@ -1886,17 +1895,18 @@
     </div>
 
     <!-- 스크립트 로드 순서 -->
-    <script src="./assets/js/storage.js?v=2026122402"></script>
-    <script src="./assets/js/songs.js?v=2026122402"></script>
-    <script src="./assets/js/offline-db.js?v=2026122402"></script>
-    <script src="./assets/js/mobile-player.js?v=2026122402"></script>
-    <script src="./assets/js/mobile-app.js?v=2026122402"></script>
+    <script src="./assets/js/storage.js?v=2026122804"></script>
+    <script src="./assets/js/songs.js?v=2026122804"></script>
+    <script src="./assets/js/offline-db.js?v=2026122804"></script>
+    <script src="./assets/js/mobile-player.js?v=2026122804"></script>
+    <script src="./assets/js/mobile-app.js?v=2026122804"></script>
 
-    <!-- [핵심] PWA Service Worker 등록 스크립트 (네이티브 앱 내장 WebView에서는 OTA 최신 파일 우선 반영을 위해 SW 비활성화) -->
+    <!-- [핵심] PWA Service Worker 등록 스크립트 (네이티브 앱 내장 WebView 및 localhost 개발 환경에서는 캐시 고착 방지를 위해 SW 비활성화) -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          if (window.AndroidBridge) {
+          const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+          if (window.AndroidBridge || isLocalDev) {
             navigator.serviceWorker.getRegistrations().then((regs) => {
               regs.forEach((r) => r.unregister());
             }).catch(() => {});

@@ -353,6 +353,12 @@ const StorageManager = {
         return true;
     },
 
+    normalizeCrossfadeSec(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return 0;
+        return Math.max(3, Math.min(15, Math.round(n)));
+    },
+
     // --- 플레이어 설정 및 상태 (Settings) ---
     getSettings() {
         if (this._memCache.settings !== null) return this._memCache.settings;
@@ -363,7 +369,7 @@ const StorageManager = {
                 repeatMode: 'all', // 'off', 'all', 'one'
                 isShuffle: false,
                 sabiMode: false,
-                crossfade: 0,
+                crossfade: 5,
                 engineMode: 'audio',
                 sabiDuration: 35,
                 activeMemberTheme: 'all',
@@ -375,7 +381,7 @@ const StorageManager = {
                 repeatMode: 'all',
                 isShuffle: false,
                 sabiMode: false,
-                crossfade: 0,
+                crossfade: 5,
                 engineMode: 'audio',
                 sabiDuration: 35,
                 activeMemberTheme: 'all',
@@ -407,7 +413,29 @@ const StorageManager = {
         if (this._memCache.customSabis !== null) return this._memCache.customSabis;
         try {
             const data = localStorage.getItem('stellplay_custom_sabi');
-            this._memCache.customSabis = data ? JSON.parse(data) : {};
+            const parsed = data ? JSON.parse(data) : {};
+            const sabis = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+            // 레거시 오타 키(stellplay_custom_sabis) 1회 안전 병합 및 제거
+            const legacyRaw = localStorage.getItem('stellplay_custom_sabis');
+            if (legacyRaw) {
+                try {
+                    const legacyObj = JSON.parse(legacyRaw);
+                    if (legacyObj && typeof legacyObj === 'object' && !Array.isArray(legacyObj)) {
+                        let merged = false;
+                        for (const k of Object.keys(legacyObj)) {
+                            if (!Object.prototype.hasOwnProperty.call(sabis, k)) {
+                                sabis[k] = legacyObj[k];
+                                merged = true;
+                            }
+                        }
+                        if (merged) {
+                            localStorage.setItem('stellplay_custom_sabi', JSON.stringify(sabis));
+                        }
+                    }
+                } catch (_) {}
+                localStorage.removeItem('stellplay_custom_sabis');
+            }
+            this._memCache.customSabis = sabis;
         } catch (e) {
             this._memCache.customSabis = {};
         }
@@ -428,6 +456,26 @@ const StorageManager = {
         } catch (e) {
             console.error('Failed to save custom sabi', e);
             return null;
+        }
+    },
+
+    deleteCustomSabi(songId) {
+        try {
+            const sabis = { ...this.getCustomSabis() };
+            if (Object.prototype.hasOwnProperty.call(sabis, songId)) {
+                delete sabis[songId];
+            }
+            this._memCache.customSabis = sabis;
+            localStorage.setItem('stellplay_custom_sabi', JSON.stringify(sabis));
+            if (typeof window !== 'undefined' && typeof window.invalidateSongsCache === 'function') {
+                window.invalidateSongsCache();
+            }
+            window.dispatchEvent(new CustomEvent('stellplay:sabiUpdated', { detail: { songId, sabi: null } }));
+            this.triggerServerBackup();
+            return true;
+        } catch (e) {
+            console.error('Failed to delete custom sabi', e);
+            return false;
         }
     },
 
@@ -742,6 +790,68 @@ const StorageManager = {
 
     // --- 서버 파일 동기화 & 영구 백업 (/api/user-data) ---
     _backupTimer: null,
+    _localServerAvailable: null,
+    _localServerProbePromise: null,
+    _initialServerUserData: null,
+
+    isLocalServerConfirmed() {
+        return this._localServerAvailable === true;
+    },
+
+    markLocalServerUnavailable() {
+        this._localServerAvailable = false;
+        this._initialServerUserData = null;
+    },
+
+    async probeLocalServer() {
+        if (this._localServerAvailable !== null) {
+            return this._localServerAvailable;
+        }
+        if (this._localServerProbePromise) {
+            return this._localServerProbePromise;
+        }
+        const host = window.location.hostname;
+        const proto = window.location.protocol;
+        const isLocalOrigin = (proto === 'http:' || proto === 'https:') && (host === 'localhost' || host === '127.0.0.1');
+        if (!isLocalOrigin) {
+            this._localServerAvailable = false;
+            return false;
+        }
+
+        this._localServerProbePromise = (async () => {
+            try {
+                const fetchOpts = { cache: 'no-store' };
+                if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+                    fetchOpts.signal = AbortSignal.timeout(2500);
+                }
+                const resp = await fetch('/api/user-data', fetchOpts);
+                const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+                if (!resp.ok || !ctype.includes('application/json')) {
+                    this._localServerAvailable = false;
+                    return false;
+                }
+                const data = await resp.json();
+                if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                    this._localServerAvailable = false;
+                    return false;
+                }
+                this._localServerAvailable = true;
+                this._initialServerUserData = data;
+                try {
+                    window.dispatchEvent(new CustomEvent('stellplay:localServerDetected', { detail: { available: true } }));
+                } catch (_) {}
+                return true;
+            } catch (_) {
+                this._localServerAvailable = false;
+                return false;
+            } finally {
+                this._localServerProbePromise = null;
+            }
+        })();
+
+        return this._localServerProbePromise;
+    },
+
     triggerServerBackup() {
         if (this._backupTimer) clearTimeout(this._backupTimer);
         this._backupTimer = setTimeout(() => {
@@ -750,8 +860,7 @@ const StorageManager = {
     },
 
     async saveToServer() {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        if (!isLocal) return;
+        if (!this.isLocalServerConfirmed()) return;
         try {
             const payload = {
                 favorites: this.getFavorites(),
@@ -764,23 +873,40 @@ const StorageManager = {
                 hiddenSongs: this.getHiddenSongs(),
                 updatedAt: new Date().toISOString()
             };
-            await fetch('/api/user-data', {
+            const resp = await fetch('/api/user-data', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
+            if (resp && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
+                this.markLocalServerUnavailable();
+            }
         } catch (e) {
             // 오프라인이거나 서버 없을 시 정상 패스
         }
     },
 
     async syncWithServer() {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        if (!isLocal) return;
+        const available = await this.probeLocalServer();
+        if (!available) return;
         try {
-            const resp = await fetch('/api/user-data');
-            if (!resp.ok) return;
-            const data = await resp.json();
+            let data = this._initialServerUserData;
+            this._initialServerUserData = null;
+            if (!data) {
+                const resp = await fetch('/api/user-data', { cache: 'no-store' });
+                if (!resp.ok) {
+                    if (resp.status === 404 || resp.status === 405 || resp.status === 501) {
+                        this.markLocalServerUnavailable();
+                    }
+                    return;
+                }
+                const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+                if (!ctype.includes('application/json')) {
+                    this.markLocalServerUnavailable();
+                    return;
+                }
+                data = await resp.json();
+            }
             if (!data || Object.keys(data).length === 0) return;
 
             let needReload = false;
@@ -885,6 +1011,278 @@ const StorageManager = {
         } catch (e) {
             // 오프라인 패스
         }
+    },
+
+    // --- 전체 사용자 데이터 JSON 백업 / 복원 (stellplay-backup-v1, 모바일 100% 호환) ---
+    exportBackupData() {
+        let customArtistGroups = [];
+        let tabColorOverrides = {};
+        try {
+            const raw = localStorage.getItem('stellplay_custom_artist_groups');
+            const parsed = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(parsed)) customArtistGroups = parsed;
+        } catch (_) {}
+        try {
+            const raw = localStorage.getItem('stellplay_tab_color_overrides');
+            const parsed = raw ? JSON.parse(raw) : {};
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) tabColorOverrides = parsed;
+        } catch (_) {}
+        const settings = this.getSettings();
+        const theme = (settings && settings.theme) || localStorage.getItem('stellplay_theme') || 'dark';
+        return {
+            schema: 'stellplay-backup-v1',
+            exportedAt: new Date().toISOString(),
+            data: {
+                favorites: this.getFavorites(),
+                playlists: this.getPlaylists(false),
+                history: this.getHistory(),
+                settings,
+                customSabis: this.getCustomSabis(),
+                songOverrides: this.getSongOverrides(),
+                customSongs: this.getCustomSongs(),
+                hiddenSongs: this.getHiddenSongs(),
+                customArtistGroups,
+                tabColorOverrides,
+                theme
+            }
+        };
+    },
+
+    importBackupData(parsed) {
+        if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'stellplay-backup-v1' || !parsed.data || typeof parsed.data !== 'object') {
+            return { ok: false, error: '지원하지 않거나 손상된 StellPlay 백업 파일입니다.' };
+        }
+        const d = parsed.data;
+        const counts = {};
+        try {
+            if (Array.isArray(d.favorites)) {
+                localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(d.favorites));
+                counts.favorites = d.favorites.length;
+            }
+            if (Array.isArray(d.playlists)) {
+                const cleanPl = d.playlists.filter(p => p && p.id && p.id !== 'pl-history' && !p.isHistory);
+                localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(cleanPl));
+                counts.playlists = cleanPl.length;
+            }
+            if (Array.isArray(d.history)) {
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(d.history.slice(0, 100)));
+                counts.history = Math.min(d.history.length, 100);
+            }
+            if (d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)) {
+                const restoredSettings = { ...d.settings };
+                if (restoredSettings.crossfade !== undefined && restoredSettings.crossfade !== null && restoredSettings.crossfade !== '') {
+                    restoredSettings.crossfade = this.normalizeCrossfadeSec(restoredSettings.crossfade);
+                }
+                if (!restoredSettings.engineMode && restoredSettings.engine) {
+                    restoredSettings.engineMode = restoredSettings.engine;
+                }
+                if (typeof d.theme === 'string' && (d.theme === 'dark' || d.theme === 'light')) {
+                    restoredSettings.theme = d.theme;
+                }
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(restoredSettings));
+            }
+            if (d.customSabis && typeof d.customSabis === 'object' && !Array.isArray(d.customSabis)) {
+                localStorage.setItem('stellplay_custom_sabi', JSON.stringify(d.customSabis));
+                localStorage.removeItem('stellplay_custom_sabis');
+                counts.customSabis = Object.keys(d.customSabis).length;
+            }
+            if (d.songOverrides && typeof d.songOverrides === 'object' && !Array.isArray(d.songOverrides)) {
+                localStorage.setItem(STORAGE_KEYS.SONG_OVERRIDES, JSON.stringify(d.songOverrides));
+                counts.songOverrides = Object.keys(d.songOverrides).length;
+            }
+            if (Array.isArray(d.customSongs)) {
+                localStorage.setItem('stellplay_custom_songs', JSON.stringify(d.customSongs));
+                counts.customSongs = d.customSongs.length;
+            }
+            if (Array.isArray(d.hiddenSongs)) {
+                localStorage.setItem('stellplay_hidden_songs', JSON.stringify(d.hiddenSongs));
+                counts.hiddenSongs = d.hiddenSongs.length;
+            }
+            if (Array.isArray(d.customArtistGroups)) {
+                localStorage.setItem('stellplay_custom_artist_groups', JSON.stringify(d.customArtistGroups));
+                counts.customArtistGroups = d.customArtistGroups.length;
+            }
+            if (d.tabColorOverrides && typeof d.tabColorOverrides === 'object' && !Array.isArray(d.tabColorOverrides)) {
+                localStorage.setItem('stellplay_tab_color_overrides', JSON.stringify(d.tabColorOverrides));
+            }
+            if (typeof d.theme === 'string' && (d.theme === 'dark' || d.theme === 'light')) {
+                localStorage.setItem('stellplay_theme', d.theme);
+                try {
+                    const rawS = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                    const sObj = rawS ? JSON.parse(rawS) : {};
+                    if (sObj && typeof sObj === 'object' && !Array.isArray(sObj) && sObj.theme !== d.theme) {
+                        sObj.theme = d.theme;
+                        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(sObj));
+                    }
+                } catch (_) {}
+            }
+
+            Object.keys(this._memCache).forEach(k => { this._memCache[k] = null; });
+            if (typeof window !== 'undefined' && typeof window.invalidateSongsCache === 'function') {
+                window.invalidateSongsCache();
+            }
+            window.dispatchEvent(new CustomEvent('stellplay:favoritesUpdated', { detail: {} }));
+            window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
+            window.dispatchEvent(new CustomEvent('stellplay:historyUpdated', { detail: { history: this.getHistory() } }));
+            this.triggerServerBackup();
+            return { ok: true, counts };
+        } catch (e) {
+            return { ok: false, error: '복원 중 오류 발생: ' + (e && e.message ? e.message : '알 수 없는 오류') };
+        }
+    },
+
+    // --- auto-{ytId} ↔ stel-{ytId} ID 자동 마이그레이션 ---
+    migrateSongIds(allSongs) {
+        if (!Array.isArray(allSongs) || allSongs.length === 0) {
+            return { migratedCount: 0 };
+        }
+        const validIds = new Set();
+        const byYoutubeId = new Map();
+        const stripPrefix = (id) => (typeof id === 'string' ? id.replace(/^(?:auto-|stel-)/, '') : '');
+
+        for (const s of allSongs) {
+            if (!s || !s.id) continue;
+            validIds.add(s.id);
+            const ytId = s.youtubeId || stripPrefix(s.id);
+            if (ytId && !byYoutubeId.has(ytId)) {
+                byYoutubeId.set(ytId, s.id);
+            }
+        }
+
+        const resolveId = (id) => {
+            if (typeof id !== 'string' || !id) return id;
+            if (validIds.has(id)) return id;
+            const ytId = stripPrefix(id);
+            if (ytId && byYoutubeId.has(ytId)) {
+                return byYoutubeId.get(ytId);
+            }
+            return id;
+        };
+
+        let migratedCount = 0;
+
+        const migrateIdArray = (arr) => {
+            if (!Array.isArray(arr)) return { changed: false, list: arr };
+            let changed = false;
+            const seen = new Set();
+            const out = [];
+            for (const item of arr) {
+                const resolved = resolveId(item);
+                if (resolved !== item) {
+                    changed = true;
+                    migratedCount++;
+                }
+                if (typeof resolved === 'string' && resolved) {
+                    if (seen.has(resolved)) {
+                        changed = true;
+                        continue;
+                    }
+                    seen.add(resolved);
+                    out.push(resolved);
+                }
+            }
+            return { changed, list: out };
+        };
+
+        const migrateKeyedObject = (storageKey) => {
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (!raw) return false;
+                const obj = JSON.parse(raw);
+                if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+                let changed = false;
+                const nextObj = {};
+                for (const key of Object.keys(obj)) {
+                    const resolved = resolveId(key);
+                    if (resolved !== key) {
+                        changed = true;
+                        migratedCount++;
+                        if (!Object.prototype.hasOwnProperty.call(nextObj, resolved)
+                                && !Object.prototype.hasOwnProperty.call(obj, resolved)) {
+                            nextObj[resolved] = obj[key];
+                        }
+                    } else {
+                        nextObj[key] = obj[key];
+                    }
+                }
+                if (changed) {
+                    localStorage.setItem(storageKey, JSON.stringify(nextObj));
+                }
+                return changed;
+            } catch (_) {
+                return false;
+            }
+        };
+
+        let anyChanged = false;
+
+        try {
+            const rawFav = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+            if (rawFav) {
+                const res = migrateIdArray(JSON.parse(rawFav));
+                if (res.changed) {
+                    localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawPl = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
+            if (rawPl) {
+                const pls = JSON.parse(rawPl);
+                if (Array.isArray(pls)) {
+                    let plChanged = false;
+                    for (const pl of pls) {
+                        if (pl && Array.isArray(pl.songIds)) {
+                            const res = migrateIdArray(pl.songIds);
+                            if (res.changed) {
+                                pl.songIds = res.list;
+                                plChanged = true;
+                            }
+                        }
+                    }
+                    if (plChanged) {
+                        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(pls));
+                        anyChanged = true;
+                    }
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+            if (rawHist) {
+                const res = migrateIdArray(JSON.parse(rawHist));
+                if (res.changed) {
+                    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            const rawHidden = localStorage.getItem('stellplay_hidden_songs');
+            if (rawHidden) {
+                const res = migrateIdArray(JSON.parse(rawHidden));
+                if (res.changed) {
+                    localStorage.setItem('stellplay_hidden_songs', JSON.stringify(res.list));
+                    anyChanged = true;
+                }
+            }
+        } catch (_) {}
+
+        if (migrateKeyedObject('stellplay_custom_sabi')) anyChanged = true;
+        if (migrateKeyedObject(STORAGE_KEYS.SONG_OVERRIDES)) anyChanged = true;
+
+        if (anyChanged) {
+            Object.keys(this._memCache).forEach(k => { this._memCache[k] = null; });
+            if (typeof window !== 'undefined' && typeof window.invalidateSongsCache === 'function') {
+                window.invalidateSongsCache();
+            }
+        }
+
+        return { migratedCount };
     }
 };
 

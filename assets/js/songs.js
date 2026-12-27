@@ -8519,6 +8519,7 @@ const BANNED_NON_SONG_IDS = new Set([
 // 헬퍼 함수들 (O(1) 메모리 캐시 + 정규식 사전 컴파일 최적화)
 let _cachedAllSongs = null;
 let _cachedSongByIdMap = null;
+let _songIdsMigratedOnce = false;
 const _titleCleanCache = new Map();
 
 function invalidateSongsCache() {
@@ -8681,6 +8682,15 @@ function getAllSongs() {
 
     _cachedAllSongs = all;
     _cachedSongByIdMap = byIdMap;
+    if (!_songIdsMigratedOnce && typeof window !== 'undefined' && window.StorageManager && typeof window.StorageManager.migrateSongIds === 'function') {
+        _songIdsMigratedOnce = true;
+        try {
+            const migRes = window.StorageManager.migrateSongIds(all);
+            if (migRes && migRes.migratedCount > 0) {
+                console.info(`[StellPlay] auto-/stel- 곡 ID 자동 마이그레이션 완료: ${migRes.migratedCount}건`);
+            }
+        } catch (_) {}
+    }
     return all;
 }
 

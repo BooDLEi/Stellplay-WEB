@@ -1,5 +1,5 @@
-// StellPlay Mobile - Service Worker (v33 Network-First No-Cache)
-const CACHE_NAME = 'stellplay-mobile-shell-v33';
+// StellPlay Mobile - Service Worker (v37 Network-First No-Cache)
+const CACHE_NAME = 'stellplay-mobile-shell-v37';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -51,12 +51,12 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       })
       .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
+        return caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
           if (cachedResponse) {
             return cachedResponse;
           }
           if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return caches.match('./index.html', { ignoreSearch: true });
           }
         });
       })

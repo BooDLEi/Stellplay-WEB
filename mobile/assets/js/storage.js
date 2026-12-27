@@ -697,6 +697,68 @@ const StorageManager = {
 
     // --- 서버 파일 동기화 & 영구 백업 (/api/user-data) ---
     _backupTimer: null,
+    _localServerAvailable: null,
+    _localServerProbePromise: null,
+    _initialServerUserData: null,
+
+    isLocalServerConfirmed() {
+        return this._localServerAvailable === true;
+    },
+
+    markLocalServerUnavailable() {
+        this._localServerAvailable = false;
+        this._initialServerUserData = null;
+    },
+
+    async probeLocalServer() {
+        if (this._localServerAvailable !== null) {
+            return this._localServerAvailable;
+        }
+        if (this._localServerProbePromise) {
+            return this._localServerProbePromise;
+        }
+        const host = window.location.hostname;
+        const proto = window.location.protocol;
+        const isLocalOrigin = (proto === 'http:' || proto === 'https:') && (host === 'localhost' || host === '127.0.0.1');
+        if (!isLocalOrigin) {
+            this._localServerAvailable = false;
+            return false;
+        }
+
+        this._localServerProbePromise = (async () => {
+            try {
+                const fetchOpts = { cache: 'no-store' };
+                if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+                    fetchOpts.signal = AbortSignal.timeout(2500);
+                }
+                const resp = await fetch('/api/user-data', fetchOpts);
+                const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+                if (!resp.ok || !ctype.includes('application/json')) {
+                    this._localServerAvailable = false;
+                    return false;
+                }
+                const data = await resp.json();
+                if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                    this._localServerAvailable = false;
+                    return false;
+                }
+                this._localServerAvailable = true;
+                this._initialServerUserData = data;
+                try {
+                    window.dispatchEvent(new CustomEvent('stellplay:localServerDetected', { detail: { available: true } }));
+                } catch (_) {}
+                return true;
+            } catch (_) {
+                this._localServerAvailable = false;
+                return false;
+            } finally {
+                this._localServerProbePromise = null;
+            }
+        })();
+
+        return this._localServerProbePromise;
+    },
+
     triggerServerBackup() {
         if (this._backupTimer) clearTimeout(this._backupTimer);
         this._backupTimer = setTimeout(() => {
@@ -705,8 +767,7 @@ const StorageManager = {
     },
 
     async saveToServer() {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        if (!isLocal) return;
+        if (!this.isLocalServerConfirmed()) return;
         try {
             const payload = {
                 favorites: this.getFavorites(),
@@ -719,23 +780,40 @@ const StorageManager = {
                 hiddenSongs: this.getHiddenSongs(),
                 updatedAt: new Date().toISOString()
             };
-            await fetch('/api/user-data', {
+            const resp = await fetch('/api/user-data', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
+            if (resp && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
+                this.markLocalServerUnavailable();
+            }
         } catch (e) {
             // 오프라인이거나 서버 없을 시 정상 패스
         }
     },
 
     async syncWithServer() {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        if (!isLocal) return;
+        const available = await this.probeLocalServer();
+        if (!available) return;
         try {
-            const resp = await fetch('/api/user-data');
-            if (!resp.ok) return;
-            const data = await resp.json();
+            let data = this._initialServerUserData;
+            this._initialServerUserData = null;
+            if (!data) {
+                const resp = await fetch('/api/user-data', { cache: 'no-store' });
+                if (!resp.ok) {
+                    if (resp.status === 404 || resp.status === 405 || resp.status === 501) {
+                        this.markLocalServerUnavailable();
+                    }
+                    return;
+                }
+                const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+                if (!ctype.includes('application/json')) {
+                    this.markLocalServerUnavailable();
+                    return;
+                }
+                data = await resp.json();
+            }
             if (!data || Object.keys(data).length === 0) return;
 
             let needReload = false;

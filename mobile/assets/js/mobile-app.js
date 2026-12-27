@@ -13,6 +13,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     const CURRENT_APP_VERSION = '1.14.3';
     const CURRENT_OTA_BUILD = 2026122405;
 
+    function isAndroidNativeApp() {
+        return typeof window.AndroidBridge !== 'undefined' &&
+            typeof window.AndroidBridge.downloadTrack === 'function';
+    }
+    document.documentElement.classList.toggle('is-mobile-web', !isAndroidNativeApp());
+
+    let _lastMobileThemeSig = '';
+    let lastMobileCurSec = -1;
+    let lastMobileDurSec = -1;
+    function setMobileMiniProgress(pct) {
+        if (!dom || !dom.miniProgressFill) return;
+        const ratio = Math.max(0, Math.min(1, (Number(pct) || 0) / 100));
+        dom.miniProgressFill.style.transform = `scaleX(${ratio})`;
+    }
+
     let lastFastInteractionTime = 0;
     let lastFastInteractionX = 0;
     let lastFastInteractionY = 0;
@@ -667,6 +682,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         const root = document.documentElement;
         const isLight = root.getAttribute('data-theme') === 'light';
+        const sig = `${isLight}|${hex}`;
+        if (_lastMobileThemeSig === sig) return;
+        _lastMobileThemeSig = sig;
         const glow = hexToRgba(hex, 0.38);
         root.style.setProperty('--theme-color', hex);
         root.style.setProperty('--theme-glow', glow);
@@ -689,6 +707,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const theme = MEMBER_BUTTON_COLORS[resolvedKey] || MEMBER_BUTTON_COLORS.all;
         const root = document.documentElement;
         const isLight = root.getAttribute('data-theme') === 'light';
+        const sig = `${isLight}|${theme.color}|${theme.glow}`;
+        if (_lastMobileThemeSig === sig) return;
+        _lastMobileThemeSig = sig;
         root.style.setProperty('--theme-color', theme.color);
         root.style.setProperty('--theme-glow', theme.glow);
         root.style.setProperty('--theme-ink', getContrastInk(theme.color));
@@ -1838,21 +1859,35 @@ document.addEventListener('DOMContentLoaded', async () => {
             : (localStorage.getItem('stellplay_theme') || 'dark');
         applyMobileTheme(savedTheme);
 
-        await refreshOfflineCacheState();
+        if (isAndroidNativeApp()) {
+            await refreshOfflineCacheState();
+        }
         initMemberButtons();
         syncSabiUI();
         renderHomeTracks();
-        renderOfflineTracks();
+        if (isAndroidNativeApp()) {
+            renderOfflineTracks();
+        }
         renderPlaylists();
         updateQueueBadge();
         initPcServerSettings();
         bindEvents();
         updateNetworkStatus();
-        updateSettingsCacheInfo();
+        if (isAndroidNativeApp()) {
+            updateSettingsCacheInfo();
+        }
+        syncCrossfadeSettingsUI();
 
-        // PWA 서비스 워커 등록
+        // PWA 서비스 워커 등록 (Android WebView 및 localhost 개발 환경 제외)
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+            const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+            if (window.AndroidBridge || isLocalDev) {
+                navigator.serviceWorker.getRegistrations().then((regs) => {
+                    regs.forEach((r) => r.unregister());
+                }).catch(() => {});
+            } else {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
         }
 
         // 유튜브뮤직 방식: 이전 재생 이력이 있으면 마지막 재생 곡 및 대기열/셔플 상태 복원 후 자동 재생
@@ -2030,6 +2065,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function refreshOfflineCacheState() {
+        if (!isAndroidNativeApp()) return;
         try {
             if (window.AndroidBridge && typeof window.AndroidBridge.getOfflineSongIdsJson === 'function') {
                 try {
@@ -3091,9 +3127,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isPlaying = player.currentSong && player.currentSong.id === song.id;
         if (isPlaying) row.classList.add('playing');
 
-        const isDownloaded = state.offlineSongIds.has(song.id) || (song.youtubeId && state.offlineSongIds.has(song.youtubeId));
-        const isDownloading = state.downloadingIds.has(song.id);
-        const isCached = !isDownloaded && (
+        const nativeOfflineEnabled = isAndroidNativeApp();
+        const isDownloaded = nativeOfflineEnabled && (state.offlineSongIds.has(song.id) || (song.youtubeId && state.offlineSongIds.has(song.youtubeId)));
+        const isDownloading = nativeOfflineEnabled && state.downloadingIds.has(song.id);
+        const isCached = nativeOfflineEnabled && !isDownloaded && (
             (state.cachedSongIds && (state.cachedSongIds.has(song.youtubeId) || state.cachedSongIds.has(song.id)))
         );
 
@@ -3848,17 +3885,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }, { rootMargin: '420px 0px' });
             mHomeObserver.observe(sentinel);
-        }
-
-        if (!mHomeScrollBound) {
+        } else if (!mHomeScrollBound) {
             mHomeScrollBound = true;
+            let mScrollRafPending = false;
             const checkNearBottom = () => {
-                if (state.activeView !== 'view-home' || mHomeRenderedCount >= (state.currentHomeSongs || []).length) return;
-                const s = document.getElementById('m-home-tracks-sentinel');
-                if (!s) return;
-                if (s.getBoundingClientRect().top <= window.innerHeight + 420) {
-                    appendNextMobileHomePage();
-                }
+                if (mScrollRafPending) return;
+                mScrollRafPending = true;
+                requestAnimationFrame(() => {
+                    mScrollRafPending = false;
+                    if (state.activeView !== 'view-home' || mHomeRenderedCount >= (state.currentHomeSongs || []).length) return;
+                    const s = document.getElementById('m-home-tracks-sentinel');
+                    if (!s) return;
+                    if (s.getBoundingClientRect().top <= window.innerHeight + 420) {
+                        appendNextMobileHomePage();
+                    }
+                });
             };
             window.addEventListener('scroll', checkNearBottom, { passive: true });
             const homeViewEl = document.getElementById('view-home');
@@ -3908,6 +3949,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function renderOfflineTracks() {
+        if (!isAndroidNativeApp()) return;
         if (!dom.trackListOffline) return;
         const records = await window.OfflineDB.getAllTracks();
         const allCatalog = window.getAllSongs ? window.getAllSongs() : [];
@@ -5013,6 +5055,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function deleteSelectedOfflineTracks() {
+        if (!isAndroidNativeApp()) return;
         if (state.offlineSelectedSongIds.size === 0) {
             showToast('삭제할 곡을 선택해주세요.');
             return;
@@ -6514,20 +6557,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         try {
             const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim().replace(/\/+$/, '');
             const customChannelsPayload = collectCustomChannelsPayload();
-            const isLocalOrigin = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                await window.StorageManager.probeLocalServer();
+            }
+            const isLocalApi = !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
             const endpoints = [];
             if (pcServer) {
                 endpoints.push({ url: `${pcServer}/api/sync-new-songs`, post: customChannelsPayload.length > 0 });
             }
-            if (isLocalOrigin) {
+            if (isLocalApi) {
                 endpoints.push({ url: '/api/sync-new-songs', post: customChannelsPayload.length > 0 });
             }
             endpoints.push({ url: `./songs-latest.json?t=${Date.now()}`, post: false });
             endpoints.push({ url: `../songs-latest.json?t=${Date.now()}`, post: false });
             endpoints.push({ url: `songs-latest.json?t=${Date.now()}`, post: false });
-            if (!isLocalOrigin) {
-                endpoints.push({ url: '/api/sync-new-songs', post: false });
-            }
 
             let data = null;
             for (const ep of endpoints) {
@@ -6657,7 +6700,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function syncSheetDownloadButtonState(song, progressPercent = null) {
-        if (!dom.sheetDownloadBtn || !song || !player.currentSong || player.currentSong.id !== song.id) return;
+        if (!isAndroidNativeApp() || !dom.sheetDownloadBtn || !song || !player.currentSong || player.currentSong.id !== song.id) return;
         const isDownloading = state.downloadingIds.has(song.id);
         if (isDownloading) {
             dom.sheetDownloadBtn.classList.remove('active');
@@ -6674,6 +6717,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function handleDownloadToggle(song) {
+        if (!isAndroidNativeApp()) return;
         if (!song || !song.id) return;
         if (state.downloadingIds.has(song.id)) {
             showToast('이미 다운로드가 진행 중입니다.');
@@ -6725,6 +6769,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function downloadSongsBatch(songs) {
+        if (!isAndroidNativeApp()) return;
         if (!songs || songs.length === 0) {
             showToast('다운로드할 곡이 없습니다.');
             return;
@@ -6918,7 +6963,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ===================================================================
     // 10-1. 설정 뷰: 오디오 캐시 & 크로스페이드 & 데이터 절약 상태 갱신 함수
     // ===================================================================
+    function syncCrossfadeSettingsUI() {
+        const isCfEnabled = player && player.isCrossfadeEnabled ? player.isCrossfadeEnabled() : true;
+        const curCrossfade = Math.max(3, Math.min(15, (player && player.getCrossfade ? player.getCrossfade() : 5) || 5));
+
+        if (dom.crossfadeToggle) dom.crossfadeToggle.checked = isCfEnabled;
+        if (dom.crossfadeSliderWrap) {
+            dom.crossfadeSliderWrap.style.opacity = isCfEnabled ? '1' : '0.35';
+            dom.crossfadeSliderWrap.style.pointerEvents = isCfEnabled ? 'auto' : 'none';
+        }
+        if (dom.crossfadeBadge) {
+            if (isCfEnabled) {
+                dom.crossfadeBadge.textContent = `${curCrossfade}초`;
+                dom.crossfadeBadge.style.color = 'var(--color-green)';
+                dom.crossfadeBadge.style.background = 'rgba(16,185,129,0.15)';
+            } else {
+                dom.crossfadeBadge.textContent = '꺼짐';
+                dom.crossfadeBadge.style.color = 'var(--text-muted)';
+                dom.crossfadeBadge.style.background = 'rgba(255,255,255,0.08)';
+            }
+        }
+        if (dom.crossfadeSlider) {
+            dom.crossfadeSlider.value = curCrossfade;
+            dom.crossfadeSlider.disabled = !isCfEnabled;
+        }
+    }
+
     function updateSettingsCacheInfo() {
+        syncCrossfadeSettingsUI();
+        if (!isAndroidNativeApp()) return;
         if (dom.cacheSizeBadge) {
             const bytes = (player && typeof player.getAudioCacheSize === 'function') ? player.getAudioCacheSize() : 0;
             const mb = (bytes / (1024 * 1024)).toFixed(1);
@@ -6952,37 +7025,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 btn.style.border = isActive ? 'none' : '1px solid var(--border-glass)';
                 btn.style.fontWeight = isActive ? '700' : '600';
             });
-        }
-
-        // 크로스페이드 상태 표시
-        const isCfEnabled = player.isCrossfadeEnabled ? player.isCrossfadeEnabled() : true;
-        const curCrossfade = Math.max(3, Math.min(15, player.getCrossfade() || 5));
-
-        if (dom.crossfadeToggle) dom.crossfadeToggle.checked = isCfEnabled;
-        if (dom.crossfadeToggleSwitch) {
-            dom.crossfadeToggleSwitch.style.backgroundColor = isCfEnabled ? 'var(--theme-color)' : 'rgba(255,255,255,0.15)';
-        }
-        if (dom.crossfadeToggleKnob) {
-            dom.crossfadeToggleKnob.style.transform = isCfEnabled ? 'translateX(20px)' : 'translateX(0px)';
-        }
-        if (dom.crossfadeSliderWrap) {
-            dom.crossfadeSliderWrap.style.opacity = isCfEnabled ? '1' : '0.35';
-            dom.crossfadeSliderWrap.style.pointerEvents = isCfEnabled ? 'auto' : 'none';
-        }
-        if (dom.crossfadeBadge) {
-            if (isCfEnabled) {
-                dom.crossfadeBadge.textContent = `${curCrossfade}초`;
-                dom.crossfadeBadge.style.color = 'var(--color-green)';
-                dom.crossfadeBadge.style.background = 'rgba(16,185,129,0.15)';
-            } else {
-                dom.crossfadeBadge.textContent = '꺼짐';
-                dom.crossfadeBadge.style.color = 'var(--text-muted)';
-                dom.crossfadeBadge.style.background = 'rgba(255,255,255,0.08)';
-            }
-        }
-        if (dom.crossfadeSlider) {
-            dom.crossfadeSlider.value = curCrossfade;
-            dom.crossfadeSlider.disabled = !isCfEnabled;
         }
     }
 
@@ -7074,7 +7116,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         dom.tabBtns.forEach(btn => {
             let lastTabTouchTime = 0;
             function activateTab() {
-                const targetViewId = btn.dataset.view;
+                let targetViewId = btn.dataset.view;
+                if (targetViewId === 'view-offline' && !isAndroidNativeApp()) {
+                    targetViewId = 'view-home';
+                }
                 // 이미 홈 탭인 상태에서 홈 탭을 다시 누르면 열려 있던 검색창 자동 닫기 및 초기화
                 if (state.activeView === targetViewId) {
                     if (targetViewId === 'view-home' && state.isSearchOpen && typeof window.__toggleHomeSearchDrawer === 'function') {
@@ -7084,7 +7129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
                 state.activeView = targetViewId;
 
-                dom.tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+                dom.tabBtns.forEach(b => b.classList.toggle('active', b.dataset.view === targetViewId));
                 dom.viewSections.forEach(sec => sec.classList.toggle('active', sec.id === targetViewId));
 
                 // 홈으로 돌아오거나 다른 탭으로 이동 시 열려 있던 검색창 정리
@@ -7095,7 +7140,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 if (targetViewId === 'view-offline') {
-                    refreshOfflineCacheState().then(() => renderOfflineTracks());
+                    if (isAndroidNativeApp()) {
+                        refreshOfflineCacheState().then(() => renderOfflineTracks());
+                    }
                 }
                 else if (targetViewId === 'view-playlists') {
                     if (!state.playlistsRendered || state.playlistsDirty) {
@@ -7112,8 +7159,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 }
                 else if (targetViewId === 'view-settings') {
-                    refreshOfflineCacheState();
-                    updateSettingsCacheInfo();
+                    if (isAndroidNativeApp()) {
+                        refreshOfflineCacheState();
+                        updateSettingsCacheInfo();
+                    }
+                    syncCrossfadeSettingsUI();
+                    const ytHostChk = document.getElementById('m-yt-standard-host-toggle');
+                    if (ytHostChk && window.StorageManager && typeof window.StorageManager.getSettings === 'function') {
+                        try {
+                            const s = window.StorageManager.getSettings();
+                            ytHostChk.checked = !!(s && s.ytStandardHost);
+                        } catch (_) {}
+                    }
                 }
             }
 
@@ -7968,6 +8025,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         if (dom.btnMultiselectDownload) {
             dom.btnMultiselectDownload.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 if (state.selectedSongIds.size === 0) {
                     showToast('다운로드할 곡을 선택해주세요.');
                     return;
@@ -7989,6 +8047,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         if (dom.btnOfflineDeleteSelectAll) {
             dom.btnOfflineDeleteSelectAll.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 let offlineSongs = state.currentOfflineSongs || [];
                 if (offlineSongs.length === 0) {
                     const records = await window.OfflineDB.getAllTracks();
@@ -8154,6 +8213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         if (dom.btnPlaylistSelectDownload) {
             dom.btnPlaylistSelectDownload.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 if (state.playlistSelectedSongIds.size === 0) {
                     showToast('다운로드할 곡을 선택해주세요.');
                     return;
@@ -8372,7 +8432,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (isEnabled && typeof player.setCrossfade === 'function') {
                     player.setCrossfade(curSec);
                 }
-                updateSettingsCacheInfo();
+                syncCrossfadeSettingsUI();
+                if (isAndroidNativeApp()) {
+                    updateSettingsCacheInfo();
+                }
                 showToast(isEnabled ? `곡 전환 크로스페이드가 켜졌습니다 (${curSec}초).` : '곡 전환 크로스페이드가 꺼졌습니다.');
             });
         }
@@ -8661,7 +8724,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             if (player && typeof player.switchViewMode === 'function') {
-                player.switchViewMode(mode);
+                try {
+                    player.switchViewMode(mode);
+                } catch (err) {
+                    console.warn('[MobileApp] switchViewMode error:', err);
+                }
             }
 
             if (mode === 'video') {
@@ -9496,6 +9563,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         if (dom.btnRandomPlayOffline) {
             dom.btnRandomPlayOffline.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 let songs = state.currentOfflineSongs || [];
                 if (songs.length === 0 && window.OfflineDB) {
                     const records = await window.OfflineDB.getAllTracks();
@@ -9575,6 +9643,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             dom.actDownload.addEventListener('click', async () => {
                 const song = state.selectedActionSong;
                 closeTrackActions();
+                if (!isAndroidNativeApp()) return;
                 if (song) await handleDownloadToggle(song);
             });
         }
@@ -9725,13 +9794,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                         vid = vid.split('youtu.be/')[1].split('?')[0];
                     }
 
-                    // 1. 서버 API 조회 시도
-                    try {
-                        const resp = await fetch(`/api/info?url=${encodeURIComponent(url)}`);
-                        if (resp.ok) {
-                            data = await resp.json();
-                        }
-                    } catch (_) {}
+                    // 1. 서버 API 조회 시도 (확인된 로컬 서버 또는 지정된 PC 서버가 있을 때만)
+                    const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim().replace(/\/+$/, '');
+                    if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                        await window.StorageManager.probeLocalServer();
+                    }
+                    const isLocalApi = !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
+                    const infoBase = isLocalApi ? '' : pcServer;
+                    if (isLocalApi || pcServer) {
+                        try {
+                            const resp = await fetch(`${infoBase}/api/info?url=${encodeURIComponent(url)}`);
+                            if (resp.ok) {
+                                data = await resp.json();
+                            }
+                        } catch (_) {}
+                    }
 
                     // 2. 서버 없을 때 YouTube oEmbed 폴백
                     if (!data || !data.title) {
@@ -10167,6 +10244,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 시트 다운로드 버튼 클릭
         if (dom.sheetDownloadBtn) {
             dom.sheetDownloadBtn.addEventListener('click', () => {
+                if (!isAndroidNativeApp()) return;
                 if (player.currentSong) {
                     handleDownloadToggle(player.currentSong);
                 }
@@ -10243,7 +10321,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const onSeekInput = (e) => {
             isDraggingSeekSlider = true;
             const pct = parseFloat(e.target.value) || 0;
-            dom.miniProgressFill.style.width = `${pct}%`;
+            setMobileMiniProgress(pct);
             const dur = player.getDuration ? player.getDuration() : (player.currentSong?.duration || 0);
             if (dur > 0) {
                 const targetSec = (pct / 100) * dur;
@@ -10307,6 +10385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 오프라인 전곡 재생 버튼
         if (dom.btnOfflinePlayAll) {
             dom.btnOfflinePlayAll.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 let songs = (state.currentOfflineSongs && state.currentOfflineSongs.length > 0)
                     ? state.currentOfflineSongs
                     : [];
@@ -10327,6 +10406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 오프라인 전체 삭제 버튼
         if (dom.btnOfflineClearAll) {
             dom.btnOfflineClearAll.addEventListener('click', async () => {
+                if (!isAndroidNativeApp()) return;
                 showAppConfirmModal({
                     title: '오프라인 전체 삭제',
                     message: '저장된 모든 오프라인 음원을 삭제하시겠습니까?',
@@ -10345,6 +10425,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 스트리밍 음원 캐시 비우기 버튼 (설정 뷰)
         if (dom.btnClearCacheSettings) {
             dom.btnClearCacheSettings.addEventListener('click', () => {
+                if (!isAndroidNativeApp()) return;
                 showAppConfirmModal({
                     title: '스트리밍 캐시 비우기',
                     message: '임시 저장된 스트리밍 음원 캐시를 모두 삭제하시겠습니까?\n(영구 저장된 오프라인 다운로드 보관함 곡은 안전하게 유지됩니다)',
@@ -10387,8 +10468,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const dur = (song && song.duration) || 0;
             const pct = dur > 0 ? (startSec / dur) * 100 : 0;
 
+            lastMobileCurSec = -1;
+            lastMobileDurSec = -1;
             if (dom.sheetSeekSlider) dom.sheetSeekSlider.value = pct;
-            if (dom.miniProgressFill) dom.miniProgressFill.style.width = `${pct}%`;
+            setMobileMiniProgress(pct);
             if (dom.sheetCurrentTime) dom.sheetCurrentTime.textContent = formatTime(startSec);
             if (dom.sheetTotalDuration && dur > 0) {
                 dom.sheetTotalDuration.textContent = formatTime(dur);
@@ -10434,13 +10517,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         window.addEventListener('mobileplayer:timeUpdate', (e) => {
+            if (document.hidden) return;
             const { currentTime, duration, progress } = e.detail;
             if (!isDraggingSeekSlider) {
-                dom.miniProgressFill.style.width = `${progress}%`;
-                dom.sheetSeekSlider.value = progress;
-                dom.sheetCurrentTime.textContent = formatTime(currentTime);
+                setMobileMiniProgress(progress);
+                if (dom.sheetSeekSlider) dom.sheetSeekSlider.value = progress;
+                const curSec = Math.floor(currentTime || 0);
+                if (curSec !== lastMobileCurSec && dom.sheetCurrentTime) {
+                    lastMobileCurSec = curSec;
+                    dom.sheetCurrentTime.textContent = formatTime(curSec);
+                }
             }
-            dom.sheetTotalDuration.textContent = formatTime(duration);
+            const durSec = Math.floor(duration || 0);
+            if (durSec !== lastMobileDurSec && dom.sheetTotalDuration) {
+                lastMobileDurSec = durSec;
+                dom.sheetTotalDuration.textContent = formatTime(durSec);
+            }
 
             // 사비 에디터 실시간 미리듣기 루프 & 플레이헤드
             if (sabiEditorState.isPreviewing && sabiEditorState.song) {

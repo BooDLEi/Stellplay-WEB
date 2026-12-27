@@ -24,9 +24,18 @@ class MobilePlayer {
         this.nativeDuration = 0;
         this.nativeCurrentTime = 0;
 
-        // 독립형 유튜브 엔진 (외부 인터넷 환경 지원)
-        this.ytPlayer = null;
-        this.isYtReady = false;
+        // 독립형 유튜브 듀얼 덱 엔진 (모바일 웹 실제 2곡 겹침 크로스페이드 지원)
+        this.ytDeckA = null;
+        this.ytDeckB = null;
+        this.isDeckAReady = false;
+        this.isDeckBReady = false;
+        this.activeDeckId = 'A'; // 'A' | 'B'
+        this._ytApiReady = false;
+        this._deckBInitializing = false;
+        this._deckBUnlocked = false;
+        this._ytHost = 'https://www.youtube-nocookie.com';
+        this._getYtPlayerVars = null;
+        this._hasLoadedLocalAudio = false;
         this.activeEngine = 'audio'; // 'audio' | 'youtube'
         this.ytUpdateTimer = null;
         this.isStandalone = !!window.AndroidBridge ||
@@ -44,12 +53,33 @@ class MobilePlayer {
         this._lastSyncedQueueSig = null;
         this._hasStartedPlayback = false;
         this._nativeFallbackActive = false;
-        this.isNativeApp = !!window.AndroidBridge;
 
         this.isUserPaused = false;
         this.isAdPlaying = false;
         this.isAdShieldActive = false;
         this.audioCtx = null;
+
+        // 모바일 웹 전용 듀얼 덱 / 소프트 크로스페이드 상태 (Android APK 네이티브 재생에는 미사용)
+        this.isCrossfading = false;
+        this._crossfadeWaitTimer = null;
+        this._crossfadeTimer = null;
+        this._crossfadeTriggeredKey = null;
+        this._crossfadeSkipLogKey = null;
+        this._watchdogTimer = null;
+        this._volBlockLogged = false;
+        this._softFadeTimer = null;
+        this._softFadePhase = null; // null | 'out' | 'in'
+        this._softFadeTriggeredKey = null;
+        this._pendingFadeInSec = 0;
+        this.crossfadeEnabled = true;
+        this.crossfadeSec = 5;
+        this._loadCrossfadeState();
+        console.info('[MobileCrossfade] state:', {
+            enabled: this.crossfadeEnabled,
+            sec: this.crossfadeSec,
+            isNativeApp: this.isNativeApp,
+            activeEngine: this.activeEngine
+        });
 
         if (this.isNativeApp) {
             // Android APK 환경에서는 네이티브 MediaPlaybackService가 MediaSession 및 AudioFocus를 단독 관리하므로
@@ -315,8 +345,8 @@ class MobilePlayer {
         });
 
         this.audio.addEventListener('error', (e) => {
-            // 이미 유튜브 엔진으로 재생 중이거나 오디오 소스가 비어있으면 에러 무시
-            if (this.activeEngine === 'youtube' || !this.audio.src) {
+            // 이미 유튜브 엔진으로 재생 중이거나 실제 로드된 로컬 오디오가 없으면 에러 무시
+            if (this.activeEngine === 'youtube' || !this._hasLoadedLocalAudio) {
                 return;
             }
 
@@ -343,158 +373,54 @@ class MobilePlayer {
         }
 
         const setupYT = () => {
+            if (this._ytApiReady) return;
             if (window.YT && window.YT.Player) {
                 const container = document.getElementById('m-youtube-hidden-player');
                 if (!container) return;
+                this._ytApiReady = true;
                 try {
-                    let appOrigin = (window.location.origin && window.location.origin.startsWith('http')) 
-                        ? window.location.origin 
+                    const appOrigin = (window.location.origin && window.location.origin.startsWith('http'))
+                        ? window.location.origin
                         : undefined;
                     let isYtStd = false;
                     try {
                         const s = window.StorageManager?.getSettings?.();
                         if (s && s.ytStandardHost) isYtStd = true;
                     } catch (_) {}
-                    const ytHost = isYtStd ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
-
-                    const pVars = {
-                        autoplay: 0,
-                        controls: 1,
-                        modestbranding: 1,
-                        disablekb: 1,
-                        fs: 0,
-                        rel: 0,
-                        playsinline: 1,
-                        enablejsapi: 1,
-                        iv_load_policy: 3
+                    this._ytHost = isYtStd ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
+                    this._getYtPlayerVars = () => {
+                        const pVars = {
+                            autoplay: 0,
+                            controls: 1,
+                            modestbranding: 1,
+                            disablekb: 1,
+                            fs: 0,
+                            rel: 0,
+                            playsinline: 1,
+                            enablejsapi: 1,
+                            iv_load_policy: 3
+                        };
+                        if (appOrigin && !['localhost', '127.0.0.1', 'appassets.androidplatform.net'].includes(window.location.hostname) && window.location.protocol !== 'file:') {
+                            pVars.origin = appOrigin;
+                            pVars.widget_referrer = window.location.href;
+                        }
+                        return pVars;
                     };
-                    if (appOrigin && !['localhost', '127.0.0.1', 'appassets.androidplatform.net'].includes(window.location.hostname) && window.location.protocol !== 'file:') {
-                        pVars.origin = appOrigin;
-                        pVars.widget_referrer = window.location.href;
-                    }
 
-                    this.ytPlayer = new window.YT.Player('m-youtube-hidden-player', {
+                    this.ytDeckA = new window.YT.Player('m-youtube-hidden-player', {
                         height: '100%',
                         width: '100%',
-                        host: ytHost,
-                        playerVars: pVars,
+                        host: this._ytHost,
+                        playerVars: this._getYtPlayerVars(),
                         events: {
-                            onError: (event) => {
-                                console.warn('[MobilePlayer] YouTube Player error event code:', event.data);
-                                if (event.data === 150 || event.data === 101 || event.data === 153) {
-                                    window.dispatchEvent(new CustomEvent('mobileplayer:error', {
-                                        detail: { message: `"${this.currentSong?.title}"은(는) 유튜브 임베드 정책으로 인해 재생이 제한되었습니다. Wi-Fi로 PC 서버를 연동하거나 오프라인 저장을 이용해주세요.` }
-                                    }));
-                                    setTimeout(() => {
-                                        if (this.queue.length > 1) {
-                                            this.playNext();
-                                        }
-                                    }, 1500);
-                                }
-                            },
-                            onReady: () => {
-                                console.log('[MobilePlayer] YouTube Iframe API ready!');
-                                this.isYtReady = true;
-                                this._applyIframePolicies();
-                                if (this._pendingYtSong) {
-                                    const pSong = this._pendingYtSong;
-                                    const pStart = this._pendingYtStartTime || 0;
-                                    this._pendingYtSong = null;
-                                    this._pendingYtStartTime = 0;
-                                    this._playWithYouTubeEngine(pSong, pStart);
-                                }
-                            },
-                            onStateChange: (event) => {
-                                if (this.activeEngine !== 'youtube') return;
-                                if (event.data === window.YT.PlayerState.PLAYING) {
-                                    this.isPlaying = true;
-                                    this.isUserPaused = false;
-                                    this._requestWakeLock();
-                                    try { this.silentAudio.play().catch(() => {}); } catch (e) {}
-                                    this._updateMediaSessionState();
-                                    this._startYtTimer();
-                                    window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: true } }));
-
-                                    if (this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
-                                        try { this.ytPlayer.setPlaybackQuality(this._getTargetVideoQuality()); } catch (e) {}
-                                    }
-
-                                    if (this.isAdShieldActive) {
-                                        try {
-                                            const vData = typeof this.ytPlayer.getVideoData === 'function' ? this.ytPlayer.getVideoData() : null;
-                                            const dur = typeof this.ytPlayer.getDuration === 'function' ? this.ytPlayer.getDuration() : 0;
-                                            const isCurrentVideo = vData && vData.video_id === this.currentSong?.youtubeId;
-                                            const isAdDuration = (dur > 0 && dur <= 35 && this.currentSong?.duration > 60);
-                                            if (isCurrentVideo && !isAdDuration) {
-                                                this._handleAdFinished();
-                                            }
-                                        } catch (e) {}
-                                    }
-                                } else if (event.data === window.YT.PlayerState.PAUSED) {
-                                    // 화면 잠금 또는 백그라운드 전환으로 인해 브라우저에 의해 일시정지되거나 사용자가 일시정지한 경우
-                                    if (document.hidden && !this.isUserPaused) {
-                                        if (window.AndroidBridge && this.activeEngine === 'youtube' && this.playerViewMode === 'video' && !this._nativeFallbackActive) {
-                                            const curSec = Math.floor(this.getCurrentTime() || 0);
-                                            this._handoverFromVideoToNative = true;
-                                            if (typeof window.AndroidBridge.setVideoModeNative === 'function') {
-                                                try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
-                                            }
-                                            if (typeof window.AndroidBridge.playIndexWithSeekNative === 'function') {
-                                                try { window.AndroidBridge.playIndexWithSeekNative(this.queueIndex, curSec); } catch (e) {}
-                                            }
-                                            return;
-                                        }
-                                        if (window.AndroidBridge && this._nativeFallbackActive) {
-                                            this._nativeFallbackActive = false;
-                                            this.isPlaying = false;
-                                            this._releaseWakeLock();
-                                            try { this.silentAudio.pause(); } catch (e) {}
-                                            this._updateMediaSessionState();
-                                            this._stopYtTimer();
-                                            if (typeof window.AndroidBridge.updatePlaybackState === 'function') {
-                                                try {
-                                                    const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
-                                                    window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
-                                                } catch (e) {}
-                                            }
-                                            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
-                                            return;
-                                        }
-                                        try { this.silentAudio.play().catch(() => {}); } catch (e) {}
-                                        setTimeout(() => {
-                                            if (this.isPlaying && !this.isUserPaused && this.ytPlayer && typeof this.ytPlayer.playVideo === 'function') {
-                                                try { this.ytPlayer.playVideo(); } catch (e) {}
-                                            }
-                                        }, 120);
-                                        return;
-                                    }
-                                    this.isPlaying = false;
-                                    this._releaseWakeLock();
-                                    try { this.silentAudio.pause(); } catch (e) {}
-                                    this._updateMediaSessionState();
-                                    this._stopYtTimer();
-                                    if (window.AndroidBridge && typeof window.AndroidBridge.updatePlaybackState === 'function') {
-                                        try {
-                                            const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
-                                            window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
-                                        } catch (e) {}
-                                    }
-                                    window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
-                                } else if (event.data === window.YT.PlayerState.ENDED) {
-                                    this._releaseWakeLock();
-                                    this._stopYtTimer();
-                                    if (this.repeatMode === 'one') {
-                                        const sStart = this.sabiMode && this.currentSong?.sabi ? this.currentSong.sabi.start : 0;
-                                        this.ytPlayer.seekTo(sStart, true);
-                                        this.ytPlayer.playVideo();
-                                    } else {
-                                        this.playNext();
-                                    }
-                                }
-                            }
+                            onError: (event) => this._onDeckError('A', event),
+                            onReady: (event) => this._onDeckReady('A', event),
+                            onStateChange: (event) => this._onDeckStateChange('A', event)
                         }
                     });
-                } catch (e) {}
+                } catch (e) {
+                    this._ytApiReady = false;
+                }
             }
         };
 
@@ -509,10 +435,274 @@ class MobilePlayer {
         }
     }
 
+    get activeDeck() {
+        return this.activeDeckId === 'A' ? this.ytDeckA : this.ytDeckB;
+    }
+
+    get standbyDeck() {
+        return this.activeDeckId === 'A' ? this.ytDeckB : this.ytDeckA;
+    }
+
+    get ytPlayer() {
+        return this.activeDeck;
+    }
+
+    set ytPlayer(val) {
+        if (this.activeDeckId === 'A') this.ytDeckA = val;
+        else this.ytDeckB = val;
+    }
+
+    get isYtReady() {
+        return this.activeDeckId === 'A' ? this.isDeckAReady : this.isDeckBReady;
+    }
+
+    set isYtReady(val) {
+        if (this.activeDeckId === 'A') this.isDeckAReady = !!val;
+        else this.isDeckBReady = !!val;
+    }
+
+    _clearLocalAudio() {
+        this._hasLoadedLocalAudio = false;
+        try { this.audio.pause(); } catch (_) {}
+        try {
+            this.audio.removeAttribute('src');
+            this.audio.load();
+        } catch (_) {}
+    }
+
+    _syncDeckVisuals() {
+        const elA = document.getElementById('m-youtube-hidden-player');
+        const elB = document.getElementById('m-youtube-hidden-player-b');
+        const activeEl = this.activeDeckId === 'A' ? elA : elB;
+        const standbyEl = this.activeDeckId === 'A' ? elB : elA;
+        if (activeEl) {
+            activeEl.classList.add('m-yt-deck-active');
+            activeEl.style.opacity = '1';
+            activeEl.style.pointerEvents = 'none';
+        }
+        if (standbyEl) {
+            standbyEl.classList.remove('m-yt-deck-active');
+            standbyEl.style.opacity = '0';
+            standbyEl.style.pointerEvents = 'none';
+        }
+    }
+
+    _ensureDeckBInitialized() {
+        if (this.isNativeApp) return;
+        if (!this.isCrossfadeEnabled() || !(this.getCrossfade() > 0)) return;
+        if (this.ytDeckB || this._deckBInitializing || !this._ytApiReady || !window.YT || !window.YT.Player) return;
+        const containerB = document.getElementById('m-youtube-hidden-player-b');
+        if (!containerB) return;
+        this._deckBInitializing = true;
+        try {
+            this.ytDeckB = new window.YT.Player('m-youtube-hidden-player-b', {
+                height: '100%',
+                width: '100%',
+                host: this._ytHost || 'https://www.youtube-nocookie.com',
+                playerVars: this._getYtPlayerVars ? this._getYtPlayerVars() : { autoplay: 0, controls: 1, enablejsapi: 1, playsinline: 1 },
+                events: {
+                    onError: (event) => this._onDeckError('B', event),
+                    onReady: (event) => this._onDeckReady('B', event),
+                    onStateChange: (event) => this._onDeckStateChange('B', event)
+                }
+            });
+        } catch (e) {
+            this._deckBInitializing = false;
+            console.warn('[MobileCrossfade] Lazy ytDeckB init failed:', e);
+        }
+    }
+
+    _unlockDeckBOnGesture() {
+        if (this.isNativeApp || this._deckBUnlocked || this.isCrossfading) return;
+        if (!this.ytDeckB || !this.isDeckBReady) return;
+        try {
+            if (typeof this.ytDeckB.unMute === 'function') this.ytDeckB.unMute();
+            if (typeof this.ytDeckB.setVolume === 'function') this.ytDeckB.setVolume(0);
+            this._deckBUnlocked = true;
+            console.info('[MobileCrossfade] Deck B audio unlocked on user gesture');
+        } catch (_) {}
+    }
+
+    _onDeckReady(deckId, event) {
+        if (deckId === 'A') {
+            this.isDeckAReady = true;
+            console.log('[MobilePlayer] YouTube Deck A ready!');
+        } else {
+            this.isDeckBReady = true;
+            this._deckBInitializing = false;
+            console.info('[MobileCrossfade] Deck B ready');
+            try {
+                if (event && event.target && typeof event.target.setVolume === 'function') {
+                    event.target.setVolume(0);
+                }
+            } catch (_) {}
+        }
+        this._applyIframePolicies();
+        this._syncDeckVisuals();
+
+        if (deckId === this.activeDeckId) {
+            if (!this.isNativeApp && this.isCrossfadeEnabled() && this.getCrossfade() > 0) {
+                this._ensureDeckBInitialized();
+            }
+            if (this._pendingYtSong) {
+                const pSong = this._pendingYtSong;
+                const pStart = this._pendingYtStartTime || 0;
+                this._pendingYtSong = null;
+                this._pendingYtStartTime = 0;
+                this._playWithYouTubeEngine(pSong, pStart);
+            }
+        }
+    }
+
+    _onDeckError(deckId, event) {
+        if (this.isCrossfading && deckId !== this.activeDeckId) {
+            console.warn('[MobileCrossfade] Standby deck error, falling back:', event?.data);
+            this._cancelDualCrossfade(true);
+            return;
+        }
+        if (deckId !== this.activeDeckId) return;
+        console.warn('[MobilePlayer] YouTube Player error event code:', event?.data);
+        if (event && (event.data === 150 || event.data === 101 || event.data === 153)) {
+            window.dispatchEvent(new CustomEvent('mobileplayer:error', {
+                detail: { message: `"${this.currentSong?.title}"은(는) 유튜브 임베드 정책으로 인해 재생이 제한되었습니다. Wi-Fi로 PC 서버를 연동하거나 오프라인 저장을 이용해주세요.` }
+            }));
+            setTimeout(() => {
+                if (this.queue.length > 1) {
+                    this.playNext();
+                }
+            }, 1500);
+        }
+    }
+
+    _onDeckStateChange(deckId, event) {
+        if (deckId !== this.activeDeckId) return;
+        if (this.activeEngine !== 'youtube') return;
+        const activePlayer = this.activeDeck;
+        if (event.data === window.YT.PlayerState.PLAYING) {
+            this.isPlaying = true;
+            this.isUserPaused = false;
+            this._requestWakeLock();
+            try { this.silentAudio.play().catch(() => {}); } catch (e) {}
+            this._updateMediaSessionState();
+            this._startYtTimer();
+            if (!this.isNativeApp && this.isCrossfadeEnabled() && this.getCrossfade() > 0) {
+                this._ensureDeckBInitialized();
+            }
+            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: true } }));
+
+            if (activePlayer && typeof activePlayer.setPlaybackQuality === 'function') {
+                try { activePlayer.setPlaybackQuality(this._getTargetVideoQuality()); } catch (e) {}
+            }
+
+            if (!this.isNativeApp && this._pendingFadeInSec > 0 && !this.isAdShieldActive && !this.isCrossfading) {
+                const fadeInSec = this._pendingFadeInSec;
+                this._pendingFadeInSec = 0;
+                this._startSoftFadeIn(fadeInSec);
+            }
+
+            if (this.isAdShieldActive) {
+                try {
+                    const vData = typeof activePlayer.getVideoData === 'function' ? activePlayer.getVideoData() : null;
+                    const dur = typeof activePlayer.getDuration === 'function' ? activePlayer.getDuration() : 0;
+                    const isCurrentVideo = vData && vData.video_id === this.currentSong?.youtubeId;
+                    const isAdDuration = (dur > 0 && dur <= 35 && this.currentSong?.duration > 60);
+                    if (isCurrentVideo && !isAdDuration) {
+                        this._handleAdFinished();
+                    }
+                } catch (e) {}
+            }
+        } else if (event.data === window.YT.PlayerState.PAUSED) {
+            if (this.isCrossfading) return;
+            // 화면 잠금 또는 백그라운드 전환으로 인해 브라우저에 의해 일시정지되거나 사용자가 일시정지한 경우
+            if (document.hidden && !this.isUserPaused) {
+                if (window.AndroidBridge && this.activeEngine === 'youtube' && this.playerViewMode === 'video' && !this._nativeFallbackActive) {
+                    const curSec = Math.floor(this.getCurrentTime() || 0);
+                    this._handoverFromVideoToNative = true;
+                    if (typeof window.AndroidBridge.setVideoModeNative === 'function') {
+                        try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
+                    }
+                    if (typeof window.AndroidBridge.playIndexWithSeekNative === 'function') {
+                        try { window.AndroidBridge.playIndexWithSeekNative(this.queueIndex, curSec); } catch (e) {}
+                    }
+                    return;
+                }
+                if (window.AndroidBridge && this._nativeFallbackActive) {
+                    this._nativeFallbackActive = false;
+                    this.isPlaying = false;
+                    this._releaseWakeLock();
+                    try { this.silentAudio.pause(); } catch (e) {}
+                    this._updateMediaSessionState();
+                    this._stopYtTimer();
+                    if (typeof window.AndroidBridge.updatePlaybackState === 'function') {
+                        try {
+                            const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
+                            window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
+                        } catch (e) {}
+                    }
+                    window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
+                    return;
+                }
+                try { this.silentAudio.play().catch(() => {}); } catch (e) {}
+                setTimeout(() => {
+                    if (this.isPlaying && !this.isUserPaused && this.activeDeck && typeof this.activeDeck.playVideo === 'function') {
+                        try { this.activeDeck.playVideo(); } catch (e) {}
+                    }
+                }, 120);
+                return;
+            }
+            this.isPlaying = false;
+            this._cancelSoftCrossfade(true);
+            this._releaseWakeLock();
+            try { this.silentAudio.pause(); } catch (e) {}
+            this._updateMediaSessionState();
+            this._stopYtTimer();
+            if (window.AndroidBridge && typeof window.AndroidBridge.updatePlaybackState === 'function') {
+                try {
+                    const thumb = this.currentSong?.thumbUrl || `https://img.youtube.com/vi/${this.currentSong?.youtubeId}/hqdefault.jpg`;
+                    window.AndroidBridge.updatePlaybackState(this.currentSong?.title || 'StellPlay', this.currentSong?.artist || '스텔라이브', false, thumb);
+                } catch (e) {}
+            }
+            window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', { detail: { isPlaying: false } }));
+        } else if (event.data === window.YT.PlayerState.ENDED) {
+            if (this.isCrossfading) return;
+            this._releaseWakeLock();
+            this._stopYtTimer();
+            const preserveFadeIn = !this.isNativeApp && (this._softFadePhase === 'out' || this._pendingFadeInSec > 0);
+            if (preserveFadeIn) {
+                if (this._softFadeTimer) {
+                    clearInterval(this._softFadeTimer);
+                    this._softFadeTimer = null;
+                }
+                this._softFadePhase = null;
+                this._softFadeTriggeredKey = null;
+                console.info('[MobileCrossfade] ENDED during fade-out, preserving fade-in:', {
+                    pendingFadeInSec: this._pendingFadeInSec
+                });
+            }
+            if (this.repeatMode === 'one') {
+                if (preserveFadeIn && activePlayer && typeof activePlayer.setVolume === 'function') {
+                    try { activePlayer.setVolume(0); } catch (_) {}
+                }
+                const sStart = this.sabiMode && this.currentSong?.sabi ? this.currentSong.sabi.start : 0;
+                if (activePlayer) {
+                    activePlayer.seekTo(sStart, true);
+                    activePlayer.playVideo();
+                }
+            } else {
+                this.playNext(preserveFadeIn);
+            }
+        }
+    }
+
     // --- 제로 광고 스마트 쉴드 (Mobile Zero-Ad Smart Shield) ---
     _initAdShield() {
         window.addEventListener('message', (event) => {
-            if (this.activeEngine !== 'youtube' || !this.ytPlayer) return;
+            if (this.isCrossfading || this.activeEngine !== 'youtube' || !this.ytPlayer) return;
+            const standbyEl = this.activeDeckId === 'A'
+                ? document.getElementById('m-youtube-hidden-player-b')
+                : document.getElementById('m-youtube-hidden-player');
+            const standbyWin = standbyEl ? (standbyEl.contentWindow || standbyEl.querySelector('iframe')?.contentWindow) : null;
+            if (standbyWin && event.source === standbyWin) return;
             try {
                 let data = event.data;
                 if (typeof data === 'string') {
@@ -618,7 +808,7 @@ class MobilePlayer {
                     return;
                 }
 
-                if (attempts > 160) {
+                if (attempts > 18) {
                     // 광고 영상이 여전히 재생 중이면 광고 소리가 터져나오지 않도록 음소거 유지
                     if (!isAdVideo && !isAdDuration) {
                         clearInterval(this._adShieldPollTimer);
@@ -627,7 +817,7 @@ class MobilePlayer {
                     }
                 }
             } catch (e) {}
-        }, 100);
+        }, 400);
     }
 
     _handleAdFinished() {
@@ -728,10 +918,56 @@ class MobilePlayer {
                 const dur = this.ytPlayer.getDuration() || this.currentSong?.duration || 0;
                 const progress = dur > 0 ? (cur / dur) * 100 : 0;
 
-                if (this.sabiMode && this.currentSong && this.currentSong.sabi) {
-                    const sEnd = this.currentSong.sabi.end;
-                    if (cur >= sEnd) {
-                        this.playNext();
+                const customSabis = window.StorageManager && typeof window.StorageManager.getCustomSabis === 'function'
+                    ? window.StorageManager.getCustomSabis()
+                    : {};
+                const activeSabi = (this.currentSong && customSabis[this.currentSong.id]) || this.currentSong?.sabi || null;
+
+                // 모바일 웹 전용 듀얼 덱 크로스페이드 감시 (사비 강제 종료보다 먼저 판별 · Android 네이티브 제외)
+                if (!this.isNativeApp && this.activeEngine === 'youtube' && !this.isAdShieldActive && this.isCrossfadeEnabled() && !this.isCrossfading && this._softFadePhase !== 'out') {
+                    const canAdvance = (this.repeatMode === 'one') || (this.queue.length > 1 && !(this.repeatMode === 'off' && this.queueIndex >= this.queue.length - 1));
+                    if (canAdvance && this.currentSong) {
+                        let targetEnd = dur;
+                        let effectiveDur = dur;
+                        if (this.sabiMode && activeSabi) {
+                            const sStart = typeof activeSabi.start === 'number' ? activeSabi.start : 0;
+                            const sEnd = typeof activeSabi.end === 'number' ? activeSabi.end : dur;
+                            targetEnd = sEnd;
+                            effectiveDur = Math.max(0, sEnd - sStart);
+                        }
+                        const cfSec = this.getCrossfade();
+                        const effectiveFade = Math.min(cfSec, Math.max(1, Math.floor(effectiveDur / 2)));
+                        const preloadLead = 1.5;
+                        const trackKey = `${this.queueIndex}:${this.currentSong.id || ''}`;
+                        const timeLeft = targetEnd - cur;
+                        if (effectiveDur > 10 && timeLeft > 0 && timeLeft <= effectiveFade + preloadLead && this._crossfadeTriggeredKey !== trackKey && this._softFadeTriggeredKey !== trackKey) {
+                            if (this.ytDeckA && this.ytDeckB && this.isDeckAReady && this.isDeckBReady) {
+                                this._triggerDualCrossfade(effectiveFade, targetEnd, trackKey);
+                                return;
+                            }
+                            this._ensureDeckBInitialized();
+                            const fadeOutSec = Math.min(Math.max(1.5, cfSec * 0.55), Math.max(1, effectiveDur * 0.35));
+                            const fadeInSec = Math.min(Math.max(1.2, cfSec * 0.45), 4);
+                            if (timeLeft <= fadeOutSec) {
+                                if (this._crossfadeSkipLogKey !== trackKey) {
+                                    this._crossfadeSkipLogKey = trackKey;
+                                    console.info('[MobileCrossfade] Deck B not ready, falling back to soft crossfade', {
+                                        isDeckAReady: this.isDeckAReady,
+                                        isDeckBReady: this.isDeckBReady,
+                                        timeLeft: Number(timeLeft.toFixed(2))
+                                    });
+                                }
+                                this._startSoftFadeOut(fadeOutSec, fadeInSec, trackKey, timeLeft);
+                            }
+                        }
+                    }
+                }
+
+                if (this.sabiMode && this.currentSong && activeSabi && typeof activeSabi.end === 'number') {
+                    const sEnd = activeSabi.end;
+                    if (cur >= sEnd && !this.isCrossfading && this._softFadePhase !== 'out') {
+                        const preserveFadeIn = !this.isNativeApp && this._pendingFadeInSec > 0;
+                        this.playNext(preserveFadeIn);
                         return;
                     }
                 }
@@ -783,9 +1019,12 @@ class MobilePlayer {
     _applyIframePolicies() {
         try {
             const iframes = [
-                (typeof this.ytPlayer?.getIframe === 'function' ? this.ytPlayer.getIframe() : null),
+                (typeof this.ytDeckA?.getIframe === 'function' ? this.ytDeckA.getIframe() : null),
+                (typeof this.ytDeckB?.getIframe === 'function' ? this.ytDeckB.getIframe() : null),
                 document.querySelector('#m-youtube-hidden-player iframe'),
-                document.getElementById('m-youtube-hidden-player')
+                document.querySelector('#m-youtube-hidden-player-b iframe'),
+                document.getElementById('m-youtube-hidden-player'),
+                document.getElementById('m-youtube-hidden-player-b')
             ];
             const allowPolicy = [
                 'accelerometer *',
@@ -831,12 +1070,16 @@ class MobilePlayer {
         this.activeEngine = 'youtube';
         this.isPlaying = true;
         this.isUserPaused = false;
-        this.audio.pause();
-        this.audio.src = '';
+        this._clearLocalAudio();
         this.isOfflinePlayback = false;
+        if (!this.isNativeApp && this.isCrossfadeEnabled() && this.getCrossfade() > 0) {
+            this._ensureDeckBInitialized();
+        }
+        this._unlockDeckBOnGesture();
         if (this.isAdShieldActive) {
             this._handleAdFinished();
         }
+        this._syncDeckVisuals();
         this._updateMediaSessionMetadata();
         this._updateMediaSessionState();
 
@@ -850,6 +1093,13 @@ class MobilePlayer {
 
         if (this.ytPlayer && this.isYtReady && this.ytPlayer.loadVideoById) {
             try {
+                if (!this.isNativeApp && this._pendingFadeInSec > 0) {
+                    try {
+                        if (typeof this.ytPlayer.setVolume === 'function') this.ytPlayer.setVolume(0);
+                    } catch (_) {}
+                } else {
+                    this._cancelSoftCrossfade(true);
+                }
                 const quality = this._getTargetVideoQuality();
                 this.ytPlayer.loadVideoById({
                     videoId: song.youtubeId,
@@ -860,7 +1110,9 @@ class MobilePlayer {
                     try { this.ytPlayer.setPlaybackQuality(quality); } catch (e) {}
                 }
                 this.ytPlayer.playVideo();
+                this._startYtTimer();
                 this._requestWakeLock();
+                this._scheduleVolumeWatchdog();
                 try { this.silentAudio.play().catch(() => {}); } catch (e) {}
 
                 // 실제 광고가 감지될 때만 쉴드가 활성화되도록 100ms 감시 가동
@@ -1156,6 +1408,7 @@ class MobilePlayer {
             this.audio.addEventListener('canplay', applyTargetStart, { once: true });
 
             this.audio.src = sourceUrl;
+            this._hasLoadedLocalAudio = true;
             this._updateMediaSessionMetadata();
 
             try {
@@ -1217,10 +1470,9 @@ class MobilePlayer {
             return;
         }
 
-        // PC 서버 IP(설정에서 지정) 또는 로컬 파이썬 서버(localhost:8000~8999)가 실행 중이면 Zero-Ad /api/audio 스트림 우선 시도
+        // PC 서버 IP(설정에서 지정) 또는 확인된 로컬 파이썬 서버가 실행 중이면 Zero-Ad /api/audio 스트림 우선 시도
         const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim().replace(/\/+$/, '');
-        const localPortNum = Number(window.location.port);
-        const isLocalApi = ['localhost', '127.0.0.1'].includes(window.location.hostname) && localPortNum >= 8000 && localPortNum <= 8999;
+        const isLocalApi = !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
         const effectiveServer = pcServer || (isLocalApi ? window.location.origin : '');
         if (effectiveServer) {
             this.activeEngine = 'audio';
@@ -1228,6 +1480,7 @@ class MobilePlayer {
             this.audio.addEventListener('loadedmetadata', applyTargetStart, { once: true });
             this.audio.addEventListener('canplay', applyTargetStart, { once: true });
             this.audio.src = sourceUrl;
+            this._hasLoadedLocalAudio = true;
             this._updateMediaSessionMetadata();
             try { this.audio.currentTime = targetStart; } catch (e) {}
             try {
@@ -1238,6 +1491,10 @@ class MobilePlayer {
                 return;
             } catch (err) {
                 console.warn('[Server Audio Stream Failed, switching to direct YouTube engine]', err);
+                this._clearLocalAudio();
+                if (!pcServer && window.StorageManager && typeof window.StorageManager.markLocalServerUnavailable === 'function') {
+                    window.StorageManager.markLocalServerUnavailable();
+                }
             }
         }
 
@@ -1252,6 +1509,8 @@ class MobilePlayer {
                 if (this.isPlaying) {
                     this.isUserPaused = true;
                     this.isPlaying = false;
+                    this._cancelDualCrossfade(true);
+                    this._cancelSoftCrossfade(true);
                     if (typeof this.ytPlayer.pauseVideo === 'function') this.ytPlayer.pauseVideo();
                     this._releaseWakeLock();
                     try { this.silentAudio.pause(); } catch (e) {}
@@ -1265,6 +1524,7 @@ class MobilePlayer {
                 } else {
                     this.isUserPaused = false;
                     this.isPlaying = true;
+                    this._unlockDeckBOnGesture();
                     this._requestWakeLock();
                     try { this.silentAudio.play().catch(() => {}); } catch (e) {}
                     if (typeof this.ytPlayer.playVideo === 'function') this.ytPlayer.playVideo();
@@ -1280,7 +1540,7 @@ class MobilePlayer {
             return;
         }
 
-        if (!this.audio.src) return;
+        if (!this._hasLoadedLocalAudio) return;
         if (this.audio.paused) {
             this.isUserPaused = false;
             this.isPlaying = true;
@@ -1297,6 +1557,10 @@ class MobilePlayer {
     }
 
     togglePlay() {
+        if (!this.isNativeApp && this.isCrossfadeEnabled() && this.getCrossfade() > 0) {
+            this._ensureDeckBInitialized();
+        }
+        this._unlockDeckBOnGesture();
         if (this.currentSong && !this._hasStartedPlayback) {
             const q = (this.queue && this.queue.length > 0) ? this.queue : [this.currentSong];
             const idx = (this.queue && this.queue.length > 0) ? (this.queueIndex || 0) : 0;
@@ -1327,10 +1591,19 @@ class MobilePlayer {
         this.toggleOnlinePlayFromNative();
     }
 
-    playNext() {
+    playNext(isFromCrossfade = false) {
         this.isUserPaused = false;
+        if (!isFromCrossfade) {
+            this._cancelDualCrossfade(true);
+            this._cancelSoftCrossfade(true);
+        }
         if (this.playerViewMode === 'video' || this.activeEngine === 'youtube') {
             if (this.queue.length === 0) return;
+            if (isFromCrossfade && this.repeatMode === 'one') {
+                // 한곡 반복 중 소프트 크로스페이드 완료 시 현재 곡 처음부터 페이드인
+                this._playWithYouTubeEngine(this.queue[this.queueIndex]);
+                return;
+            }
             if (this.isShuffle) {
                 this.queueIndex = Math.floor(Math.random() * this.queue.length);
             } else {
@@ -1361,6 +1634,8 @@ class MobilePlayer {
 
     playPrev() {
         this.isUserPaused = false;
+        this._cancelDualCrossfade(true);
+        this._cancelSoftCrossfade(true);
         if (this.playerViewMode === 'video' || this.activeEngine === 'youtube') {
             if (this.queue.length === 0) return;
             const curTime = this.getCurrentTime();
@@ -1409,6 +1684,8 @@ class MobilePlayer {
     }
 
     seek(seconds) {
+        this._cancelDualCrossfade(true);
+        this._cancelSoftCrossfade(true);
         const targetSec = Math.max(0, Number(seconds) || 0);
         if (this.playerViewMode === 'video' || this.activeEngine === 'youtube') {
             if (this.ytPlayer && typeof this.ytPlayer.seekTo === 'function') {
@@ -1458,78 +1735,106 @@ class MobilePlayer {
         if (this.playerViewMode === mode) return;
         this.playerViewMode = mode;
 
-        if (mode === 'video') {
-            // 영상 모드 전환: 네이티브 또는 일반 오디오가 재생 중이었다면 현재 위치를 유지하며 유튜브 영상 엔진으로 전환
-            if (window.AndroidBridge && typeof window.AndroidBridge.setVideoModeNative === 'function') {
-                try { window.AndroidBridge.setVideoModeNative(true); } catch (e) {}
-            }
-            let curSec = 0;
-            if (this.activeEngine === 'native') {
-                curSec = this.nativeCurrentTime || 0;
-                if (window.AndroidBridge && typeof window.AndroidBridge.stopNativePlayback === 'function') {
-                    try { window.AndroidBridge.stopNativePlayback(); } catch (e) {}
+        try {
+            if (mode === 'video') {
+                // 영상 모드 전환: 네이티브 또는 실제 로컬 오디오가 재생 중이었다면 현재 위치를 유지하며 유튜브 영상 엔진으로 전환
+                if (window.AndroidBridge && typeof window.AndroidBridge.setVideoModeNative === 'function') {
+                    try { window.AndroidBridge.setVideoModeNative(true); } catch (e) {}
                 }
-                this._playWithYouTubeEngine(this.currentSong, curSec);
-            } else if (this.activeEngine === 'audio') {
-                curSec = this.audio.currentTime || 0;
-                this.audio.pause();
-                this._playWithYouTubeEngine(this.currentSong, curSec);
-            } else if (this.activeEngine === 'youtube') {
-                if (this.ytPlayer && typeof this.ytPlayer.playVideo === 'function') {
-                    try { this.ytPlayer.playVideo(); } catch (e) {}
-                }
-                if (this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
-                    try { this.ytPlayer.setPlaybackQuality(this._getTargetVideoQuality()); } catch (e) {}
-                }
-            }
-        } else if (mode === 'art') {
-            if (this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
-                try { this.ytPlayer.setPlaybackQuality('small'); } catch (e) {}
-            }
-            this.isAdShieldActive = false;
-            window.dispatchEvent(new CustomEvent('mobileplayer:adShieldState', { detail: { isAd: false } }));
-            window.dispatchEvent(new CustomEvent('mobileplayer:viewModeChanged', { detail: { mode: 'art' } }));
-
-            // 앨범 아트(음성 모드) 전환:
-            // 유튜브 영상 엔진으로 재생 중이었다면 현재 위치를 유지하며 네이티브 백그라운드 오디오 엔진으로 확실히 전환
-            if (this.activeEngine === 'youtube') {
                 let curSec = 0;
-                if (this.ytPlayer && typeof this.ytPlayer.getCurrentTime === 'function') {
-                    try { curSec = Math.floor(this.ytPlayer.getCurrentTime() || 0); } catch (e) {}
-                }
-                if (curSec <= 0 && this.lastYtCurrentTime > 0) {
-                    curSec = Math.floor(this.lastYtCurrentTime);
-                }
-                if (curSec <= 0) {
-                    curSec = Math.floor(this.getCurrentTime() || 0);
-                }
-                this.nativeCurrentTime = curSec;
-                if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
-                    try { this.ytPlayer.pauseVideo(); } catch (e) {}
-                }
-                if (window.AndroidBridge) {
-                    this.activeEngine = 'native';
-                    if (typeof window.AndroidBridge.setVideoModeNative === 'function') {
-                        try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
+                if (this.activeEngine === 'native') {
+                    curSec = this.nativeCurrentTime || 0;
+                    if (window.AndroidBridge && typeof window.AndroidBridge.stopNativePlayback === 'function') {
+                        try { window.AndroidBridge.stopNativePlayback(); } catch (e) {}
                     }
-                    if (typeof window.AndroidBridge.playIndexWithSeekNative === 'function') {
-                        try { window.AndroidBridge.playIndexWithSeekNative(this.queueIndex, curSec); } catch (e) {}
-                    } else if (typeof window.AndroidBridge.playIndexNative === 'function') {
-                        try { window.AndroidBridge.playIndexNative(this.queueIndex); } catch (e) {}
+                    this._playWithYouTubeEngine(this.currentSong, curSec);
+                } else if (this.activeEngine === 'audio' && this._hasLoadedLocalAudio) {
+                    curSec = this.audio.currentTime || 0;
+                    this._clearLocalAudio();
+                    this._playWithYouTubeEngine(this.currentSong, curSec);
+                } else {
+                    // 모바일 웹: YouTube 덱 유지, 영상 표시 및 화질만 즉시 갱신
+                    this.activeEngine = 'youtube';
+                    this._syncDeckVisuals();
+                    if (this.ytPlayer && typeof this.ytPlayer.getPlayerState === 'function') {
+                        const st = this.ytPlayer.getPlayerState();
+                        if (this.isPlaying && st === 2 && typeof this.ytPlayer.playVideo === 'function') {
+                            try { this.ytPlayer.playVideo(); } catch (e) {}
+                        }
                     }
-                } else if (this.audio) {
-                    this.activeEngine = 'audio';
-                    try {
-                        this.audio.currentTime = curSec;
-                        if (this.isPlaying) this.audio.play().catch(() => {});
-                    } catch (e) {}
+                    if (this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
+                        try { this.ytPlayer.setPlaybackQuality(this._getTargetVideoQuality()); } catch (e) {}
+                    }
+                    this._startYtTimer();
                 }
-            } else if (window.AndroidBridge && typeof window.AndroidBridge.setVideoModeNative === 'function') {
-                try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
+            } else if (mode === 'art') {
+                if (this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
+                    try { this.ytPlayer.setPlaybackQuality('small'); } catch (e) {}
+                }
+                this.isAdShieldActive = false;
+                window.dispatchEvent(new CustomEvent('mobileplayer:adShieldState', { detail: { isAd: false } }));
+                window.dispatchEvent(new CustomEvent('mobileplayer:viewModeChanged', { detail: { mode: 'art' } }));
+
+                if (this.activeEngine === 'youtube') {
+                    let curSec = 0;
+                    if (this.ytPlayer && typeof this.ytPlayer.getCurrentTime === 'function') {
+                        try { curSec = Math.floor(this.ytPlayer.getCurrentTime() || 0); } catch (e) {}
+                    }
+                    if (curSec <= 0 && this.lastYtCurrentTime > 0) {
+                        curSec = Math.floor(this.lastYtCurrentTime);
+                    }
+                    if (curSec <= 0) {
+                        curSec = Math.floor(this.getCurrentTime() || 0);
+                    }
+                    this.nativeCurrentTime = curSec;
+                    if (this.isNativeApp) {
+                        if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
+                            try { this.ytPlayer.pauseVideo(); } catch (e) {}
+                        }
+                        this.activeEngine = 'native';
+                        if (typeof window.AndroidBridge.setVideoModeNative === 'function') {
+                            try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
+                        }
+                        if (typeof window.AndroidBridge.playIndexWithSeekNative === 'function') {
+                            try { window.AndroidBridge.playIndexWithSeekNative(this.queueIndex, curSec); } catch (e) {}
+                        } else if (typeof window.AndroidBridge.playIndexNative === 'function') {
+                            try { window.AndroidBridge.playIndexNative(this.queueIndex); } catch (e) {}
+                        }
+                    } else if (this._hasLoadedLocalAudio) {
+                        if (this.ytPlayer && typeof this.ytPlayer.pauseVideo === 'function') {
+                            try { this.ytPlayer.pauseVideo(); } catch (e) {}
+                        }
+                        this.activeEngine = 'audio';
+                        try {
+                            this.audio.currentTime = curSec;
+                            if (this.isPlaying) this.audio.play().catch(() => {});
+                        } catch (e) {}
+                    } else {
+                        // 순수 모바일 웹: 절대 activeEngine을 'audio'로 바꾸지 않고 YouTube 재생·타이머를 끊김 없이 유지
+                        this.activeEngine = 'youtube';
+                        this._syncDeckVisuals();
+                        if (this.ytPlayer && typeof this.ytPlayer.getPlayerState === 'function') {
+                            let st = -1;
+                            try { st = this.ytPlayer.getPlayerState(); } catch (_) {}
+                            if (this.isPlaying && st === 2 && typeof this.ytPlayer.playVideo === 'function') {
+                                try { this.ytPlayer.playVideo(); } catch (_) {}
+                            }
+                        }
+                        this._startYtTimer();
+                    }
+                } else if (window.AndroidBridge && typeof window.AndroidBridge.setVideoModeNative === 'function') {
+                    try { window.AndroidBridge.setVideoModeNative(false); } catch (e) {}
+                }
             }
-        }
-        if (mode === 'video' && this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
-            try { this.ytPlayer.setPlaybackQuality('default'); } catch (e) {}
+            if (mode === 'video' && this.ytPlayer && typeof this.ytPlayer.setPlaybackQuality === 'function') {
+                try { this.ytPlayer.setPlaybackQuality('default'); } catch (e) {}
+            }
+        } catch (err) {
+            console.warn('[MobilePlayer] switchViewMode error:', err);
+            if (!this.isNativeApp && !this._hasLoadedLocalAudio) {
+                this.activeEngine = 'youtube';
+                this._startYtTimer();
+            }
         }
     }
 
@@ -1657,8 +1962,9 @@ class MobilePlayer {
             this.queue = [];
             this.queueIndex = 0;
             this.currentSong = null;
-            this.audio.pause();
-            this.audio.src = '';
+            this._cancelDualCrossfade(false);
+            this._cancelSoftCrossfade(true);
+            this._clearLocalAudio();
             if (this.ytPlayer && this.ytPlayer.stopVideo) {
                 try { this.ytPlayer.stopVideo(); } catch (e) {}
             }
@@ -1954,9 +2260,431 @@ class MobilePlayer {
         return false;
     }
 
+    get isNativeApp() {
+        return typeof window.AndroidBridge !== 'undefined' && (
+            typeof window.AndroidBridge.downloadTrack === 'function' ||
+            typeof window.AndroidBridge.playIndexNative === 'function'
+        );
+    }
+
+    _loadCrossfadeState() {
+        if (this.isNativeApp) {
+            if (typeof window.AndroidBridge.isCrossfadeEnabled === 'function') {
+                try { this.crossfadeEnabled = !!window.AndroidBridge.isCrossfadeEnabled(); } catch (_) {}
+            }
+            if (typeof window.AndroidBridge.getCrossfadeDuration === 'function') {
+                try { this.crossfadeSec = Math.max(3, Math.min(15, parseInt(window.AndroidBridge.getCrossfadeDuration(), 10) || 5)); } catch (_) {}
+            }
+            return;
+        }
+        let settingsCf = undefined;
+        try {
+            const s = window.StorageManager?.getSettings?.();
+            if (s && s.crossfade !== undefined && s.crossfade !== null && s.crossfade !== '') {
+                settingsCf = Number(s.crossfade);
+            }
+        } catch (_) {}
+
+        const rawEnabled = localStorage.getItem('stellplay_crossfade_enabled');
+        if (rawEnabled === 'true') {
+            this.crossfadeEnabled = true;
+        } else if (rawEnabled === 'false') {
+            this.crossfadeEnabled = false;
+        } else if (Number.isFinite(settingsCf)) {
+            this.crossfadeEnabled = settingsCf > 0;
+        } else {
+            this.crossfadeEnabled = true;
+        }
+
+        const rawSec = parseInt(localStorage.getItem('stellplay_crossfade_sec') || '', 10);
+        if (Number.isFinite(rawSec) && rawSec >= 3 && rawSec <= 15) {
+            this.crossfadeSec = rawSec;
+        } else if (Number.isFinite(settingsCf) && settingsCf >= 3) {
+            this.crossfadeSec = Math.max(3, Math.min(15, Math.round(settingsCf)));
+        } else {
+            this.crossfadeSec = 5;
+        }
+
+        try {
+            if (rawEnabled === null) {
+                localStorage.setItem('stellplay_crossfade_enabled', this.crossfadeEnabled ? 'true' : 'false');
+            }
+            if (!Number.isFinite(rawSec) || rawSec < 3 || rawSec > 15) {
+                localStorage.setItem('stellplay_crossfade_sec', String(this.crossfadeSec));
+            }
+        } catch (_) {}
+    }
+
+    _cancelSoftCrossfade(restoreVolume = true) {
+        if (this._softFadeTimer) {
+            clearInterval(this._softFadeTimer);
+            this._softFadeTimer = null;
+        }
+        this._softFadePhase = null;
+        this._softFadeTriggeredKey = null;
+        if (restoreVolume) {
+            this._pendingFadeInSec = 0;
+            if (!this.isNativeApp && !this.isAdShieldActive && this.activeEngine === 'youtube' && this.ytPlayer && typeof this.ytPlayer.setVolume === 'function') {
+                try { this.ytPlayer.setVolume(100); } catch (_) {}
+            }
+        }
+    }
+
+    _startSoftFadeOut(fadeOutSec, fadeInSec, trackKey, liveTimeLeft = null) {
+        if (this.isNativeApp || this.activeEngine !== 'youtube' || !this.ytPlayer || typeof this.ytPlayer.setVolume !== 'function') return;
+        if (this._softFadeTimer) {
+            clearInterval(this._softFadeTimer);
+            this._softFadeTimer = null;
+        }
+        const actualFadeOut = (typeof liveTimeLeft === 'number' && liveTimeLeft > 0)
+            ? Math.min(fadeOutSec, Math.max(0.6, liveTimeLeft - 0.35))
+            : fadeOutSec;
+
+        this._softFadeTriggeredKey = trackKey;
+        this._softFadePhase = 'out';
+        this._pendingFadeInSec = fadeInSec;
+        console.info('[MobileCrossfade] fade-out start:', this.currentSong?.title, {
+            fadeOutSec: Number(fadeOutSec.toFixed(2)),
+            actualFadeOut: Number(actualFadeOut.toFixed(2)),
+            fadeInSec: Number(fadeInSec.toFixed(2)),
+            timeLeft: typeof liveTimeLeft === 'number' ? Number(liveTimeLeft.toFixed(2)) : null
+        });
+
+        let startVol = 100;
+        try {
+            if (typeof this.ytPlayer.getVolume === 'function') {
+                const v = this.ytPlayer.getVolume();
+                if (typeof v === 'number' && v > 0) startVol = v;
+            }
+        } catch (_) {}
+
+        const startTime = Date.now();
+        const durationMs = Math.max(400, actualFadeOut * 1000);
+        this._softFadeTimer = setInterval(() => {
+            if (this.activeEngine !== 'youtube' || !this.isPlaying || this.isAdShieldActive) {
+                this._cancelSoftCrossfade(true);
+                return;
+            }
+            const progress = Math.min(1, (Date.now() - startTime) / durationMs);
+            const vol = Math.round(startVol * (1 - progress));
+            try { this.ytPlayer.setVolume(vol); } catch (_) {}
+            if (progress >= 1) {
+                clearInterval(this._softFadeTimer);
+                this._softFadeTimer = null;
+                this._softFadePhase = null;
+                this._softFadeTriggeredKey = null;
+                this._pendingFadeInSec = fadeInSec;
+                this.playNext(true);
+            }
+        }, 80);
+    }
+
+    _scheduleVolumeWatchdog() {
+        if (this.isNativeApp) return;
+        if (this._watchdogTimer) {
+            clearTimeout(this._watchdogTimer);
+            this._watchdogTimer = null;
+        }
+        this._watchdogTimer = setTimeout(() => {
+            this._watchdogTimer = null;
+            if (this.isNativeApp || this.activeEngine !== 'youtube' || this.isAdShieldActive || this.isCrossfading || this._softFadePhase) {
+                return;
+            }
+            const deck = this.activeDeck;
+            if (!deck) return;
+            try {
+                const muted = typeof deck.isMuted === 'function' ? !!deck.isMuted() : false;
+                const vol = typeof deck.getVolume === 'function' ? deck.getVolume() : 100;
+                if (muted || (typeof vol === 'number' && vol < 20)) {
+                    if (typeof deck.unMute === 'function') deck.unMute();
+                    if (typeof deck.setVolume === 'function') deck.setVolume(100);
+                    console.info('[MobileCrossfade] Watchdog recovered muted/low volume -> 100', { prevMuted: muted, prevVol: vol });
+                }
+            } catch (_) {}
+        }, 1500);
+    }
+
+    _cancelDualCrossfade(restoreActiveVol = true) {
+        if (this._crossfadeWaitTimer) {
+            clearInterval(this._crossfadeWaitTimer);
+            this._crossfadeWaitTimer = null;
+        }
+        if (this._crossfadeTimer) {
+            clearInterval(this._crossfadeTimer);
+            this._crossfadeTimer = null;
+        }
+        this._crossfadeTriggeredKey = null;
+        if (this.isCrossfading) {
+            this.isCrossfading = false;
+            const standby = this.standbyDeck;
+            if (standby) {
+                try {
+                    if (typeof standby.pauseVideo === 'function') standby.pauseVideo();
+                    if (typeof standby.setVolume === 'function') standby.setVolume(0);
+                } catch (_) {}
+            }
+            if (restoreActiveVol && !this.isAdShieldActive && this.activeDeck) {
+                try {
+                    if (typeof this.activeDeck.unMute === 'function') this.activeDeck.unMute();
+                    if (typeof this.activeDeck.setVolume === 'function') this.activeDeck.setVolume(100);
+                } catch (_) {}
+            }
+            this._syncDeckVisuals();
+        }
+    }
+
+    _triggerDualCrossfade(effectiveFade, targetEnd, trackKey) {
+        if (this.isNativeApp || this.activeEngine !== 'youtube' || this.isCrossfading) return;
+        if (!this.ytDeckA || !this.ytDeckB || !this.isDeckAReady || !this.isDeckBReady) return;
+
+        let nextIndex = this.queueIndex;
+        if (this.repeatMode !== 'one') {
+            if (this.isShuffle) {
+                nextIndex = Math.floor(Math.random() * this.queue.length);
+            } else {
+                nextIndex = (this.queueIndex + 1) % this.queue.length;
+            }
+        }
+        const nextSong = this.queue[nextIndex];
+        if (!nextSong) return;
+
+        this._crossfadeTriggeredKey = trackKey;
+        this.isCrossfading = true;
+
+        const activeDeck = this.activeDeck;
+        const standbyDeck = this.standbyDeck;
+        const elA = document.getElementById('m-youtube-hidden-player');
+        const elB = document.getElementById('m-youtube-hidden-player-b');
+        const activeEl = this.activeDeckId === 'A' ? elA : elB;
+        const standbyEl = this.activeDeckId === 'A' ? elB : elA;
+        const nextStart = (this.sabiMode && nextSong.sabi && typeof nextSong.sabi.start === 'number') ? nextSong.sabi.start : 0;
+        const quality = this._getTargetVideoQuality();
+
+        console.info('[MobileCrossfade] Dual-deck starting:', this.currentSong?.title, '->', nextSong.title, {
+            fadeSec: effectiveFade,
+            activeDeck: this.activeDeckId
+        });
+
+        try {
+            if (typeof standbyDeck.mute === 'function') standbyDeck.mute();
+            if (typeof standbyDeck.setVolume === 'function') standbyDeck.setVolume(0);
+            standbyDeck.loadVideoById({
+                videoId: nextSong.youtubeId,
+                startSeconds: nextStart,
+                suggestedQuality: quality
+            });
+            if (typeof standbyDeck.playVideo === 'function') standbyDeck.playVideo();
+        } catch (e) {
+            console.warn('[MobileCrossfade] Standby deck start failed, falling back:', e);
+            this._cancelDualCrossfade(true);
+            this.playNext(true);
+            return;
+        }
+
+        const startDualRamp = (waitedMs) => {
+            if (!this.isCrossfading) return;
+            console.info(`[MobileCrossfade] Standby PLAYING after ${waitedMs}ms, ramping dual decks`);
+            try {
+                if (typeof standbyDeck.setVolume === 'function') standbyDeck.setVolume(0);
+                if (typeof standbyDeck.unMute === 'function') standbyDeck.unMute();
+            } catch (_) {}
+
+            const liveRem = Math.max(0, targetEnd - (this.getCurrentTime() || 0));
+            const rampSec = Math.max(1.2, Math.min(effectiveFade, Math.max(1.2, liveRem)));
+            const startTime = Date.now();
+            const durationMs = rampSec * 1000;
+            let loggedSnapshot = false;
+
+            if (this._crossfadeTimer) {
+                clearInterval(this._crossfadeTimer);
+                this._crossfadeTimer = null;
+            }
+            this._crossfadeTimer = setInterval(() => {
+                if (!this.isCrossfading || this.activeEngine !== 'youtube' || this.isAdShieldActive) {
+                    this._cancelDualCrossfade(true);
+                    return;
+                }
+                const progress = Math.min(1, (Date.now() - startTime) / durationMs);
+                const activeVol = Math.round(100 * (1 - progress));
+                const standbyVol = Math.round(100 * progress);
+
+                try {
+                    activeDeck.setVolume(activeVol);
+                    standbyDeck.setVolume(standbyVol);
+                    if (!this._volBlockLogged && activeVol <= 55 && typeof activeDeck.getVolume === 'function') {
+                        const actualActiveVol = activeDeck.getVolume();
+                        if (typeof actualActiveVol === 'number' && actualActiveVol >= 95) {
+                            this._volBlockLogged = true;
+                            console.info('[MobileCrossfade] Volume API blocked by browser/UA');
+                        }
+                    }
+                    if (!loggedSnapshot && progress >= 0.45) {
+                        loggedSnapshot = true;
+                        console.info('[MobileCrossfade] Ramp snapshot:', {
+                            active: {
+                                vol: typeof activeDeck.getVolume === 'function' ? activeDeck.getVolume() : null,
+                                muted: typeof activeDeck.isMuted === 'function' ? activeDeck.isMuted() : null,
+                                state: typeof activeDeck.getPlayerState === 'function' ? activeDeck.getPlayerState() : null
+                            },
+                            standby: {
+                                vol: typeof standbyDeck.getVolume === 'function' ? standbyDeck.getVolume() : null,
+                                muted: typeof standbyDeck.isMuted === 'function' ? standbyDeck.isMuted() : null,
+                                state: typeof standbyDeck.getPlayerState === 'function' ? standbyDeck.getPlayerState() : null
+                            }
+                        });
+                    }
+                } catch (_) {}
+
+                if (this.playerViewMode === 'video' && activeEl && standbyEl) {
+                    activeEl.style.opacity = String(1 - progress);
+                    standbyEl.style.opacity = String(progress);
+                }
+
+                if (progress >= 1) {
+                    clearInterval(this._crossfadeTimer);
+                    this._crossfadeTimer = null;
+
+                    // 활성 덱 먼저 스왑 (이전 덱 비동기 PAUSED 이벤트 레이스 차단)
+                    this.activeDeckId = this.activeDeckId === 'A' ? 'B' : 'A';
+                    this.queueIndex = nextIndex;
+                    this.currentSong = nextSong;
+                    this._saveState();
+
+                    try {
+                        activeDeck.setVolume(0);
+                        activeDeck.pauseVideo();
+                        if (typeof standbyDeck.unMute === 'function') standbyDeck.unMute();
+                        standbyDeck.setVolume(100);
+                        if (typeof standbyDeck.playVideo === 'function') standbyDeck.playVideo();
+                    } catch (_) {}
+
+                    this._syncDeckVisuals();
+                    if (window.StorageManager && this.currentSong.id) {
+                        window.StorageManager.addToHistory(this.currentSong.id);
+                    }
+                    this._updateMediaSessionMetadata();
+                    this._updateMediaSessionState();
+
+                    window.dispatchEvent(new CustomEvent('mobileplayer:trackChanged', {
+                        detail: { song: this.currentSong, isOffline: false }
+                    }));
+                    window.dispatchEvent(new CustomEvent('mobileplayer:queueUpdated', {
+                        detail: { queue: this.queue, index: this.queueIndex }
+                    }));
+                    window.dispatchEvent(new CustomEvent('mobileplayer:stateChanged', {
+                        detail: { isPlaying: true }
+                    }));
+
+                    this._crossfadeTriggeredKey = null;
+                    this._crossfadeSkipLogKey = null;
+                    this.isCrossfading = false;
+                    this._scheduleVolumeWatchdog();
+                    console.info(`[MobileCrossfade] Dual-deck complete -> activeDeck=${this.activeDeckId}, song=${nextSong.title}`);
+                }
+            }, 80);
+        };
+
+        const waitStartedAt = Date.now();
+        let retriedPlay = false;
+        if (this._crossfadeWaitTimer) {
+            clearInterval(this._crossfadeWaitTimer);
+            this._crossfadeWaitTimer = null;
+        }
+        this._crossfadeWaitTimer = setInterval(() => {
+            if (!this.isCrossfading) {
+                clearInterval(this._crossfadeWaitTimer);
+                this._crossfadeWaitTimer = null;
+                return;
+            }
+            const waitedMs = Date.now() - waitStartedAt;
+            let st = -1;
+            try {
+                st = typeof standbyDeck.getPlayerState === 'function' ? standbyDeck.getPlayerState() : -1;
+            } catch (_) {}
+
+            if (st === 1) {
+                clearInterval(this._crossfadeWaitTimer);
+                this._crossfadeWaitTimer = null;
+                startDualRamp(waitedMs);
+                return;
+            }
+
+            if (!retriedPlay && waitedMs >= 400 && (st === -1 || st === 5)) {
+                retriedPlay = true;
+                try {
+                    if (typeof standbyDeck.playVideo === 'function') standbyDeck.playVideo();
+                } catch (_) {}
+            }
+
+            if (waitedMs >= 2800) {
+                clearInterval(this._crossfadeWaitTimer);
+                this._crossfadeWaitTimer = null;
+                const activeRem = Math.max(0, targetEnd - (this.getCurrentTime() || 0));
+                console.info(`[MobileCrossfade] Standby deck did not reach PLAYING (state=${st}), falling back`, {
+                    remaining: Number(activeRem.toFixed(2))
+                });
+                this._cancelDualCrossfade(true);
+                if (activeRem > 1.2) {
+                    const cfSec = this.getCrossfade();
+                    const fadeOutSec = Math.min(Math.max(1.2, activeRem - 0.35), Math.max(1.5, cfSec * 0.55));
+                    const fadeInSec = Math.min(Math.max(1.2, cfSec * 0.45), 4);
+                    this._startSoftFadeOut(fadeOutSec, fadeInSec, `${trackKey}:fallback`, activeRem);
+                } else {
+                    this.playNext(true);
+                }
+            }
+        }, 80);
+    }
+
+    _startSoftFadeIn(fadeInSec) {
+        if (this.isNativeApp || this.activeEngine !== 'youtube' || !this.ytPlayer || typeof this.ytPlayer.setVolume !== 'function') return;
+        if (this._softFadeTimer) {
+            clearInterval(this._softFadeTimer);
+            this._softFadeTimer = null;
+        }
+        this._softFadePhase = 'in';
+        console.info('[MobileCrossfade] fade-in start:', this.currentSong?.title, {
+            fadeInSec: Number(fadeInSec.toFixed(2))
+        });
+        try {
+            this.ytPlayer.setVolume(0);
+            if (typeof this.ytPlayer.unMute === 'function') {
+                this.ytPlayer.unMute();
+            }
+        } catch (_) {}
+
+        const startTime = Date.now();
+        const durationMs = Math.max(400, fadeInSec * 1000);
+        this._softFadeTimer = setInterval(() => {
+            if (this.activeEngine !== 'youtube' || !this.isPlaying || this.isAdShieldActive) {
+                this._cancelSoftCrossfade(true);
+                return;
+            }
+            const progress = Math.min(1, (Date.now() - startTime) / durationMs);
+            const vol = Math.round(100 * progress);
+            try { this.ytPlayer.setVolume(vol); } catch (_) {}
+            if (progress >= 1) {
+                clearInterval(this._softFadeTimer);
+                this._softFadeTimer = null;
+                this._softFadePhase = null;
+                try { this.ytPlayer.setVolume(100); } catch (_) {}
+                this._scheduleVolumeWatchdog();
+                console.info('[MobileCrossfade] fade-in complete:', this.currentSong?.title);
+            }
+        }, 80);
+    }
+
     setCrossfadeEnabled(enabled) {
         const en = !!enabled;
-        const savedSec = Math.max(3, Math.min(15, parseInt(localStorage.getItem('stellplay_crossfade_sec') || '5', 10) || 5));
+        this.crossfadeEnabled = en;
+        if (!en) {
+            this._cancelDualCrossfade(true);
+            this._cancelSoftCrossfade(true);
+        } else {
+            this._ensureDeckBInitialized();
+        }
+        const savedSec = this.getCrossfade();
+        this.crossfadeSec = savedSec;
         localStorage.setItem('stellplay_crossfade_enabled', en ? 'true' : 'false');
         if (window.AndroidBridge && typeof window.AndroidBridge.setCrossfadeEnabled === 'function') {
             try {
@@ -1973,20 +2701,34 @@ class MobilePlayer {
                 window.StorageManager.setSetting('crossfade', en ? savedSec : 0);
             } catch (e) {}
         }
+        console.info('[MobileCrossfade] state:', {
+            enabled: this.crossfadeEnabled,
+            sec: this.crossfadeSec,
+            isNativeApp: this.isNativeApp,
+            activeEngine: this.activeEngine
+        });
     }
 
     isCrossfadeEnabled() {
-        if (window.AndroidBridge && typeof window.AndroidBridge.isCrossfadeEnabled === 'function') {
+        if (this.isNativeApp && typeof window.AndroidBridge.isCrossfadeEnabled === 'function') {
             try {
-                return !!window.AndroidBridge.isCrossfadeEnabled();
+                this.crossfadeEnabled = !!window.AndroidBridge.isCrossfadeEnabled();
+                return this.crossfadeEnabled;
             } catch (e) {}
         }
-        return localStorage.getItem('stellplay_crossfade_enabled') !== 'false';
+        const raw = localStorage.getItem('stellplay_crossfade_enabled');
+        if (raw === 'true') this.crossfadeEnabled = true;
+        else if (raw === 'false') this.crossfadeEnabled = false;
+        return this.crossfadeEnabled;
     }
 
     setCrossfade(sec) {
         const s = Math.max(3, Math.min(15, Number(sec) || 5));
+        this.crossfadeSec = s;
         localStorage.setItem('stellplay_crossfade_sec', String(s));
+        if (this.isCrossfadeEnabled()) {
+            this._ensureDeckBInitialized();
+        }
         if (window.AndroidBridge && typeof window.AndroidBridge.setCrossfadeDuration === 'function') {
             try {
                 window.AndroidBridge.setCrossfadeDuration(s);
@@ -1997,15 +2739,26 @@ class MobilePlayer {
                 window.StorageManager.setSetting('crossfade', s);
             } catch (e) {}
         }
+        console.info('[MobileCrossfade] state:', {
+            enabled: this.crossfadeEnabled,
+            sec: this.crossfadeSec,
+            isNativeApp: this.isNativeApp,
+            activeEngine: this.activeEngine
+        });
     }
 
     getCrossfade() {
-        if (window.AndroidBridge && typeof window.AndroidBridge.getCrossfadeDuration === 'function') {
+        if (this.isNativeApp && typeof window.AndroidBridge.getCrossfadeDuration === 'function') {
             try {
-                return Math.max(3, Math.min(15, parseInt(window.AndroidBridge.getCrossfadeDuration(), 10) || 5));
+                this.crossfadeSec = Math.max(3, Math.min(15, parseInt(window.AndroidBridge.getCrossfadeDuration(), 10) || 5));
+                return this.crossfadeSec;
             } catch (e) {}
         }
-        return Math.max(3, Math.min(15, parseInt(localStorage.getItem('stellplay_crossfade_sec') || '5', 10) || 5));
+        const rawSec = parseInt(localStorage.getItem('stellplay_crossfade_sec') || '', 10);
+        if (Number.isFinite(rawSec) && rawSec >= 3 && rawSec <= 15) {
+            this.crossfadeSec = rawSec;
+        }
+        return this.crossfadeSec;
     }
 
     setAudioQuality(mode) {

@@ -13,8 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.player = player;
     window.playerInstance = player;
 
-    const CURRENT_PC_VERSION = '1.13.18';
-    const CURRENT_PC_OTA_BUILD = 2026122301;
+    const CURRENT_PC_VERSION = '1.14.3';
+    const CURRENT_PC_OTA_BUILD = 2026122804;
+
+    function isLocalDesktopServer() {
+        if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;
+        return !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
+    }
 
     function escapeHtml(str) {
         return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -473,9 +478,26 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePlayerUIState();
         bindEvents();
 
-        // PWA 서비스 워커 등록
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        // PWA 서비스 워커 등록 (로컬 데스크톱 서버 및 localhost 개발 환경에서는 캐시 고착 방지를 위해 비활성화 + 기존 등록 해제)
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+            const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+            if (isLocalHost) {
+                navigator.serviceWorker.getRegistrations().then((regs) => {
+                    regs.forEach((r) => r.unregister());
+                }).catch(() => {});
+                if (window.caches && typeof window.caches.keys === 'function') {
+                    window.caches.keys().then((keys) => keys.forEach((k) => window.caches.delete(k))).catch(() => {});
+                }
+            } else {
+                const probePromise = (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function')
+                    ? window.StorageManager.probeLocalServer()
+                    : Promise.resolve(false);
+                Promise.resolve(probePromise).then(() => {
+                    if (!isLocalDesktopServer()) {
+                        navigator.serviceWorker.register('./sw.js').catch(() => {});
+                    }
+                });
+            }
         }
 
         // 앱 실행 2.5초 후 신규 업데이트 안내 확인 (구버전 사용자 자동 알림)
@@ -541,13 +563,27 @@ document.addEventListener('DOMContentLoaded', () => {
         applyThemeColor(theme.color, theme.glow);
     }
 
+    let _lastPcThemeSig = '';
     function applyThemeColor(color, glow) {
         const root = document.documentElement;
         const isLight = root.getAttribute('data-theme') === 'light';
+        const sig = `${isLight}|${color}|${glow}`;
+        if (_lastPcThemeSig === sig) return;
+        _lastPcThemeSig = sig;
         root.style.setProperty('--theme-color', color);
         root.style.setProperty('--theme-glow', glow);
         root.style.setProperty('--theme-gradient', `linear-gradient(135deg, ${color}, #3b82f6)`);
         root.style.setProperty('--theme-gradient-subtle', isLight ? `linear-gradient(135deg, ${glow}, rgba(0,0,0,0.02))` : `linear-gradient(135deg, ${glow}, rgba(255,255,255,0.02))`);
+    }
+
+    let lastPcCurSec = -1;
+    let lastPcDurSec = -1;
+    let lastPcSabiRem = null;
+    function setPcProgressVisual(ratio) {
+        const clamped = Math.max(0, Math.min(1, Number.isFinite(ratio) ? ratio : 0));
+        const tx = `scaleX(${clamped})`;
+        if (dom.progressBarFill) dom.progressBarFill.style.transform = tx;
+        if (dom.miniProgressBar) dom.miniProgressBar.style.transform = tx;
     }
 
     /**
@@ -655,10 +691,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             row.innerHTML = `
                 <div class="mood-track-left">
-                    <img class="mood-track-thumb" src="${thumbUrl}" alt="${song.title}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 24 24\\' fill=\\'%236c5ce7\\'><rect width=\\'24\\' height=\\'24\\' fill=\\'%231e202e\\'/><polygon points=\\'10,8 16,12 10,16\\' fill=\\'%238b5cf6\\'/></svg>'">
+                    <img class="mood-track-thumb" src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 24 24\\' fill=\\'%236c5ce7\\'><rect width=\\'24\\' height=\\'24\\' fill=\\'%231e202e\\'/><polygon points=\\'10,8 16,12 10,16\\' fill=\\'%238b5cf6\\'/></svg>'">
                     <div class="mood-track-info">
-                        <div class="mood-track-title">${song.title}</div>
-                        <div class="mood-track-artist">${song.artist}</div>
+                        <div class="mood-track-title">${escapeHtml(song.title)}</div>
+                        <div class="mood-track-artist">${escapeHtml(song.artist)}</div>
                     </div>
                 </div>
                 <div class="mood-track-right">
@@ -770,10 +806,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 row.innerHTML = `
                     <div class="mood-track-left">
-                        <img class="mood-track-thumb" src="${thumbUrl}" alt="${song.title}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 24 24\\' fill=\\'%236c5ce7\\'><rect width=\\'24\\' height=\\'24\\' fill=\\'%231e202e\\'/><polygon points=\\'10,8 16,12 10,16\\' fill=\\'%238b5cf6\\'/></svg>'">
+                        <img class="mood-track-thumb" src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 24 24\\' fill=\\'%236c5ce7\\'><rect width=\\'24\\' height=\\'24\\' fill=\\'%231e202e\\'/><polygon points=\\'10,8 16,12 10,16\\' fill=\\'%238b5cf6\\'/></svg>'">
                         <div class="mood-track-info">
-                            <div class="mood-track-title">${song.title}</div>
-                            <div class="mood-track-artist">${song.artist}</div>
+                            <div class="mood-track-title">${escapeHtml(song.title)}</div>
+                            <div class="mood-track-artist">${escapeHtml(song.artist)}</div>
                         </div>
                     </div>
                     <div class="mood-track-right">
@@ -1081,15 +1117,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // 4. 검색어 필터 (사전 계산된 _searchText 활용으로 O(N) 고속 매칭)
+        // 4. 검색어 필터 (사전 계산된 _searchText / _searchHay 캐시 활용으로 O(N) 고속 매칭)
         if (state.searchQuery) {
             const q = state.searchQuery.toLowerCase();
             songs = songs.filter(s => {
                 if (s._searchText) return s._searchText.includes(q);
-                return (s.title && s.title.toLowerCase().includes(q)) ||
-                    (s.artist && s.artist.toLowerCase().includes(q)) ||
-                    (s.originalArtist && s.originalArtist.toLowerCase().includes(q)) ||
-                    (s.streamTitle && s.streamTitle.toLowerCase().includes(q));
+                if (s._searchHay === undefined) {
+                    s._searchHay = `${s.title || ''} ${s.artist || ''} ${s.originalArtist || ''} ${s.streamTitle || ''}`.toLowerCase();
+                }
+                return s._searchHay.includes(q);
             });
         }
 
@@ -1420,10 +1456,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const isSelected = selectedSongIds.has(song.id);
 
+        const safeSongId = escapeHtml(song.id);
+        const safeTitle = escapeHtml(song.title);
+        const safeArtist = escapeHtml(song.artist);
         return `
-            <div class="track-row ${isCurrent ? 'active' : ''} ${isPlayingThis ? 'playing' : ''} ${isSelected ? 'selected' : ''}" data-song-id="${song.id}" data-index="${index}">
+            <div class="track-row ${isCurrent ? 'active' : ''} ${isPlayingThis ? 'playing' : ''} ${isSelected ? 'selected' : ''}" data-song-id="${safeSongId}" data-index="${index}">
                 <div class="track-col-index">
-                    <input type="checkbox" class="track-select-chk" data-song-id="${song.id}" ${isSelected ? 'checked' : ''} onclick="event.stopPropagation();">
+                    <input type="checkbox" class="track-select-chk" data-song-id="${safeSongId}" ${isSelected ? 'checked' : ''} onclick="event.stopPropagation();">
                     <span class="track-number">${String(index + 1).padStart(2, '0')}</span>
                     <div class="track-playing-equalizer">
                         <span class="eq-bar"></span>
@@ -1433,14 +1472,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="track-col-info">
                     <div class="track-thumb-box">
-                        <img class="track-thumb-img" src="${thumbUrl}" alt="${song.title}" width="46" height="46" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'46\' height=\'46\' viewBox=\'0 0 24 24\' fill=\'%236c5ce7\'><rect width=\'24\' height=\'24\' fill=\'%231e202e\'/><polygon points=\'10,8 16,12 10,16\' fill=\'%238b5cf6\'/></svg>'">
+                        <img class="track-thumb-img" src="${thumbUrl}" alt="${safeTitle}" width="46" height="46" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'46\' height=\'46\' viewBox=\'0 0 24 24\' fill=\'%236c5ce7\'><rect width=\'24\' height=\'24\' fill=\'%231e202e\'/><polygon points=\'10,8 16,12 10,16\' fill=\'%238b5cf6\'/></svg>'">
                         <div class="track-thumb-play-overlay">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         </div>
                     </div>
                     <div class="track-title-meta">
-                        <span class="track-title-text">${song.title}</span>
-                        <span class="track-artist-text">${song.artist}</span>
+                        <span class="track-title-text">${safeTitle}</span>
+                        <span class="track-artist-text">${safeArtist}</span>
                     </div>
                 </div>
                 <div>
@@ -1449,7 +1488,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${badgeText}
                     </span>
                 </div>
-                <div class="track-col-sabi" data-id="${song.id}" style="cursor: pointer;" title="클릭하여 사비(후렴구) 구간 편집">
+                <div class="track-col-sabi" data-id="${safeSongId}" style="cursor: pointer;" title="클릭하여 사비(후렴구) 구간 편집">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
                     </svg>
@@ -1522,18 +1561,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }, { rootMargin: '480px 0px' });
             pcHomeSentinelObserver.observe(sentinel);
-        }
-
-        if (!pcHomeScrollCheckBound) {
+        } else if (!pcHomeScrollCheckBound) {
             pcHomeScrollCheckBound = true;
+            let pcScrollRafPending = false;
             const checkNearBottom = () => {
-                if (state.activeView !== 'home' || pcHomeRenderedCount >= currentRenderedSongs.length) return;
-                const s = document.getElementById('pc-tracks-sentinel');
-                if (!s) return;
-                const rect = s.getBoundingClientRect();
-                if (rect.top <= window.innerHeight + 480) {
-                    appendNextPcTrackPage();
-                }
+                if (pcScrollRafPending) return;
+                pcScrollRafPending = true;
+                requestAnimationFrame(() => {
+                    pcScrollRafPending = false;
+                    if (state.activeView !== 'home' || pcHomeRenderedCount >= currentRenderedSongs.length) return;
+                    const s = document.getElementById('pc-tracks-sentinel');
+                    if (!s) return;
+                    const rect = s.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight + 480) {
+                        appendNextPcTrackPage();
+                    }
+                });
             };
             window.addEventListener('scroll', checkNearBottom, { passive: true });
             const contentViews = document.querySelector('.content-views');
@@ -1788,12 +1831,278 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================================================================
     // 현재 재생목록 (대기열 / Queue) 렌더링 및 조작
     // ===================================================================
-    let pcQueueDomDirty = false;
+    const PC_QUEUE_WINDOW_SIZE = 80;
+    const PC_QUEUE_WINDOW_STEP = 60;
+    let pcQueueFullDirty = false;
+    let pcQueueDrawerDirty = false;
+    let pcQueueMutationVersion = 0;
+    const pcQueueRenderState = { full: null, drawer: null };
+
+    function isPcFullQueueOpen() {
+        return !!(dom.fullPlayerModal && dom.fullPlayerModal.classList.contains('open') && !dom.fullPlayerModal.classList.contains('hide-queue'));
+    }
+
+    function isPcDrawerQueueOpen() {
+        return !!(dom.queueDrawer && dom.queueDrawer.classList.contains('open'));
+    }
 
     function isPcQueueVisible() {
-        const drawerOpen = !!(dom.queueDrawer && dom.queueDrawer.classList.contains('open'));
-        const fullOpen = !!(dom.fullPlayerModal && dom.fullPlayerModal.classList.contains('open') && !dom.fullPlayerModal.classList.contains('hide-queue'));
-        return drawerOpen || fullOpen;
+        return isPcFullQueueOpen() || isPcDrawerQueueOpen();
+    }
+
+    function initQueueContainerDelegation(container, isFullQueue) {
+        if (!container || container.dataset.queueDelegated === '1') return;
+        container.dataset.queueDelegated = '1';
+        const key = isFullQueue ? 'full' : 'drawer';
+        let autoScrollTimer = null;
+        const stopAutoScroll = () => {
+            if (autoScrollTimer) {
+                clearInterval(autoScrollTimer);
+                autoScrollTimer = null;
+            }
+        };
+
+        container.addEventListener('click', (e) => {
+            const loadPrevBtn = e.target.closest('.btn-queue-load-prev');
+            if (loadPrevBtn) {
+                e.stopPropagation();
+                const st = pcQueueRenderState[key];
+                if (st && st.start > 0) {
+                    const nextStart = Math.max(0, st.start - PC_QUEUE_WINDOW_STEP);
+                    renderQueueContainer(container, isFullQueue, player.queue || [], player.currentIndex, nextStart, st.end);
+                }
+                return;
+            }
+            const loadNextBtn = e.target.closest('.btn-queue-load-next');
+            if (loadNextBtn) {
+                e.stopPropagation();
+                const st = pcQueueRenderState[key];
+                const queue = player.queue || [];
+                if (st && st.end < queue.length) {
+                    const nextEnd = Math.min(queue.length, st.end + PC_QUEUE_WINDOW_STEP);
+                    renderQueueContainer(container, isFullQueue, queue, player.currentIndex, st.start, nextEnd);
+                }
+                return;
+            }
+            const delBtn = e.target.closest('.btn-queue-del');
+            if (delBtn) {
+                e.stopPropagation();
+                const idx = parseInt(delBtn.dataset.queueIndex || delBtn.dataset.index, 10);
+                if (!isNaN(idx)) player.removeFromQueue(idx);
+                return;
+            }
+            if (e.target.closest('.queue-select-chk') || e.target.closest('.queue-item-actions')) {
+                e.stopPropagation();
+                return;
+            }
+            const item = e.target.closest('.queue-item');
+            if (!item) return;
+            const idx = parseInt(item.dataset.queueIndex || item.dataset.index, 10);
+            if (isNaN(idx)) return;
+            if (isFullQueue && state.isQueueSelectMode) {
+                e.stopPropagation();
+                toggleQueueItemSelect(idx);
+                return;
+            }
+            player.playQueueIndex(idx);
+        });
+
+        container.addEventListener('change', (e) => {
+            const chk = e.target.closest('.queue-select-chk');
+            if (!chk) return;
+            e.stopPropagation();
+            const idx = parseInt(chk.dataset.queueIndex || chk.dataset.index, 10);
+            if (!isNaN(idx)) toggleQueueItemSelect(idx, chk.checked);
+        });
+
+        container.addEventListener('dragstart', (e) => {
+            const handle = e.target.closest('.queue-handle');
+            if (!handle) return;
+            const item = handle.closest('.queue-item');
+            if (!item) return;
+            const fromIdx = parseInt(item.dataset.queueIndex || item.dataset.index, 10);
+            if (isNaN(fromIdx)) return;
+            item.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', String(fromIdx));
+        });
+
+        container.addEventListener('dragend', () => {
+            stopAutoScroll();
+            container.querySelectorAll('.queue-item.drag-over-top, .queue-item.drag-over-bottom, .queue-item.dragging').forEach(el => {
+                el.classList.remove('drag-over-top', 'drag-over-bottom', 'dragging');
+            });
+        });
+
+        container.addEventListener('dragover', (e) => {
+            const item = e.target.closest('.queue-item');
+            if (!item) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const rect = item.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            if (e.clientY < midY) {
+                item.classList.add('drag-over-top');
+                item.classList.remove('drag-over-bottom');
+            } else {
+                item.classList.add('drag-over-bottom');
+                item.classList.remove('drag-over-top');
+            }
+
+            const cRect = container.getBoundingClientRect();
+            const edgeThreshold = 60;
+            if (e.clientY < cRect.top + edgeThreshold) {
+                if (!autoScrollTimer) {
+                    autoScrollTimer = setInterval(() => { container.scrollTop -= 12; }, 16);
+                }
+            } else if (e.clientY > cRect.bottom - edgeThreshold) {
+                if (!autoScrollTimer) {
+                    autoScrollTimer = setInterval(() => { container.scrollTop += 12; }, 16);
+                }
+            } else {
+                stopAutoScroll();
+            }
+        });
+
+        container.addEventListener('dragleave', (e) => {
+            const item = e.target.closest('.queue-item');
+            if (!item) return;
+            if (!item.contains(e.relatedTarget)) {
+                item.classList.remove('drag-over-top', 'drag-over-bottom');
+            }
+        });
+
+        container.addEventListener('drop', (e) => {
+            const item = e.target.closest('.queue-item');
+            if (!item) return;
+            e.preventDefault();
+            stopAutoScroll();
+            item.classList.remove('drag-over-top', 'drag-over-bottom');
+            const toIdx = parseInt(item.dataset.queueIndex || item.dataset.index, 10);
+            const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+            if (!isNaN(fromIdx) && !isNaN(toIdx) && fromIdx !== toIdx) {
+                player.moveQueueItem(fromIdx, toIdx);
+            }
+        });
+    }
+
+    function patchQueueActiveRow(container, prevIdx, nextIdx) {
+        if (!container) return false;
+        const nextRow = container.querySelector(`.queue-item[data-queue-index="${nextIdx}"]`);
+        if (nextIdx >= 0 && !nextRow) return false;
+
+        if (prevIdx !== nextIdx) {
+            container.querySelectorAll('.queue-item.active').forEach(el => el.classList.remove('active'));
+            container.querySelectorAll('.queue-item-status-tag').forEach(el => el.remove());
+
+            if (nextRow) {
+                nextRow.classList.add('active');
+                const titleRow = nextRow.querySelector('.queue-item-title-row');
+                if (titleRow) {
+                    titleRow.insertAdjacentHTML('beforeend', `<span class="queue-item-status-tag status-playing"><span class="eq-bar" style="height:8px;"></span><span>재생 중</span></span>`);
+                }
+            }
+            const upNextRow = container.querySelector(`.queue-item[data-queue-index="${nextIdx + 1}"]`);
+            if (upNextRow) {
+                const upTitleRow = upNextRow.querySelector('.queue-item-title-row');
+                if (upTitleRow) {
+                    upTitleRow.insertAdjacentHTML('beforeend', `<span class="queue-item-status-tag status-next">다음 곡</span>`);
+                }
+            }
+        }
+        return true;
+    }
+
+    function buildQueueWindowHtml(queue, curIdx, isFullQueue, start, end) {
+        let html = '';
+        if (start > 0) {
+            const morePrev = Math.min(PC_QUEUE_WINDOW_STEP, start);
+            html += `<button type="button" class="tracks-load-more-btn btn-queue-load-prev" style="width:100%; margin:0 0 6px;">이전 ${morePrev}곡 더 보기 (${start}곡 생략)</button>`;
+        }
+        for (let idx = start; idx < end; idx++) {
+            const song = queue[idx];
+            if (!song) continue;
+            const isCurrent = idx === curIdx;
+            const isNext = idx === curIdx + 1;
+            const isSelected = isFullQueue && state.selectedQueueIndices.has(idx);
+
+            let tagHtml = '';
+            if (isCurrent) {
+                tagHtml = `<span class="queue-item-status-tag status-playing">
+                    <span class="eq-bar" style="height:8px;"></span>
+                    <span>재생 중</span>
+                </span>`;
+            } else if (isNext) {
+                tagHtml = `<span class="queue-item-status-tag status-next">다음 곡</span>`;
+            }
+
+            const thumbUrl = `https://img.youtube.com/vi/${song.youtubeId}/mqdefault.jpg`;
+
+            html += `
+                <div class="queue-item ${isCurrent ? 'active' : ''} ${isSelected ? 'selected' : ''}" data-queue-index="${idx}" data-index="${idx}">
+                    <div class="queue-item-left">
+                        ${isFullQueue ? `<input type="checkbox" class="queue-select-chk" data-queue-index="${idx}" data-index="${idx}" ${isSelected ? 'checked' : ''}>` : ''}
+                        <span class="queue-item-index">${idx + 1}</span>
+                        <img class="queue-item-thumb" src="${thumbUrl}" alt="썸네일" loading="lazy">
+                        <div class="queue-item-meta">
+                            <div class="queue-item-title-row">
+                                <span class="queue-item-title" title="${escapeHtml(song.title)}">${escapeHtml(song.title)}</span>
+                                ${tagHtml}
+                            </div>
+                            <span class="queue-item-artist">${escapeHtml(song.artist)}</span>
+                        </div>
+                    </div>
+                    <div class="queue-item-actions">
+                        <button type="button" class="queue-btn-remove btn-queue-del" data-queue-index="${idx}" data-index="${idx}" title="대기열에서 제거">✕</button>
+                        <div class="queue-handle" data-queue-index="${idx}" data-index="${idx}" draggable="true" title="핸들을 잡고 드래그하여 순서 변경">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        if (end < queue.length) {
+            const remain = queue.length - end;
+            const moreNext = Math.min(PC_QUEUE_WINDOW_STEP, remain);
+            html += `<button type="button" class="tracks-load-more-btn btn-queue-load-next" style="width:100%; margin:6px 0 0;">다음 ${moreNext}곡 더 보기 (${remain}곡 남음)</button>`;
+        }
+        return html;
+    }
+
+    function renderQueueContainer(container, isFullQueue, queue, curIdx, forceStart = null, forceEnd = null) {
+        if (!container) return;
+        const key = isFullQueue ? 'full' : 'drawer';
+        initQueueContainerDelegation(container, isFullQueue);
+
+        if (queue.length === 0) {
+            container.innerHTML = '<div class="empty-state" style="padding: 36px 12px;"><div class="empty-state-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><p>대기열이 비어있습니다.</p></div>';
+            pcQueueRenderState[key] = { ver: pcQueueMutationVersion, len: 0, start: 0, end: 0, curIdx: -1, selectMode: state.isQueueSelectMode, selSize: state.selectedQueueIndices.size };
+            return;
+        }
+
+        const prev = pcQueueRenderState[key];
+        const selSize = isFullQueue ? state.selectedQueueIndices.size : 0;
+        const selectMode = isFullQueue ? !!state.isQueueSelectMode : false;
+
+        if (forceStart === null && forceEnd === null && prev &&
+            prev.ver === pcQueueMutationVersion &&
+            prev.len === queue.length &&
+            prev.selectMode === selectMode &&
+            prev.selSize === selSize &&
+            curIdx >= prev.start && curIdx < prev.end &&
+            container.querySelector('.queue-item')) {
+            if (patchQueueActiveRow(container, prev.curIdx, curIdx)) {
+                prev.curIdx = curIdx;
+                return;
+            }
+        }
+
+        const start = forceStart !== null ? Math.max(0, forceStart) : Math.max(0, (curIdx >= 0 ? curIdx : 0) - 25);
+        const end = forceEnd !== null ? Math.min(queue.length, forceEnd) : Math.min(queue.length, start + PC_QUEUE_WINDOW_SIZE);
+        container.innerHTML = buildQueueWindowHtml(queue, curIdx, isFullQueue, start, end);
+        pcQueueRenderState[key] = { ver: pcQueueMutationVersion, len: queue.length, start, end, curIdx, selectMode, selSize };
     }
 
     function renderQueue(autoScroll = true) {
@@ -1804,209 +2113,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dom.drawerQueueCount) dom.drawerQueueCount.textContent = `${queue.length}곡`;
         if (dom.queueBadgeCount) dom.queueBadgeCount.textContent = `${queue.length}`;
 
-        if (!isPcQueueVisible()) {
-            pcQueueDomDirty = true;
-            return;
+        const fullOpen = isPcFullQueueOpen();
+        const drawerOpen = isPcDrawerQueueOpen();
+
+        if (!fullOpen) pcQueueFullDirty = true;
+        if (!drawerOpen) pcQueueDrawerDirty = true;
+
+        if (fullOpen && dom.fullQueueList) {
+            pcQueueFullDirty = false;
+            renderQueueContainer(dom.fullQueueList, true, queue, curIdx);
         }
-        pcQueueDomDirty = false;
-
-        if (queue.length === 0) {
-            const emptyHtml = '<div class="empty-state" style="padding: 36px 12px;"><div class="empty-state-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><p>대기열이 비어있습니다.</p></div>';
-            if (dom.fullQueueList) dom.fullQueueList.innerHTML = emptyHtml;
-            if (dom.drawerQueueList) dom.drawerQueueList.innerHTML = emptyHtml;
-            return;
-        }
-
-        const buildQueueHtml = (isFullQueue = false) => {
-            return queue.map((song, idx) => {
-                const isCurrent = idx === curIdx;
-                const isNext = idx === curIdx + 1;
-                const isSelected = isFullQueue && state.selectedQueueIndices.has(idx);
-
-                let tagHtml = '';
-                if (isCurrent) {
-                    tagHtml = `<span class="queue-item-status-tag status-playing">
-                        <span class="eq-bar" style="height:8px;"></span>
-                        <span>재생 중</span>
-                    </span>`;
-                } else if (isNext) {
-                    tagHtml = `<span class="queue-item-status-tag status-next">다음 곡</span>`;
-                }
-
-                const thumbUrl = `https://img.youtube.com/vi/${song.youtubeId}/mqdefault.jpg`;
-
-                return `
-                    <div class="queue-item ${isCurrent ? 'active' : ''} ${isSelected ? 'selected' : ''}" data-index="${idx}">
-                        <div class="queue-item-left">
-                            ${isFullQueue ? `<input type="checkbox" class="queue-select-chk" data-index="${idx}" ${isSelected ? 'checked' : ''}>` : ''}
-                            <span class="queue-item-index">${idx + 1}</span>
-                            <img class="queue-item-thumb" src="${thumbUrl}" alt="썸네일" loading="lazy">
-                            <div class="queue-item-meta">
-                                <div class="queue-item-title-row">
-                                    <span class="queue-item-title" title="${song.title}">${song.title}</span>
-                                    ${tagHtml}
-                                </div>
-                                <span class="queue-item-artist">${song.artist}</span>
-                            </div>
-                        </div>
-                        <div class="queue-item-actions" onclick="event.stopPropagation();">
-                            <button class="queue-btn-remove btn-queue-del" data-index="${idx}" title="대기열에서 제거">✕</button>
-                            <div class="queue-handle" data-index="${idx}" draggable="true" title="핸들을 잡고 드래그하여 순서 변경">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        const attachQueueListeners = (container) => {
-            if (!container) return;
-
-            // 클릭 시 해당 트랙 재생 혹은 대기열 선택 모드일 때 선택 토글
-            container.querySelectorAll('.queue-item').forEach(item => {
-                const idx = parseInt(item.dataset.index, 10);
-                const leftArea = item.querySelector('.queue-item-left');
-
-                const handleItemClick = (e) => {
-                    if (container === dom.fullQueueList && state.isQueueSelectMode) {
-                        e.stopPropagation();
-                        toggleQueueItemSelect(idx);
-                        return;
-                    }
-                    player.playQueueIndex(idx);
-                };
-
-                if (leftArea) {
-                    leftArea.addEventListener('click', handleItemClick);
-                } else {
-                    item.addEventListener('click', handleItemClick);
-                }
-
-                // 체크박스 클릭
-                const chk = item.querySelector('.queue-select-chk');
-                if (chk) {
-                    chk.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                    });
-                    chk.addEventListener('change', (e) => {
-                        e.stopPropagation();
-                        toggleQueueItemSelect(idx, chk.checked);
-                    });
-                }
-            });
-
-            // 마우스 드래그앤드롭(Drag & Drop) 순서 실시간 재배치 (핸들 ☰ 전용 & Edge 연속 자동 스크롤)
-            let queueAutoScrollInterval = null;
-            const stopQueueAutoScroll = () => {
-                if (queueAutoScrollInterval) {
-                    clearInterval(queueAutoScrollInterval);
-                    queueAutoScrollInterval = null;
-                }
-            };
-
-            container.querySelectorAll('.queue-item').forEach(item => {
-                const handle = item.querySelector('.queue-handle');
-                if (handle) {
-                    handle.setAttribute('draggable', 'true');
-
-                    handle.addEventListener('dragstart', (e) => {
-                        const fromIdx = parseInt(item.dataset.index, 10);
-                        item.classList.add('dragging');
-                        e.dataTransfer.effectAllowed = 'move';
-                        e.dataTransfer.setData('text/plain', String(fromIdx));
-                    });
-
-                    handle.addEventListener('dragend', () => {
-                        stopQueueAutoScroll();
-                        container.querySelectorAll('.queue-item').forEach(el => {
-                            el.classList.remove('drag-over-top', 'drag-over-bottom', 'dragging');
-                        });
-                    });
-                }
-
-                item.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = 'move';
-                    const rect = item.getBoundingClientRect();
-                    const midY = rect.top + rect.height / 2;
-                    if (e.clientY < midY) {
-                        item.classList.add('drag-over-top');
-                        item.classList.remove('drag-over-bottom');
-                    } else {
-                        item.classList.add('drag-over-bottom');
-                        item.classList.remove('drag-over-top');
-                    }
-
-                    // 가장자리(Edge) 연속 자동 스크롤 (상단/하단 60px 내 유지 시)
-                    const cRect = container.getBoundingClientRect();
-                    const edgeThreshold = 60;
-                    if (e.clientY < cRect.top + edgeThreshold) {
-                        if (!queueAutoScrollInterval) {
-                            queueAutoScrollInterval = setInterval(() => {
-                                container.scrollTop -= 12;
-                            }, 16);
-                        }
-                    } else if (e.clientY > cRect.bottom - edgeThreshold) {
-                        if (!queueAutoScrollInterval) {
-                            queueAutoScrollInterval = setInterval(() => {
-                                container.scrollTop += 12;
-                            }, 16);
-                        }
-                    } else {
-                        stopQueueAutoScroll();
-                    }
-                });
-
-                item.addEventListener('dragleave', () => {
-                    item.classList.remove('drag-over-top', 'drag-over-bottom');
-                });
-
-                item.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    stopQueueAutoScroll();
-                    item.classList.remove('drag-over-top', 'drag-over-bottom');
-                    const toIdx = parseInt(item.dataset.index, 10);
-                    const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
-
-                    if (!isNaN(fromIdx) && !isNaN(toIdx) && fromIdx !== toIdx) {
-                        player.moveQueueItem(fromIdx, toIdx);
-                    }
-                });
-            });
-
-            // 개별 삭제 버튼
-            container.querySelectorAll('.btn-queue-del').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const idx = parseInt(btn.dataset.index, 10);
-                    player.removeFromQueue(idx);
-                });
-            });
-        };
-
-        if (dom.fullPlayerModal && dom.fullPlayerModal.classList.contains('open') && !dom.fullPlayerModal.classList.contains('hide-queue')) {
-            if (dom.fullQueueList) dom.fullQueueList.innerHTML = buildQueueHtml(true);
-            attachQueueListeners(dom.fullQueueList);
-        }
-        if (dom.queueDrawer && dom.queueDrawer.classList.contains('open')) {
-            if (dom.drawerQueueList) dom.drawerQueueList.innerHTML = buildQueueHtml(false);
-            attachQueueListeners(dom.drawerQueueList);
+        if (drawerOpen && dom.drawerQueueList) {
+            pcQueueDrawerDirty = false;
+            renderQueueContainer(dom.drawerQueueList, false, queue, curIdx);
         }
 
-        // 재생 중인 트랙으로 스크롤 (열려있는 서랍 및 전체화면 패널)
         if (autoScroll) {
-            if (dom.queueDrawer && dom.queueDrawer.classList.contains('open')) {
-                requestAnimationFrame(() => {
-                    scrollPcQueueToActiveTrack('drawer', true);
-                });
+            if (drawerOpen) {
+                requestAnimationFrame(() => { scrollPcQueueToActiveTrack('drawer', true); });
             }
-            if (dom.fullPlayerModal && dom.fullPlayerModal.classList.contains('open') && !dom.fullPlayerModal.classList.contains('hide-queue')) {
-                requestAnimationFrame(() => {
-                    scrollPcQueueToActiveTrack('full', true);
-                });
+            if (fullOpen) {
+                requestAnimationFrame(() => { scrollPcQueueToActiveTrack('full', true); });
             }
         }
     }
@@ -2213,8 +2340,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const seekTime = duration * pos;
 
                 // UI 실시간 반응 (드래그 중 매끄러운 진행바 및 시간 표시)
-                if (dom.progressBarFill) dom.progressBarFill.style.width = `${pos * 100}%`;
-                if (dom.miniProgressBar) dom.miniProgressBar.style.width = `${pos * 100}%`;
+                setPcProgressVisual(pos);
                 if (!isMini && dom.currentTimeText) {
                     dom.currentTimeText.textContent = formatTime(seekTime);
                 }
@@ -2389,7 +2515,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateFullPlayerQueueToggleBtn();
                 syncDockTransition();
                 if (!dom.fullPlayerModal.classList.contains('hide-queue')) {
-                    if (pcQueueDomDirty) renderQueue(false);
+                    if (pcQueueFullDirty) renderQueue(false);
                     requestAnimationFrame(() => scrollPcQueueToActiveTrack('full', false));
                     setTimeout(() => scrollPcQueueToActiveTrack('full', true), 120);
                     setTimeout(() => scrollPcQueueToActiveTrack('full', true), 360);
@@ -2756,7 +2882,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 btnAutoFetch.textContent = '분석 중...';
                 try {
                     let data = null;
-                    const isWeb = (window.location.port !== '8888');
+                    if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                        await window.StorageManager.probeLocalServer();
+                    }
+                    const isWeb = !isLocalDesktopServer();
 
                     if (!isWeb) {
                         try {
@@ -3020,6 +3149,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 플레이어 커스텀 이벤트 수신
         window.addEventListener('stellplay:trackChanged', () => {
+            lastPcCurSec = -1;
+            lastPcDurSec = -1;
+            lastPcSabiRem = null;
             updatePlayerUIState();
             if (dom.fullPlayerModal && dom.fullPlayerModal.classList.contains('open') && state.fullPlayerViewMode === 'video') {
                 dockPcPlayer(true);
@@ -3134,23 +3266,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.addEventListener('stellplay:queueUpdated', () => {
+            pcQueueMutationVersion++;
             renderQueue();
         });
 
         window.addEventListener('stellplay:timeUpdate', (e) => {
-            if (isScrubbingProgress) return;
+            if (isScrubbingProgress || document.hidden) return;
             const { currentTime, duration, progress, sabiRemaining } = e.detail;
 
-            // 시크바 진행도
-            dom.progressBarFill.style.width = `${progress}%`;
-            dom.miniProgressBar.style.width = `${progress}%`;
-            dom.currentTimeText.textContent = formatTime(currentTime);
-            if (duration > 0 && dom.totalDurationText) {
-                dom.totalDurationText.textContent = formatTime(duration);
+            // 시크바 진행도 (GPU scaleX 합성 전용)
+            setPcProgressVisual((progress || 0) / 100);
+            const curSec = Math.floor(currentTime || 0);
+            if (curSec !== lastPcCurSec && dom.currentTimeText) {
+                lastPcCurSec = curSec;
+                dom.currentTimeText.textContent = formatTime(curSec);
+            }
+            const durSec = Math.floor(duration || 0);
+            if (durSec > 0 && durSec !== lastPcDurSec && dom.totalDurationText) {
+                lastPcDurSec = durSec;
+                dom.totalDurationText.textContent = formatTime(durSec);
             }
 
             // 사비 남은 시간 인디케이터
-            if (sabiRemaining !== null) {
+            if (sabiRemaining !== null && sabiRemaining !== lastPcSabiRem && dom.fullSabiIndicator) {
+                lastPcSabiRem = sabiRemaining;
                 dom.fullSabiIndicator.textContent = `후렴구 재생 중 (${sabiRemaining}초 남음)`;
             }
         });
@@ -3163,6 +3302,11 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' || e.keyCode === 27) {
                 // 1. 활성화된 모달 닫기 (최상위 z-index 모달 우선)
+                const modalPcBackup = document.getElementById('modal-pc-backup-clipboard');
+                if (modalPcBackup && modalPcBackup.classList.contains('open')) {
+                    modalPcBackup.classList.remove('open');
+                    return;
+                }
                 const modalCreatePl = document.getElementById('modal-create-playlist');
                 if (modalCreatePl && modalCreatePl.classList.contains('open')) {
                     closeCreateOrRenamePlaylistModal();
@@ -3430,7 +3574,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.add('full-player-open');
         document.body.classList.add('full-player-open');
         document.body.style.overflow = 'hidden';
-        if (pcQueueDomDirty && !dom.fullPlayerModal.classList.contains('hide-queue')) {
+        if (pcQueueFullDirty && !dom.fullPlayerModal.classList.contains('hide-queue')) {
             renderQueue(false);
         }
         if (dom.openFullPlayerBtn) {
@@ -4753,12 +4897,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const durationStr = formatTime(song.duration);
 
         return `
-            <div class="pl-add-track-item ${isChecked ? 'selected' : ''} ${isAlready ? 'already-added' : ''}" data-song-id="${song.id}">
+            <div class="pl-add-track-item ${isChecked ? 'selected' : ''} ${isAlready ? 'already-added' : ''}" data-song-id="${escapeHtml(song.id)}">
                 <input type="checkbox" class="pl-add-checkbox" ${isAlready ? 'disabled checked' : (isChecked ? 'checked' : '')} style="cursor: pointer;">
-                <img class="pl-add-thumb" src="${thumbUrl}" alt="${song.title}" loading="lazy">
+                <img class="pl-add-thumb" src="${thumbUrl}" alt="${escapeHtml(song.title)}" loading="lazy">
                 <div class="pl-add-meta">
-                    <div class="pl-add-title">${song.title}</div>
-                    <div class="pl-add-artist">${song.artist}${song.originalArtist ? ' · ' + song.originalArtist : ''}</div>
+                    <div class="pl-add-title">${escapeHtml(song.title)}</div>
+                    <div class="pl-add-artist">${escapeHtml(song.artist)}${song.originalArtist ? ' · ' + escapeHtml(song.originalArtist) : ''}</div>
                 </div>
                 <div style="font-size: 0.78rem; color: var(--text-muted); margin-right: 8px;">${durationStr}</div>
                 ${isAlready ? '<span class="badge-already-in-pl">✓ 이미 수록됨</span>' : ''}
@@ -5265,9 +5409,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnSabiReset) {
         btnSabiReset.addEventListener('click', () => {
             if (!currentSabiSong) return;
-            const customSabis = window.StorageManager.getCustomSabis();
-            delete customSabis[currentSabiSong.id];
-            localStorage.setItem('stellplay_custom_sabis', JSON.stringify(customSabis));
+            if (window.StorageManager && typeof window.StorageManager.deleteCustomSabi === 'function') {
+                window.StorageManager.deleteCustomSabi(currentSabiSong.id);
+            }
+            const baseCatalog = (typeof window.DEFAULT_SONGS !== 'undefined' && Array.isArray(window.DEFAULT_SONGS))
+                ? window.DEFAULT_SONGS.find(s => s.id === currentSabiSong.id)
+                : null;
+            const defaultSabi = baseCatalog && baseCatalog.sabi ? { ...baseCatalog.sabi } : null;
+            currentSabiSong.sabi = defaultSabi;
+            if (player.currentSong && player.currentSong.id === currentSabiSong.id) {
+                player.currentSong.sabi = defaultSabi;
+                updatePlayerUIState();
+            }
             showToast('사비 구간이 기본값으로 복원되었습니다.');
             closeSabiEditor();
             refreshTrackList();
@@ -5282,16 +5435,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================================================================
     // 5.4 인페이지 설정 탭 제어 (Settings Tab View)
     // ===================================================================
+    let lastPcCrossfadeVal = 5;
     function loadSettingsView() {
         const settings = window.StorageManager.getSettings();
-        const crossfadeVal = settings.crossfade !== undefined ? settings.crossfade : 0;
+        const rawCf = settings.crossfade !== undefined ? Number(settings.crossfade) : 5;
+        const crossfadeVal = (!Number.isFinite(rawCf) || rawCf <= 0) ? 0 : Math.max(3, Math.min(15, Math.round(rawCf)));
+        lastPcCrossfadeVal = crossfadeVal;
         const sabiDurVal = settings.sabiDuration !== undefined ? settings.sabiDuration : 35;
-        const engineVal = settings.engine || 'audio';
+        const engineVal = settings.engineMode || settings.engine || 'audio';
 
         const sliderCrossfade = document.getElementById('setting-crossfade-slider');
         const badgeCrossfade = document.getElementById('setting-crossfade-val');
         if (sliderCrossfade) sliderCrossfade.value = crossfadeVal;
-        if (badgeCrossfade) badgeCrossfade.textContent = `${crossfadeVal}초`;
+        if (badgeCrossfade) badgeCrossfade.textContent = crossfadeVal === 0 ? '0초 (꺼짐)' : `${crossfadeVal}초`;
 
         const sliderSabiDur = document.getElementById('setting-sabi-dur-slider');
         const badgeSabiDur = document.getElementById('setting-sabi-dur-val');
@@ -5301,13 +5457,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectEngine = document.getElementById('setting-engine-select');
         if (selectEngine) selectEngine.value = engineVal;
 
-        const isPcDesktopClient = !!window.pywebview ||
-            window.location.hostname === 'localhost' ||
-            window.location.hostname === '127.0.0.1' ||
-            window.location.protocol === 'file:';
+        const isPcDesktopClient = isLocalDesktopServer();
         const ytHostRow = document.getElementById('pc-yt-host-settings-row');
         if (ytHostRow) {
             ytHostRow.style.display = isPcDesktopClient ? 'none' : '';
+        }
+        const btnPcRestoreToggle = document.getElementById('btn-pc-open-restore');
+        if (btnPcRestoreToggle) {
+            btnPcRestoreToggle.style.display = isPcDesktopClient ? '' : 'none';
         }
 
         const ytStdCheck = document.getElementById('setting-yt-standard-host');
@@ -5319,11 +5476,27 @@ document.addEventListener('DOMContentLoaded', () => {
         refreshPcUpdateInfoUI();
     }
 
+    window.addEventListener('stellplay:localServerDetected', () => {
+        const settingsView = document.getElementById('view-settings');
+        if (settingsView && settingsView.style.display !== 'none') {
+            loadSettingsView();
+        } else {
+            const isPcDesktopClient = isLocalDesktopServer();
+            const ytHostRow = document.getElementById('pc-yt-host-settings-row');
+            if (ytHostRow) ytHostRow.style.display = isPcDesktopClient ? 'none' : '';
+            const btnPcRestoreToggle = document.getElementById('btn-pc-open-restore');
+            if (btnPcRestoreToggle) btnPcRestoreToggle.style.display = isPcDesktopClient ? '' : 'none';
+        }
+    });
+
     // ===================================================================
     // 5.4.1 PC 클라이언트 실시간 버전 업데이트 / 패치노트 / 버전 선택 복원 제어
     // ===================================================================
     async function fetchPcUpdateInfoData() {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+            await window.StorageManager.probeLocalServer();
+        }
+        const isLocal = isLocalDesktopServer();
         if (isLocal) {
             try {
                 const r = await fetch(`/api/pc-update/info?t=${Date.now()}`, { cache: 'no-store' });
@@ -5337,13 +5510,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
             if (r.ok) {
                 const v = await r.json();
-                const verNum = v.otaVersion || CURRENT_PC_OTA_BUILD;
+                const verNum = v.pcOtaVersion || v.otaVersion || CURRENT_PC_OTA_BUILD;
                 return {
                     success: true,
-                    versionName: v.webVersionName || CURRENT_PC_VERSION,
+                    versionName: v.webVersionName || (v.apk && v.apk.versionName) || CURRENT_PC_VERSION,
                     currentVersion: verNum,
                     bundledVersion: verNum,
-                    otaReleaseDate: v.otaReleaseDate || '2026-11-30',
+                    otaReleaseDate: v.otaReleaseDate || '2026-12-28',
                     hasPrevious: false,
                     previousVersion: -1,
                     history: [{
@@ -5376,7 +5549,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const badgeEl = document.getElementById('pc-update-status-badge');
         const info = await fetchPcUpdateInfoData();
         if (verTextEl && info) {
-            const modeLabel = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'StellPlay Desktop' : 'StellPlay Web';
+            const modeLabel = isLocalDesktopServer() ? 'StellPlay Desktop' : 'StellPlay Web';
             verTextEl.textContent = `${modeLabel} v${info.versionName || CURRENT_PC_VERSION} (패치 #${info.currentVersion || CURRENT_PC_OTA_BUILD})`;
         }
         if (badgeEl) {
@@ -5394,7 +5567,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function checkPcUpdateNotificationOnStartup() {
         try {
-            const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                await window.StorageManager.probeLocalServer();
+            }
+            const isLocal = isLocalDesktopServer();
             let localOta = CURRENT_PC_OTA_BUILD;
             if (isLocal) {
                 const localInfo = await fetchPcUpdateInfoData();
@@ -5409,8 +5585,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch(remoteUrl, { cache: 'no-store' });
             if (!res.ok) return;
             const remote = await res.json();
-            const remoteOta = Number(remote.otaVersion || 0);
-            const remoteVerName = remote.webVersionName || remote.apkVersionName || '';
+            const remoteOta = Number(remote.pcOtaVersion || remote.otaVersion || 0);
+            const remoteVerName = remote.webVersionName || (remote.apk && remote.apk.versionName) || remote.apkVersionName || '';
             if (!remoteOta || remoteOta <= localOta) return;
 
             const badgeEl = document.getElementById('pc-update-status-badge');
@@ -5447,7 +5623,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnPcBannerApply) {
         btnPcBannerApply.addEventListener('click', async () => {
-            const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            const isLocal = isLocalDesktopServer();
             btnPcBannerApply.disabled = true;
             btnPcBannerApply.textContent = '적용 중...';
             if (isLocal) {
@@ -5487,7 +5663,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (badgeEl) badgeEl.textContent = '업데이트 확인 중...';
 
             try {
-                const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+                const isLocal = isLocalDesktopServer();
                 if (isLocal) {
                     const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store' });
                     if (r.ok) {
@@ -5616,7 +5792,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pcPatchnotesContent) pcPatchnotesContent.innerHTML = '<div style="color:var(--text-muted); padding:12px 0;">패치노트를 불러오는 중...</div>';
 
         let notesText = '';
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+            await window.StorageManager.probeLocalServer();
+        }
+        const isLocal = isLocalDesktopServer();
         if (isLocal) {
             try {
                 const r = await fetch(`/api/pc-update/patchnotes?t=${Date.now()}`, { cache: 'no-store' });
@@ -5627,7 +5806,10 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (_) {}
         }
         if (!notesText) {
-            for (const f of ['./patchnotes_pc.txt', './patchnotes_web.txt', './patchnotes_android.txt']) {
+            const noteOrder = isLocal
+                ? ['./patchnotes_pc.txt', './patchnotes_web.txt', './patchnotes_android.txt']
+                : ['./patchnotes_web.txt', './patchnotes_pc.txt', './patchnotes_android.txt'];
+            for (const f of noteOrder) {
                 try {
                     const r = await fetch(`${f}?t=${Date.now()}`, { cache: 'no-store' });
                     if (r.ok) {
@@ -5667,7 +5849,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isSubmittingPcBugReport = false;
 
     function buildPcBugDiagText() {
-        const isDesktop = !!(window.pywebview || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:');
+        const isDesktop = isLocalDesktopServer();
         const themeLabel = document.documentElement.getAttribute('data-theme') === 'light' ? '라이트' : '다크';
         const songTitle = (window.player && window.player.currentSong) ? `${window.player.currentSong.title} (${window.player.currentSong.artist})` : '없음';
         return [
@@ -5763,7 +5945,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnPcRollbackPrev = document.getElementById('btn-pc-rollback-previous');
 
     async function executePcRestoreVersion(targetVer, isQuickRollback = false) {
-        const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        const isLocal = isLocalDesktopServer();
         if (!isLocal) {
             showToast('버전 백업 복원 기능은 PC 클라이언트(로컬 서버) 환경에서 지원됩니다.');
             return;
@@ -5880,11 +6062,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const sliderCrossfade = document.getElementById('setting-crossfade-slider');
     if (sliderCrossfade) {
         sliderCrossfade.addEventListener('input', (e) => {
-            const sec = parseInt(e.target.value, 10);
+            let sec = parseInt(e.target.value, 10);
+            if (!Number.isFinite(sec) || sec <= 0) {
+                sec = 0;
+            } else if (sec < 3) {
+                sec = (lastPcCrossfadeVal >= 3) ? 0 : 3;
+                e.target.value = String(sec);
+            } else {
+                sec = Math.min(15, sec);
+            }
+            lastPcCrossfadeVal = sec;
             const badge = document.getElementById('setting-crossfade-val');
-            if (badge) badge.textContent = `${sec}초`;
+            if (badge) badge.textContent = sec === 0 ? '0초 (꺼짐)' : `${sec}초`;
             player.setCrossfade(sec);
-            window.StorageManager.setSetting('crossfade', sec);
         });
     }
 
@@ -5894,14 +6084,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const sec = parseInt(e.target.value, 10);
             const badge = document.getElementById('setting-sabi-dur-val');
             if (badge) badge.textContent = `${sec}초`;
-            window.StorageManager.setSetting('sabiDuration', sec);
+            if (player && typeof player.setSabiDuration === 'function') {
+                player.setSabiDuration(sec);
+            } else if (window.StorageManager) {
+                window.StorageManager.setSetting('sabiDuration', sec);
+            }
         });
     }
 
     const selectEngine = document.getElementById('setting-engine-select');
     if (selectEngine) {
         selectEngine.addEventListener('change', (e) => {
-            window.StorageManager.setSetting('engine', e.target.value);
             player.setEngineMode(e.target.value);
             showToast(e.target.value === 'audio' ? '재생 엔진이 고음질 오디오로 설정되었습니다.' : '재생 엔진이 유튜브 MV 영상으로 설정되었습니다.');
         });
@@ -5925,12 +6118,159 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- PC/모바일 호환 JSON 백업 & 복원 (stellplay-backup-v1) ---
+    function applyPcBackupRestore(parsed) {
+        if (!window.StorageManager || typeof window.StorageManager.importBackupData !== 'function') {
+            showToast('백업 복원 모듈을 찾을 수 없습니다.');
+            return false;
+        }
+        const res = window.StorageManager.importBackupData(parsed);
+        if (!res || !res.ok) {
+            showToast((res && res.error) || '유효하지 않은 백업 데이터입니다.');
+            return false;
+        }
+        if (typeof window.StorageManager.migrateSongIds === 'function' && typeof window.getAllSongs === 'function') {
+            try { window.StorageManager.migrateSongIds(window.getAllSongs()); } catch (_) {}
+        }
+        state.customGroups = loadCustomGroups();
+        state.tabColorOverrides = loadTabColorOverrides();
+        const restoredSettings = window.StorageManager.getSettings();
+        applyThemeMode(restoredSettings.theme || 'dark');
+        if (restoredSettings.crossfade !== undefined && typeof player.setCrossfade === 'function') {
+            player.setCrossfade(restoredSettings.crossfade);
+        }
+        if (restoredSettings.sabiDuration !== undefined && typeof player.setSabiDuration === 'function') {
+            player.setSabiDuration(Number(restoredSettings.sabiDuration));
+        }
+        if (restoredSettings.engineMode && typeof player.setEngineMode === 'function') {
+            player.setEngineMode(restoredSettings.engineMode);
+        }
+        refreshTrackList();
+        if (typeof renderPlaylistsOverview === 'function') renderPlaylistsOverview();
+        loadSettingsView();
+        const c = res.counts || {};
+        showToast(`백업 복원 완료 (즐겨찾기 ${c.favorites ?? 0}, 플리 ${c.playlists ?? 0}, 사비 ${c.customSabis ?? 0})`);
+        return true;
+    }
+
+    const btnBackupExportFile = document.getElementById('btn-pc-backup-export-file');
+    const btnBackupImportFile = document.getElementById('btn-pc-backup-import-file');
+    const inputBackupFile = document.getElementById('input-pc-backup-file');
+    const btnBackupClipModal = document.getElementById('btn-pc-backup-clipboard-modal');
+    const modalPcBackup = document.getElementById('modal-pc-backup-clipboard');
+    const btnClosePcBackup = document.getElementById('btn-close-pc-backup-modal');
+    const btnCancelPcBackup = document.getElementById('btn-cancel-pc-backup-modal');
+    const txtPcBackupExport = document.getElementById('pc-backup-export-text');
+    const txtPcBackupImport = document.getElementById('pc-backup-import-text');
+    const btnPcBackupCopy = document.getElementById('btn-pc-backup-copy');
+    const btnPcBackupPasteRestore = document.getElementById('btn-pc-backup-paste-restore');
+
+    if (btnBackupExportFile) {
+        btnBackupExportFile.addEventListener('click', () => {
+            if (!window.StorageManager || typeof window.StorageManager.exportBackupData !== 'function') return;
+            const payload = window.StorageManager.exportBackupData();
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            a.href = url;
+            a.download = `stellplay-backup-${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('백업 JSON 파일이 저장되었습니다.');
+        });
+    }
+    if (btnBackupImportFile && inputBackupFile) {
+        btnBackupImportFile.addEventListener('click', () => {
+            inputBackupFile.value = '';
+            inputBackupFile.click();
+        });
+        inputBackupFile.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    applyPcBackupRestore(parsed);
+                } catch (_) {
+                    showToast('JSON 형식이 올바르지 않습니다.');
+                }
+            };
+            reader.onerror = () => showToast('파일을 읽을 수 없습니다.');
+            reader.readAsText(file, 'utf-8');
+        });
+    }
+    if (btnBackupClipModal && modalPcBackup) {
+        btnBackupClipModal.addEventListener('click', () => {
+            if (txtPcBackupExport && window.StorageManager && typeof window.StorageManager.exportBackupData === 'function') {
+                txtPcBackupExport.value = JSON.stringify(window.StorageManager.exportBackupData(), null, 2);
+            }
+            if (txtPcBackupImport) txtPcBackupImport.value = '';
+            modalPcBackup.classList.add('open');
+        });
+    }
+    if (btnClosePcBackup && modalPcBackup) {
+        btnClosePcBackup.addEventListener('click', () => modalPcBackup.classList.remove('open'));
+    }
+    if (btnCancelPcBackup && modalPcBackup) {
+        btnCancelPcBackup.addEventListener('click', () => modalPcBackup.classList.remove('open'));
+    }
+    if (modalPcBackup) {
+        modalPcBackup.addEventListener('click', (e) => {
+            if (e.target === modalPcBackup) modalPcBackup.classList.remove('open');
+        });
+    }
+    if (btnPcBackupCopy && txtPcBackupExport) {
+        btnPcBackupCopy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(txtPcBackupExport.value);
+                showToast('백업 텍스트가 클립보드에 복사되었습니다.');
+            } catch (_) {
+                txtPcBackupExport.select();
+                try { document.execCommand('copy'); showToast('백업 텍스트가 복사되었습니다.'); } catch (__) { showToast('복사에 실패했습니다.'); }
+            }
+        });
+    }
+    if (btnPcBackupPasteRestore && txtPcBackupImport) {
+        btnPcBackupPasteRestore.addEventListener('click', () => {
+            const raw = txtPcBackupImport.value.trim();
+            if (!raw) {
+                showToast('복원할 백업 텍스트를 붙여넣어 주세요.');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (applyPcBackupRestore(parsed) && modalPcBackup) {
+                    modalPcBackup.classList.remove('open');
+                }
+            } catch (_) {
+                showToast('JSON 형식이 올바르지 않습니다. 전체 백업 텍스트를 붙여넣어 주세요.');
+            }
+        });
+    }
+
     const btnSettingsClearCache = document.getElementById('btn-settings-clear-cache');
     if (btnSettingsClearCache) {
         btnSettingsClearCache.addEventListener('click', () => {
-            if (confirm('로컬에 저장된 재생 설정 및 임시 데이터를 초기화하시겠습니까?')) {
-                localStorage.clear();
-                alert('초기화가 완료되었습니다. 페이지를 새로고침합니다.');
+            if (confirm('재생 설정 및 임시 캐시를 초기화하시겠습니까?\n(즐겨찾기·플레이리스트·커스텀 곡·사비 데이터는 안전하게 유지됩니다.)')) {
+                const KEYS_TO_RESET = [
+                    'stellplay_settings',
+                    'stellplay_last_state',
+                    'stellplay_last_sync',
+                    'stellplay_auto_songs',
+                    'stellplay_auto_detected_songs',
+                    'stellplay_dismissed_pc_ota',
+                    'stellplay_force_pc',
+                    'stellplay_force_mobile'
+                ];
+                KEYS_TO_RESET.forEach(k => {
+                    try { localStorage.removeItem(k); } catch (_) {}
+                });
+                alert('재생 설정 및 임시 캐시 초기화가 완료되었습니다. 페이지를 새로고침합니다.');
                 window.location.reload();
             }
         });
@@ -6009,8 +6349,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="hidden-song-left">
                     ${thumbUrl ? `<img class="hidden-song-thumb" src="${thumbUrl}" alt="" loading="lazy">` : ''}
                     <div class="hidden-song-meta">
-                        <div class="hidden-song-title">${song.title}</div>
-                        <div class="hidden-song-artist">${song.artist}</div>
+                        <div class="hidden-song-title">${escapeHtml(song.title)}</div>
+                        <div class="hidden-song-artist">${escapeHtml(song.artist)}</div>
                     </div>
                 </div>
                 <button type="button" class="btn-restore-single" data-id="${id}" title="이 곡 복원">복원</button>
@@ -6403,7 +6743,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             let data = null;
-            const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                await window.StorageManager.probeLocalServer();
+            }
+            const isLocal = isLocalDesktopServer();
             const customChannelsPayload = [];
             (state.customGroups || []).forEach(g => {
                 if (Array.isArray(g.channels) && g.channels.length > 0) {
