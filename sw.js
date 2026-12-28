@@ -1,5 +1,5 @@
-// StellPlay PC Web - Service Worker (v37 Network-First No-Cache)
-const CACHE_NAME = 'stellplay-pc-web-v37';
+// StellPlay PC Web - Service Worker (v38 Network-First No-Cache)
+const CACHE_NAME = 'stellplay-pc-web-v38';
 const SHELL_ASSETS = [
   './',
   './index.html',

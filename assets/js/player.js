@@ -42,6 +42,7 @@ class MusicPlayer {
         this._lastSwitchResumeTime = null;
         this._pendingMetadataSeekHandler = null;
         this._usingYoutubeFallback = false;
+        this._fallbackTrackOnly = false;
         this._isSwitchingEngine = false;
         this._engineSwitchSeq = 0;
 
@@ -52,18 +53,51 @@ class MusicPlayer {
         this.isDeckBReady = false;
         this.activeDeckId = 'A'; // 'A' | 'B'
         this._ytApiReady = false;
+        this._ytInitStarted = false;
         this._deckBInitializing = false;
         this._ytHost = 'https://www.youtube-nocookie.com';
         this._getPlayerVars = null;
 
-        // 1. 네이티브 오디오 엘리먼트 초기화 (Zero-Ad 모드 - 데스크톱 백엔드 전용)
-        this.audioElement = new Audio();
-        this.audioElement.preload = 'auto';
-        this.audioElement.volume = this.volume / 100;
-        this.setupAudioElement();
+        // 1. 듀얼 네이티브 오디오 덱 초기화 (Zero-Ad 모드 - 데스크톱 백엔드 전용 크로스페이드)
+        this.audioDeckA = new Audio();
+        this.audioDeckA.preload = 'auto';
+        this.audioDeckA.volume = this._getMasterAudioVolume();
+        this.audioDeckB = new Audio();
+        this.audioDeckB.preload = 'auto';
+        this.audioDeckB.volume = 0;
+        this.activeAudioDeckId = 'A'; // 'A' | 'B'
+        this._audioCrossfadeTimer = null;
+        this._audioCrossfadeWaitTimer = null;
+        this._audioCrossfadeProgress = 0;
+        this._standbyAudioCleanup = null;
+        this._isSwappingAudioDeck = false;
+        this._pendingMetadataSeekEl = null;
+        this._prefetchTimer = null;
+        this._lastPrefetchKey = null;
+        this.setupAudioDeck('A', this.audioDeckA);
+        this.setupAudioDeck('B', this.audioDeckB);
 
-        // 2. YouTube IFrame API 초기화 (듀얼 덱 크로스페이드 및 MV 뷰어)
-        this.initYouTubeAPI();
+        // 2. YouTube IFrame API 초기화 (데스크톱 Zero-Ad 모드에서는 지연 로드, 순수 웹/MV 모드에서는 즉시 로드)
+        const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim();
+        const shouldDeferYt = this.engineMode === 'audio' && (this.hasLocalApi || !!pcServer);
+        if (shouldDeferYt) {
+            setTimeout(() => {
+                if (this.queue.length === 0 && window.getAllSongs) {
+                    this.setQueue(window.getAllSongs(), 0, false);
+                }
+                window.dispatchEvent(new CustomEvent('stellplay:ready'));
+            }, 0);
+            if (window.StorageManager && typeof window.StorageManager.probeLocalServer === 'function') {
+                Promise.resolve(window.StorageManager.probeLocalServer()).then((available) => {
+                    const livePcServer = (localStorage.getItem('stellplay_pc_server') || '').trim();
+                    if (!available && !livePcServer) {
+                        this._ensureYouTubeInitialized();
+                    }
+                }).catch(() => {});
+            }
+        } else {
+            this._ensureYouTubeInitialized();
+        }
 
         // 3. PC 전용 키보드 단축키 등록
         this.initKeyboardShortcuts();
@@ -71,6 +105,26 @@ class MusicPlayer {
         // 4. 제로 광고 스마트 쉴드 (Zero-Ad Smart Shield) 초기화
         this.isAdShieldActive = false;
         this.initAdShield();
+
+        // 5. Windows SMTC & 데스크톱 전역 단축키/트레이 브릿지
+        this._lastMediaPosSyncAt = 0;
+        window.addEventListener('stellplay:playStateChanged', (e) => {
+            const playing = !!(e && e.detail && e.detail.isPlaying);
+            this.updateMediaSessionPlaybackState(playing);
+        });
+        window.__stellplayDesktopAction = (action) => {
+            if (action === 'toggle') {
+                this.togglePlay();
+            } else if (action === 'play') {
+                if (!this.isPlaying) this.togglePlay();
+            } else if (action === 'pause') {
+                if (this.isPlaying) this.togglePlay();
+            } else if (action === 'next') {
+                this.playNext();
+            } else if (action === 'prev') {
+                this.playPrev();
+            }
+        };
     }
 
     normalizeCrossfadeSec(seconds) {
@@ -80,8 +134,14 @@ class MusicPlayer {
     }
 
     get hasLocalApi() {
-        if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;
-        return !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
+        if (window.StorageManager && window.StorageManager._localServerAvailable === false) return false;
+        if (window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed()) {
+            return true;
+        }
+        if (window.StorageManager && typeof window.StorageManager.getLocalSessionToken === 'function' && window.StorageManager.getLocalSessionToken()) {
+            return true;
+        }
+        return typeof window.pywebview !== 'undefined' || !!window.__STELLPLAY_DESKTOP__;
     }
 
     get isWeb() {
@@ -95,28 +155,64 @@ class MusicPlayer {
         return pcServer ? `${pcServer}/api/audio?id=${youtubeId}` : null;
     }
 
+    get audioElement() {
+        return this.activeAudioDeckId === 'A' ? this.audioDeckA : this.audioDeckB;
+    }
+
+    get standbyAudioElement() {
+        return this.activeAudioDeckId === 'A' ? this.audioDeckB : this.audioDeckA;
+    }
+
+    _getMasterAudioVolume() {
+        return this.isMuted ? 0 : Math.max(0, Math.min(1, this.volume / 100));
+    }
+
+    _applyActiveAudioCrossfadeVolumes() {
+        const activeAudio = this.audioElement;
+        const standbyAudio = this.standbyAudioElement;
+        if (!activeAudio || !standbyAudio) return;
+        const masterVol = this._getMasterAudioVolume();
+        const t = Math.max(0, Math.min(1, this._audioCrossfadeProgress || 0));
+        activeAudio.muted = this.isMuted;
+        standbyAudio.muted = this.isMuted;
+        activeAudio.volume = Math.max(0, Math.min(1, masterVol * Math.cos(t * Math.PI / 2)));
+        standbyAudio.volume = Math.max(0, Math.min(1, masterVol * Math.sin(t * Math.PI / 2)));
+    }
+
+    _resetStandbyAudio(el) {
+        if (!el) return;
+        try { el.pause(); } catch (_) {}
+        try { el.volume = 0; } catch (_) {}
+        try { el.removeAttribute('src'); } catch (_) {}
+        try { el.load(); } catch (_) {}
+    }
+
     _clearPendingMetadataSeek() {
-        if (this._pendingMetadataSeekHandler && this.audioElement) {
+        if (this._pendingMetadataSeekHandler && this._pendingMetadataSeekEl) {
             try {
-                this.audioElement.removeEventListener('loadedmetadata', this._pendingMetadataSeekHandler);
+                this._pendingMetadataSeekEl.removeEventListener('loadedmetadata', this._pendingMetadataSeekHandler);
             } catch (_) {}
         }
         this._pendingMetadataSeekHandler = null;
+        this._pendingMetadataSeekEl = null;
     }
 
-    _scheduleAudioMetadataSeek(seconds, guardFn = null) {
+    _scheduleAudioMetadataSeek(seconds, guardFn = null, targetAudio = null) {
         this._clearPendingMetadataSeek();
-        if (!this.audioElement || !(seconds > 0)) return;
+        const el = targetAudio || this.audioElement;
+        if (!el || !(seconds > 0)) return;
         const applySeek = () => {
             this._pendingMetadataSeekHandler = null;
+            this._pendingMetadataSeekEl = null;
             if (guardFn && !guardFn()) return;
-            try { this.audioElement.currentTime = seconds; } catch (_) {}
+            try { el.currentTime = seconds; } catch (_) {}
         };
-        if (this.audioElement.readyState >= 1) {
+        if (el.readyState >= 1) {
             applySeek();
         } else {
             this._pendingMetadataSeekHandler = applySeek;
-            this.audioElement.addEventListener('loadedmetadata', applySeek, { once: true });
+            this._pendingMetadataSeekEl = el;
+            el.addEventListener('loadedmetadata', applySeek, { once: true });
         }
     }
 
@@ -130,13 +226,46 @@ class MusicPlayer {
             clearInterval(this._crossfadeTimer);
             this._crossfadeTimer = null;
         }
+        if (this._audioCrossfadeWaitTimer) {
+            clearInterval(this._audioCrossfadeWaitTimer);
+            this._audioCrossfadeWaitTimer = null;
+        }
+        if (this._audioCrossfadeTimer) {
+            clearInterval(this._audioCrossfadeTimer);
+            this._audioCrossfadeTimer = null;
+        }
+        if (this._standbyAudioCleanup) {
+            try { this._standbyAudioCleanup(); } catch (_) {}
+            this._standbyAudioCleanup = null;
+        }
         if (this._fadeInTimer) {
             clearInterval(this._fadeInTimer);
             this._fadeInTimer = null;
         }
+        this._audioCrossfadeProgress = 0;
+
+        // 오디오 듀얼 덱 정리 및 마스터 볼륨 복원
+        const standbyAudio = this.standbyAudioElement;
+        const activeAudio = this.audioElement;
+        if (standbyAudio && (standbyAudio.src || !standbyAudio.paused)) {
+            this._resetStandbyAudio(standbyAudio);
+        }
+        if (activeAudio && !this.isCrossfading) {
+            try {
+                activeAudio.muted = this.isMuted;
+                activeAudio.volume = this._getMasterAudioVolume();
+            } catch (_) {}
+        }
+
         if (this.isCrossfading) {
             this.isCrossfading = false;
             this.isTransitioningSabi = false;
+            if (activeAudio) {
+                try {
+                    activeAudio.muted = this.isMuted;
+                    activeAudio.volume = this._getMasterAudioVolume();
+                } catch (_) {}
+            }
             const standbyDeck = this.standbyDeck;
             const activeDeck = this.activeDeck;
             if (standbyDeck) {
@@ -192,42 +321,53 @@ class MusicPlayer {
     }
 
     get isUsingAudioElement() {
-        if (this._usingYoutubeFallback) return false;
+        if (this._usingYoutubeFallback || this._fallbackTrackOnly) return false;
         const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim();
         return this.engineMode === 'audio' && (this.hasLocalApi || !!pcServer);
     }
 
-    setupAudioElement() {
-        this.audioElement.addEventListener('play', () => {
+    setupAudioDeck(deckId, el) {
+        if (!el) return;
+        el.addEventListener('play', () => {
+            if (deckId !== this.activeAudioDeckId) return;
             if (!this.isUsingAudioElement) return;
             this.isPlaying = true;
             this.startTimeUpdater();
+            this._scheduleNextTracksPrefetch();
             window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
         });
 
-        this.audioElement.addEventListener('pause', () => {
-            if (!this.isUsingAudioElement || this._isSwitchingEngine) return;
+        el.addEventListener('pause', () => {
+            if (deckId !== this.activeAudioDeckId) return;
+            if (!this.isUsingAudioElement || this._isSwitchingEngine || this._isSwappingAudioDeck) return;
             this.isPlaying = false;
+            if (this._prefetchTimer) {
+                clearTimeout(this._prefetchTimer);
+                this._prefetchTimer = null;
+            }
             this.stopTimeUpdater();
             window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: false } }));
         });
 
-        this.audioElement.addEventListener('ended', () => {
-            if (!this.isUsingAudioElement || this._isSwitchingEngine) return;
+        el.addEventListener('ended', () => {
+            if (deckId !== this.activeAudioDeckId) return;
+            if (!this.isUsingAudioElement || this._isSwitchingEngine || this._isSwappingAudioDeck || this.isCrossfading) return;
             this.handleTrackEnded();
         });
 
-        this.audioElement.addEventListener('error', (e) => {
+        el.addEventListener('error', (e) => {
+            if (deckId !== this.activeAudioDeckId) return;
             if (!this.isUsingAudioElement) return;
-            if (!this.audioElement.src || this.audioElement.src.endsWith('/api/audio?id=')) return;
-            console.warn('[Zero-Ad Audio Engine] Stream notice, fallback to YouTube video engine...', e);
+            if (!el.src || el.src.endsWith('/api/audio?id=')) return;
+            console.warn(`[Zero-Ad Audio Deck ${deckId}] Track stream error, falling back to YouTube for this track only...`, e);
             this._isSwitchingEngine = false;
+            this._fallbackTrackOnly = true;
             const pcServer = (localStorage.getItem('stellplay_pc_server') || '').trim();
-            if (!pcServer && window.StorageManager && typeof window.StorageManager.markLocalServerUnavailable === 'function') {
-                window.StorageManager.markLocalServerUnavailable();
+            if (!pcServer && window.StorageManager && typeof window.StorageManager.recheckLocalServerHealth === 'function') {
+                window.StorageManager.recheckLocalServerHealth().catch(() => {});
             }
             if (this.engineMode === 'audio' && this.currentSong) {
-                const cur = this.audioElement.currentTime;
+                const cur = el.currentTime;
                 const resumeAt = (typeof cur === 'number' && !isNaN(cur) && cur > 0)
                     ? cur
                     : ((typeof this._lastSwitchResumeTime === 'number' && !isNaN(this._lastSwitchResumeTime) && this._lastSwitchResumeTime >= 0)
@@ -239,6 +379,50 @@ class MusicPlayer {
         });
     }
 
+    _scheduleNextTracksPrefetch() {
+        if (this._prefetchTimer) {
+            clearTimeout(this._prefetchTimer);
+            this._prefetchTimer = null;
+        }
+        if (!this.isUsingAudioElement || !this.hasLocalApi || !this.isPlaying || this.queue.length <= 1) {
+            return;
+        }
+        const expectedSongId = this.currentSong?.id || '';
+        const expectedIndex = this.currentIndex;
+        this._prefetchTimer = setTimeout(() => {
+            this._prefetchTimer = null;
+            if (!this.isUsingAudioElement || !this.hasLocalApi || !this.isPlaying) return;
+            if ((this.currentSong?.id || '') !== expectedSongId || this.currentIndex !== expectedIndex) return;
+            const ids = [];
+            const seen = new Set();
+            const currentYt = this.currentSong?.youtubeId || '';
+            const ytRe = /^[A-Za-z0-9_-]{11}$/;
+            for (let step = 1; step < this.queue.length && ids.length < 2; step++) {
+                let idx = this.currentIndex + step;
+                if (idx >= this.queue.length) {
+                    if (this.repeatMode !== 'all') break;
+                    idx = idx % this.queue.length;
+                }
+                const ytId = (this.queue[idx]?.youtubeId || '').trim();
+                if (!ytId || ytId === currentYt || seen.has(ytId) || !ytRe.test(ytId)) continue;
+                seen.add(ytId);
+                ids.push(ytId);
+            }
+            if (ids.length === 0) return;
+            const key = `${expectedIndex}:${ids.join(',')}`;
+            if (this._lastPrefetchKey === key) return;
+            this._lastPrefetchKey = key;
+            const headers = (window.StorageManager && typeof window.StorageManager.getLocalAuthHeaders === 'function')
+                ? window.StorageManager.getLocalAuthHeaders({ 'Content-Type': 'application/json' })
+                : { 'Content-Type': 'application/json' };
+            fetch('/api/audio/prefetch', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ ids })
+            }).catch(() => {});
+        }, 1500);
+    }
+
     getNextTrackIndex() {
         if (this.queue.length === 0) return 0;
         if (this.repeatMode === 'one') return this.currentIndex;
@@ -247,6 +431,12 @@ class MusicPlayer {
             nextIndex = (this.repeatMode === 'all') ? 0 : this.currentIndex;
         }
         return nextIndex;
+    }
+
+    _ensureYouTubeInitialized() {
+        if (this._ytInitStarted) return;
+        this._ytInitStarted = true;
+        this.initYouTubeAPI();
     }
 
     initYouTubeAPI() {
@@ -730,6 +920,8 @@ class MusicPlayer {
             // 이미 YouTube 덱이 활성인 상태에서 앨범 ↔ 영상 모드 전환 시 현재 곡/시점 그대로 유지 (재로딩·정지 방지)
             if (this.engineMode === 'video') {
                 this._usingYoutubeFallback = false;
+                this._fallbackTrackOnly = false;
+                this._ensureYouTubeInitialized();
             }
             let curVid = null;
             let pState = -1;
@@ -749,6 +941,7 @@ class MusicPlayer {
         } else if (this.engineMode === 'audio' && canUseNativeAudio) {
             // 영상 모드 -> 앨범 모드 (네이티브 오디오 엔진으로 동일 시점 이어 재생)
             this._usingYoutubeFallback = false;
+            this._fallbackTrackOnly = false;
             this._lastSwitchResumeTime = prevCurrentTime;
             const seq = ++this._engineSwitchSeq;
             this._isSwitchingEngine = true;
@@ -785,10 +978,11 @@ class MusicPlayer {
                         window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
                     }).catch(e => {
                         if (e.name === 'AbortError' || this._engineSwitchSeq !== seq) return;
-                        console.debug('[Engine Switch] Native audio play failed, staying on YouTube:', e);
+                        console.debug('[Engine Switch] Native audio play failed, staying on YouTube for this track:', e);
                         this._isSwitchingEngine = false;
-                        if (!pcServer && window.StorageManager && typeof window.StorageManager.markLocalServerUnavailable === 'function') {
-                            window.StorageManager.markLocalServerUnavailable();
+                        this._fallbackTrackOnly = true;
+                        if (!pcServer && window.StorageManager && typeof window.StorageManager.recheckLocalServerHealth === 'function') {
+                            window.StorageManager.recheckLocalServerHealth().catch(() => {});
                         }
                         this._lastSwitchResumeTime = null;
                         this.switchToVideoEngine(this.currentSong, true, prevCurrentTime);
@@ -827,6 +1021,7 @@ class MusicPlayer {
     }
 
     switchToVideoEngine(song, autoPlay = true, resumeSeconds = null) {
+        this._ensureYouTubeInitialized();
         if (song) {
             const isSameSong = this.currentSong && this.currentSong.id === song.id;
             this.currentSong = song;
@@ -1056,6 +1251,8 @@ class MusicPlayer {
     }
 
     loadSongWithoutPlay(song) {
+        this._fallbackTrackOnly = false;
+        this._usingYoutubeFallback = false;
         this.currentSong = song;
         this.applyCustomSabi(this.currentSong);
         this.parseLyrics(song.lyrics);
@@ -1068,6 +1265,7 @@ class MusicPlayer {
             const startSec = this.getInitialStartSeconds(song);
             this._scheduleAudioMetadataSeek(startSec);
         } else {
+            this._ensureYouTubeInitialized();
             const startSec = this.getInitialStartSeconds(song);
             if (this.isYtReady && this.ytPlayer && typeof this.ytPlayer.cueVideoById === 'function') {
                 try {
@@ -1101,6 +1299,8 @@ class MusicPlayer {
     playSong(song, index = null, autoPlay = true) {
         if (!song) return;
         this.cancelCrossfade();
+        this._fallbackTrackOnly = false;
+        this._usingYoutubeFallback = false;
         if (index !== null) {
             this.currentIndex = index;
         } else {
@@ -1163,6 +1363,7 @@ class MusicPlayer {
                     if (!this.isUsingAudioElement) return;
                     this.isPlaying = true;
                     this.startTimeUpdater();
+                    this._scheduleNextTracksPrefetch();
                     window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
                 }).catch(e => {
                     if (e.name === 'AbortError' || !this.isUsingAudioElement) return;
@@ -1223,26 +1424,76 @@ class MusicPlayer {
     updateMediaSession(song) {
         if (!('mediaSession' in navigator) || !song) return;
         try {
+            const ytId = song.youtubeId || '';
+            const artwork = ytId ? [
+                { src: `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`, sizes: '320x180', type: 'image/jpeg' },
+                { src: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' },
+                { src: `https://img.youtube.com/vi/${ytId}/sddefault.jpg`, sizes: '640x480', type: 'image/jpeg' },
+                { src: `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`, sizes: '1280x720', type: 'image/jpeg' }
+            ] : [];
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: song.title,
-                artist: song.artist,
-                album: song.streamTitle || song.originalArtist || 'Stellive Music',
-                artwork: [
-                    { src: `https://img.youtube.com/vi/${song.youtubeId}/mqdefault.jpg`, sizes: '320x180', type: 'image/jpeg' },
-                    { src: `https://img.youtube.com/vi/${song.youtubeId}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }
-                ]
+                title: song.title || 'StellPlay',
+                artist: song.artist || '스텔라이브',
+                album: song.streamTitle || song.originalArtist || 'StellPlay',
+                artwork
             });
 
-            navigator.mediaSession.setActionHandler('play', () => this.togglePlay());
-            navigator.mediaSession.setActionHandler('pause', () => this.togglePlay());
-            navigator.mediaSession.setActionHandler('previoustrack', () => this.playPrev());
-            navigator.mediaSession.setActionHandler('nexttrack', () => this.playNext());
-            navigator.mediaSession.setActionHandler('seekto', (details) => {
-                if (details.seekTime !== undefined) this.seekTo(details.seekTime);
+            const safeSet = (action, handler) => {
+                try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
+            };
+            safeSet('play', () => {
+                if (!this.isPlaying) this.togglePlay();
             });
+            safeSet('pause', () => {
+                if (this.isPlaying) this.togglePlay();
+            });
+            safeSet('previoustrack', () => this.playPrev());
+            safeSet('nexttrack', () => this.playNext());
+            safeSet('seekto', (details) => {
+                if (details && typeof details.seekTime === 'number' && Number.isFinite(details.seekTime)) {
+                    this.seekTo(details.seekTime);
+                }
+            });
+            safeSet('seekbackward', (details) => {
+                const offset = (details && Number.isFinite(details.seekOffset)) ? details.seekOffset : 10;
+                this.seekRelative(-offset);
+            });
+            safeSet('seekforward', (details) => {
+                const offset = (details && Number.isFinite(details.seekOffset)) ? details.seekOffset : 10;
+                this.seekRelative(offset);
+            });
+            this.updateMediaSessionPlaybackState(this.isPlaying);
         } catch (e) {
             console.debug('MediaSession error', e);
         }
+    }
+
+    updateMediaSessionPlaybackState(isPlaying) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+            if (!this.currentSong) {
+                navigator.mediaSession.playbackState = 'none';
+            } else {
+                navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+            }
+        } catch (_) {}
+    }
+
+    updateMediaSessionPositionState(currentTime, duration) {
+        if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+        const now = Date.now();
+        if (now - (this._lastMediaPosSyncAt || 0) < 950) return;
+        const dur = Number(duration);
+        const pos = Number(currentTime);
+        if (!Number.isFinite(dur) || dur <= 0 || !Number.isFinite(pos) || pos < 0) return;
+        this._lastMediaPosSyncAt = now;
+        try {
+            navigator.mediaSession.setPositionState({
+                duration: dur,
+                playbackRate: 1,
+                position: Math.min(dur, Math.max(0, pos))
+            });
+        } catch (_) {}
     }
 
     startRadio(memberId) {
@@ -1266,6 +1517,7 @@ class MusicPlayer {
                     this.audioElement.play().catch(e => console.warn(e));
                 }
             } else {
+                this.cancelCrossfade();
                 this.audioElement.pause();
             }
         } else {
@@ -1307,6 +1559,9 @@ class MusicPlayer {
 
     playNext(isAuto = false) {
         if (this.queue.length === 0) return;
+        if (!isAuto) {
+            this.cancelCrossfade();
+        }
 
         if (isAuto && this.repeatMode === 'one') {
             const startSec = this.getInitialStartSeconds(this.currentSong);
@@ -1383,7 +1638,11 @@ class MusicPlayer {
     setVolume(vol) {
         this.volume = Math.max(0, Math.min(100, vol));
         if (this.isUsingAudioElement) {
-            this.audioElement.volume = this.isMuted ? 0 : this.volume / 100;
+            if (this.isCrossfading && this._audioCrossfadeTimer) {
+                this._applyActiveAudioCrossfadeVolumes();
+            } else {
+                this.audioElement.volume = this._getMasterAudioVolume();
+            }
         }
         if (this.isYtReady && this.activeDeck && typeof this.activeDeck.setVolume === 'function') {
             this.activeDeck.setVolume(this.volume);
@@ -1402,8 +1661,12 @@ class MusicPlayer {
     toggleMute(forceState = null) {
         this.isMuted = forceState !== null ? forceState : !this.isMuted;
         if (this.isUsingAudioElement) {
-            this.audioElement.muted = this.isMuted;
-            this.audioElement.volume = this.isMuted ? 0 : this.volume / 100;
+            if (this.isCrossfading && this._audioCrossfadeTimer) {
+                this._applyActiveAudioCrossfadeVolumes();
+            } else {
+                this.audioElement.muted = this.isMuted;
+                this.audioElement.volume = this._getMasterAudioVolume();
+            }
         }
         if (this.isYtReady && this.activeDeck) {
             if (this.isMuted) {
@@ -1506,6 +1769,8 @@ class MusicPlayer {
         const customSabis = window.StorageManager ? window.StorageManager.getCustomSabis() : {};
         const activeSabi = customSabis[this.currentSong?.id] || this.currentSong?.sabi;
 
+        this.updateMediaSessionPositionState(displayCurrentTime, duration);
+
         window.dispatchEvent(new CustomEvent('stellplay:timeUpdate', {
             detail: {
                 currentTime: displayCurrentTime,
@@ -1549,8 +1814,8 @@ class MusicPlayer {
             const currentTime = this.getCurrentTime();
             const duration = this.getDuration();
 
-            // 0. 크로스페이드 감시 (YouTube 덱 전용 · 사비 ON/OFF 양쪽 지원 · 버퍼 프리롤 1.5초 확보)
-            if (!this.isUsingAudioElement && this.crossfade > 0 && (!this.currentSong?.type || this.currentSong.type !== 'stream') && !this.isCrossfading && !this.isTransitioningSabi) {
+            // 0. 크로스페이드 감시 (Zero-Ad 듀얼 <audio> & YouTube 듀얼 덱 · 사비 ON/OFF 양쪽 지원 · 버퍼 프리롤 1.5초 확보)
+            if (this.crossfade > 0 && (!this.currentSong?.type || this.currentSong.type !== 'stream') && !this.isCrossfading && !this.isTransitioningSabi) {
                 const canAdvance = this.queue.length > 1 && !(this.repeatMode === 'off' && this.currentIndex >= this.queue.length - 1);
                 if (canAdvance) {
                     let targetEnd = duration;
@@ -1572,6 +1837,10 @@ class MusicPlayer {
                         const triggerWindow = effectiveFade + preloadLeadSec;
                         const timeLeft = targetEnd - currentTime;
                         if (timeLeft > 0 && timeLeft <= triggerWindow) {
+                            if (this.isUsingAudioElement) {
+                                this.triggerAudioCrossfade(effectiveFade, targetEnd);
+                                return;
+                            }
                             if (!this.deckA || !this.deckB || !this.isDeckAReady || !this.isDeckBReady) {
                                 if (this._crossfadeSkipLogKey !== trackKey) {
                                     this._crossfadeSkipLogKey = trackKey;
@@ -1643,6 +1912,205 @@ class MusicPlayer {
                 if (this.isUsingAudioElement) this.audioElement.volume = targetVol * (step / steps);
             }
         }, stepTime);
+    }
+
+    // --- Zero-Ad 듀얼 <audio> Equal-Power 크로스페이드 (3~15초 + 사비 모드) ---
+    triggerAudioCrossfade(overrideFadeSec = null, targetEndSec = null) {
+        if (!this.isUsingAudioElement || this.isCrossfading || this.queue.length <= 1) return;
+
+        const nextIndex = this.getNextTrackIndex();
+        if (nextIndex === this.currentIndex && this.repeatMode !== 'one') return;
+        const nextSong = this.queue[nextIndex];
+        const nativeUrl = this._getNativeAudioUrl(nextSong?.youtubeId);
+        if (!nextSong || !nativeUrl) return;
+
+        this._crossfadeTriggeredForKey = `${this.currentIndex}:${this.currentSong?.id || ''}`;
+        this.isCrossfading = true;
+        if (this.sabiMode) this.isTransitioningSabi = true;
+        this._audioCrossfadeProgress = 0;
+
+        let effectiveDuration = this.getDuration() || 30;
+        let resolvedTargetEnd = (typeof targetEndSec === 'number' && targetEndSec > 0) ? targetEndSec : effectiveDuration;
+        if (this.sabiMode && this.currentSong) {
+            const customSabis = window.StorageManager ? window.StorageManager.getCustomSabis() : {};
+            const sabi = customSabis[this.currentSong.id] || this.currentSong.sabi;
+            if (sabi) {
+                const sStart = sabi.start !== undefined ? sabi.start : 0;
+                const sEnd = sabi.end || (sStart + (this.sabiDuration || 35));
+                effectiveDuration = Math.max(2, sEnd - sStart);
+                resolvedTargetEnd = sEnd;
+            }
+        }
+        const baseFade = overrideFadeSec || this.crossfade || 5;
+        const fadeSec = Math.min(
+            Math.max(1, Math.min(15, baseFade)),
+            Math.max(1, Math.floor(effectiveDuration / 2))
+        );
+        const remainingAtStart = Math.max(0, resolvedTargetEnd - this.getCurrentTime());
+        const nextStart = this.getInitialStartSeconds(nextSong);
+
+        const activeAudio = this.audioElement;
+        const standbyAudio = this.standbyAudioElement;
+        const nextDeckId = this.activeAudioDeckId === 'A' ? 'B' : 'A';
+
+        let failed = false;
+        let seekApplied = false;
+        const onStandbyMeta = () => {
+            if (seekApplied || nextStart <= 0) return;
+            seekApplied = true;
+            try { standbyAudio.currentTime = nextStart; } catch (_) {}
+        };
+        const onStandbyError = () => {
+            failed = true;
+        };
+        standbyAudio.addEventListener('loadedmetadata', onStandbyMeta, { once: true });
+        standbyAudio.addEventListener('error', onStandbyError, { once: true });
+        this._standbyAudioCleanup = () => {
+            standbyAudio.removeEventListener('loadedmetadata', onStandbyMeta);
+            standbyAudio.removeEventListener('error', onStandbyError);
+        };
+
+        try {
+            standbyAudio.pause();
+            standbyAudio.muted = this.isMuted;
+            standbyAudio.volume = 0;
+            standbyAudio.src = nativeUrl;
+            standbyAudio.load();
+        } catch (e) {
+            this.cancelCrossfade();
+            if (resolvedTargetEnd - this.getCurrentTime() <= 1.5) this.playNext(true);
+            return;
+        }
+
+        const waitStartedAt = Date.now();
+        const maxWaitMs = Math.min(4500, Math.max(1800, Math.round(remainingAtStart * 600)));
+
+        const abortAndMaybeAdvance = (reason) => {
+            const rem = Math.max(0, resolvedTargetEnd - this.getCurrentTime());
+            console.info(`[Audio Crossfade] Aborted (${reason}), remaining=${rem.toFixed(2)}s`);
+            this.cancelCrossfade();
+            if (rem <= 1.5) {
+                this.playNext(true);
+            }
+        };
+
+        const beginFadeRamp = () => {
+            if (!this.isCrossfading) return;
+            if (nextStart > 0 && !seekApplied) {
+                seekApplied = true;
+                try { standbyAudio.currentTime = nextStart; } catch (_) {}
+            }
+            const remainingMs = Math.max(800, Math.round((resolvedTargetEnd - this.getCurrentTime()) * 1000));
+            const actualFadeMs = Math.min(fadeSec * 1000, remainingMs);
+            const fadeStartedAt = Date.now();
+            this._audioCrossfadeProgress = 0;
+
+            if (this._audioCrossfadeTimer) {
+                clearInterval(this._audioCrossfadeTimer);
+                this._audioCrossfadeTimer = null;
+            }
+            this._audioCrossfadeTimer = setInterval(() => {
+                if (!this.isCrossfading) {
+                    clearInterval(this._audioCrossfadeTimer);
+                    this._audioCrossfadeTimer = null;
+                    return;
+                }
+                const elapsed = Date.now() - fadeStartedAt;
+                const t = Math.min(1, elapsed / actualFadeMs);
+                this._audioCrossfadeProgress = t;
+                this._applyActiveAudioCrossfadeVolumes();
+
+                if (t >= 1) {
+                    clearInterval(this._audioCrossfadeTimer);
+                    this._audioCrossfadeTimer = null;
+                    if (this._standbyAudioCleanup) {
+                        try { this._standbyAudioCleanup(); } catch (_) {}
+                        this._standbyAudioCleanup = null;
+                    }
+
+                    // 활성 덱 먼저 스왑 후 이전 덱 정리
+                    const prevAudio = activeAudio;
+                    this._isSwappingAudioDeck = true;
+                    this.activeAudioDeckId = nextDeckId;
+                    try {
+                        standbyAudio.muted = this.isMuted;
+                        standbyAudio.volume = this._getMasterAudioVolume();
+                    } catch (_) {}
+                    this._resetStandbyAudio(prevAudio);
+
+                    this.currentIndex = nextIndex;
+                    this.currentSong = nextSong;
+                    this.applyCustomSabi(this.currentSong);
+                    this.parseLyrics(nextSong.lyrics);
+                    if (window.StorageManager && nextSong.id) {
+                        window.StorageManager.addToHistory(nextSong.id);
+                    }
+                    this.updateMediaSession(nextSong);
+
+                    this.isCrossfading = false;
+                    this.isTransitioningSabi = false;
+                    this._isSwappingAudioDeck = false;
+                    this._audioCrossfadeProgress = 0;
+                    this._crossfadeTriggeredForKey = null;
+                    this._crossfadeSkipLogKey = null;
+                    this.isPlaying = true;
+                    this.startTimeUpdater();
+
+                    window.dispatchEvent(new CustomEvent('stellplay:trackChanged', {
+                        detail: {
+                            song: this.currentSong,
+                            index: this.currentIndex,
+                            isPlaying: true,
+                            sabiMode: this.sabiMode,
+                            engineMode: this.engineMode
+                        }
+                    }));
+                    window.dispatchEvent(new CustomEvent('stellplay:playStateChanged', { detail: { isPlaying: true } }));
+                    this.emitTimeUpdate(this.getCurrentTime());
+                    this._scheduleNextTracksPrefetch();
+                }
+            }, 50);
+        };
+
+        let playRequested = false;
+        if (this._audioCrossfadeWaitTimer) {
+            clearInterval(this._audioCrossfadeWaitTimer);
+            this._audioCrossfadeWaitTimer = null;
+        }
+        this._audioCrossfadeWaitTimer = setInterval(() => {
+            if (!this.isCrossfading) {
+                clearInterval(this._audioCrossfadeWaitTimer);
+                this._audioCrossfadeWaitTimer = null;
+                return;
+            }
+            if (failed) {
+                clearInterval(this._audioCrossfadeWaitTimer);
+                this._audioCrossfadeWaitTimer = null;
+                abortAndMaybeAdvance('standby error');
+                return;
+            }
+            if (!playRequested && standbyAudio.readyState >= 2) {
+                playRequested = true;
+                clearInterval(this._audioCrossfadeWaitTimer);
+                this._audioCrossfadeWaitTimer = null;
+                if (nextStart > 0 && !seekApplied) {
+                    seekApplied = true;
+                    try { standbyAudio.currentTime = nextStart; } catch (_) {}
+                }
+                standbyAudio.play().then(() => {
+                    if (!this.isCrossfading) return;
+                    beginFadeRamp();
+                }).catch(() => {
+                    abortAndMaybeAdvance('standby play rejected');
+                });
+                return;
+            }
+            if (Date.now() - waitStartedAt >= maxWaitMs) {
+                clearInterval(this._audioCrossfadeWaitTimer);
+                this._audioCrossfadeWaitTimer = null;
+                abortAndMaybeAdvance('standby ready timeout');
+            }
+        }, 60);
     }
 
     // --- 진짜 듀얼 덱(Deck A & Deck B) 동시 크로스페이드 (자동재생 정책 안전 언락 + PLAYING 대기) ---

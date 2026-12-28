@@ -113,15 +113,15 @@
     "assets/icons/members/abyss.png": "e42df7de59d546a36010a106b5b6a2446876ff576486e15fa896e0eee39b3dfd"
   },
   "pcFileHashes": {
-    "index.html": "1be51837041956ca704ae840cd02592821d2990bc011d2f04b5d5d3bfa45f592",
+    "index.html": "1664c792fbb4ea59a975d079a9b766ce44fe402ba6b07c6cc09c53fbca1b328d",
     "assets/css/style.css": "986af294fe9d7535999ded1b27964f20978a485ff2f0b4edc75981c54cccb399",
     "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
-    "assets/js/storage.js": "21d44c471b832f90a090e850e35047719e56f67d10c7f26a7c427146ad3dafed",
-    "assets/js/player.js": "114853eff33d798a5bccc72e666b8b5a8eda16042db080e3a2c1a811bd850462",
-    "assets/js/app.js": "25175a845d7a49a7abd6a468cfdda9963c94012b18d26b4ca6acdbf678dd8dbe",
+    "assets/js/storage.js": "d2f4b8faf80cab5c58342dedbfca45faa9d98b8baf725bc6cb7fd9580b27bbc8",
+    "assets/js/player.js": "e14972238ffb84893c8ba33ec7afd5c9e7c89f3f665d15feac3ebf15a49937c7",
+    "assets/js/app.js": "8a4b5f8dd3ffb2078c11e0ca86db81f4924bd02036143e79b0dcbf1df4850f86",
     "songs-latest.json": "b833b804299e84de4f4204bd0050db763d8c03e8dadd02a01218a015fb81b696",
-    "patchnotes_pc.txt": "038eb9a6941d8881760057e26c40448cc7fbfc02c67eda6998e75d1854b97472",
-    "patchnotes_web.txt": "c792330c534782a0e4985d306c3dba6381a6066db5ad95ccfd345c88cf1c028e",
+    "patchnotes_pc.txt": "0a7dd95e6b5ac1fbfe302aef662d9d57f4d314882663daec697716c8597c1e51",
+    "patchnotes_web.txt": "cae4a0876ab04e1fa9dbd98fb619479282901902aeef1f466d5a0dfa7c98d4b3",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
     "assets/icons/logo-dark.png": "030e7360fa488d6873570fbe4492bcd35341b94b20837aeaaa144d98e36ce2f2",
     "assets/icons/logo-light.png": "d352c9a894cb66ec292a3f052f73a3ec0113fd30f9ce8b41e6d6e697d5360a50",
@@ -148,5 +148,5 @@
   },
   "webVersionName": "1.14.3",
   "nativeRequired": false,
-  "pcOtaVersion": 2026122804
+  "pcOtaVersion": 2026122805
 }

@@ -14,11 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
     window.playerInstance = player;
 
     const CURRENT_PC_VERSION = '1.14.3';
-    const CURRENT_PC_OTA_BUILD = 2026122804;
+    const CURRENT_PC_OTA_BUILD = 2026122805;
 
     function isLocalDesktopServer() {
         if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;
         return !!(window.StorageManager && typeof window.StorageManager.isLocalServerConfirmed === 'function' && window.StorageManager.isLocalServerConfirmed());
+    }
+
+    function getLocalApiHeaders(extra = {}) {
+        if (window.StorageManager && typeof window.StorageManager.getLocalAuthHeaders === 'function') {
+            return window.StorageManager.getLocalAuthHeaders(extra);
+        }
+        return { ...extra };
     }
 
     function escapeHtml(str) {
@@ -3148,6 +3155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dom.formCreatePlaylist) dom.formCreatePlaylist.addEventListener('submit', (e) => handleCreatePlaylist(e));
 
         // 플레이어 커스텀 이벤트 수신
+        let cacheStatsRefreshTimer = null;
         window.addEventListener('stellplay:trackChanged', () => {
             lastPcCurSec = -1;
             lastPcDurSec = -1;
@@ -3164,6 +3172,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (!state.currentPlaylistDetailId) {
                     renderPlaylistsOverview();
                 }
+            }
+            if (state.activeView === 'settings' && isLocalDesktopServer()) {
+                if (cacheStatsRefreshTimer) clearTimeout(cacheStatsRefreshTimer);
+                cacheStatsRefreshTimer = setTimeout(() => {
+                    refreshPcAudioCacheStats();
+                }, 1500);
             }
         });
 
@@ -5473,8 +5487,86 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof renderPcSettingsFilterManager === 'function') {
             renderPcSettingsFilterManager();
         }
+        refreshPcAudioCacheStats();
+        refreshPcTraySetting();
         refreshPcUpdateInfoUI();
     }
+
+    async function refreshPcAudioCacheStats() {
+        const card = document.getElementById('pc-audio-cache-card');
+        const statsEl = document.getElementById('pc-audio-cache-stats');
+        const isDesktop = isLocalDesktopServer();
+        if (card) card.style.display = isDesktop ? '' : 'none';
+        if (!isDesktop || !statsEl) return;
+        try {
+            const r = await fetch(`/api/audio/cache/stats?t=${Date.now()}`, { cache: 'no-store' });
+            if (!r.ok) return;
+            const d = await r.json();
+            if (d && d.ok) {
+                const usedMb = (Number(d.bytes || 0) / (1024 * 1024)).toFixed(1);
+                const limitMb = Math.round(Number(d.limitBytes || 524288000) / (1024 * 1024));
+                const count = Number(d.count || 0);
+                statsEl.textContent = `사용 중: ${usedMb} MB / ${limitMb} MB (${count}곡)`;
+            }
+        } catch (_) {}
+    }
+
+    async function refreshPcTraySetting() {
+        const chk = document.getElementById('setting-pc-minimize-to-tray');
+        if (!chk) return;
+        try {
+            if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.get_tray_setting === 'function') {
+                const res = await window.pywebview.api.get_tray_setting();
+                if (res && typeof res.minimizeToTray === 'boolean') {
+                    chk.checked = res.minimizeToTray;
+                }
+            }
+        } catch (_) {}
+    }
+
+    const btnPcClearAudioCache = document.getElementById('btn-pc-clear-audio-cache');
+    if (btnPcClearAudioCache) {
+        btnPcClearAudioCache.addEventListener('click', async () => {
+            if (!isLocalDesktopServer()) return;
+            if (!confirm('저장된 로컬 디스크 오디오 스트리밍 캐시를 모두 비울까요?')) return;
+            btnPcClearAudioCache.disabled = true;
+            try {
+                const r = await fetch('/api/audio/cache/clear', {
+                    method: 'POST',
+                    headers: getLocalApiHeaders()
+                });
+                if (r.ok) {
+                    const d = await r.json();
+                    showToast(`오디오 캐시 ${d.clearedCount || 0}곡을 비웠습니다.`);
+                } else {
+                    showToast('오디오 캐시 비우기에 실패했습니다.');
+                }
+            } catch (_) {
+                showToast('오디오 캐시 비우기 요청 중 오류가 발생했습니다.');
+            } finally {
+                btnPcClearAudioCache.disabled = false;
+                refreshPcAudioCacheStats();
+            }
+        });
+    }
+
+    const chkPcMinimizeToTray = document.getElementById('setting-pc-minimize-to-tray');
+    if (chkPcMinimizeToTray) {
+        chkPcMinimizeToTray.addEventListener('change', async () => {
+            const enabled = !!chkPcMinimizeToTray.checked;
+            try {
+                if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.set_tray_setting === 'function') {
+                    await window.pywebview.api.set_tray_setting(enabled);
+                    showToast(enabled ? '창 닫기 시 시스템 트레이로 최소화됩니다.' : '창 닫기 시 앱이 완전히 종료됩니다.');
+                }
+            } catch (_) {}
+        });
+    }
+
+    window.addEventListener('pywebviewready', () => {
+        refreshPcTraySetting();
+        refreshPcAudioCacheStats();
+    });
 
     window.addEventListener('stellplay:localServerDetected', () => {
         const settingsView = document.getElementById('view-settings');
@@ -5486,6 +5578,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (ytHostRow) ytHostRow.style.display = isPcDesktopClient ? 'none' : '';
             const btnPcRestoreToggle = document.getElementById('btn-pc-open-restore');
             if (btnPcRestoreToggle) btnPcRestoreToggle.style.display = isPcDesktopClient ? '' : 'none';
+            refreshPcAudioCacheStats();
+            refreshPcTraySetting();
         }
     });
 
@@ -5499,7 +5593,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isLocal = isLocalDesktopServer();
         if (isLocal) {
             try {
-                const r = await fetch(`/api/pc-update/info?t=${Date.now()}`, { cache: 'no-store' });
+                const r = await fetch(`/api/pc-update/info?t=${Date.now()}`, { cache: 'no-store', headers: getLocalApiHeaders() });
                 if (r.ok) {
                     const data = await r.json();
                     if (data && data.success) return data;
@@ -5628,7 +5722,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnPcBannerApply.textContent = '적용 중...';
             if (isLocal) {
                 try {
-                    const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store' });
+                    const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store', headers: getLocalApiHeaders() });
                     if (r.ok) {
                         const res = await r.json();
                         if (res.status === 'applied') {
@@ -5665,7 +5759,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const isLocal = isLocalDesktopServer();
                 if (isLocal) {
-                    const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store' });
+                    const r = await fetch(`/api/pc-update/check?t=${Date.now()}`, { cache: 'no-store', headers: getLocalApiHeaders() });
                     if (r.ok) {
                         const res = await r.json();
                         if (res.status === 'applied') {
@@ -5798,7 +5892,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isLocal = isLocalDesktopServer();
         if (isLocal) {
             try {
-                const r = await fetch(`/api/pc-update/patchnotes?t=${Date.now()}`, { cache: 'no-store' });
+                const r = await fetch(`/api/pc-update/patchnotes?t=${Date.now()}`, { cache: 'no-store', headers: getLocalApiHeaders() });
                 if (r.ok) {
                     const d = await r.json();
                     if (d && d.text) notesText = d.text;
@@ -5954,7 +6048,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `/api/pc-update/rollback?t=${Date.now()}`
             : `/api/pc-update/restore?version=${encodeURIComponent(targetVer)}&t=${Date.now()}`;
         try {
-            const r = await fetch(endpoint, { cache: 'no-store' });
+            const r = await fetch(endpoint, { cache: 'no-store', headers: getLocalApiHeaders() });
             if (r.ok) {
                 const res = await r.json();
                 if (res && res.success) {
@@ -6768,11 +6862,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const res = customChannelsPayload.length > 0
                         ? await fetch('/api/sync-new-songs', {
                             method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
+                            headers: getLocalApiHeaders({ 'Content-Type': 'application/json' }),
                             body: JSON.stringify({ customChannels: customChannelsPayload }),
                             signal: AbortSignal.timeout(22000)
                         })
-                        : await fetch('/api/sync-new-songs', { signal: AbortSignal.timeout(12000) });
+                        : await fetch('/api/sync-new-songs', { headers: getLocalApiHeaders(), signal: AbortSignal.timeout(12000) });
                     if (res.ok) {
                         const parsed = await res.json();
                         if (parsed && parsed.success && Array.isArray(parsed.tracks) && parsed.tracks.length > 0) {

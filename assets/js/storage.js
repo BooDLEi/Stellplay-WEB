@@ -755,6 +755,7 @@ const StorageManager = {
                 localStorage.setItem('stellplay_hidden_songs', JSON.stringify(list));
                 this._invalidate(null, true);
                 window.dispatchEvent(new CustomEvent('stellplay:songHidden', { detail: { songId } }));
+                this.triggerServerBackup();
             }
             return true;
         } catch (e) {
@@ -769,6 +770,7 @@ const StorageManager = {
             localStorage.setItem('stellplay_hidden_songs', JSON.stringify(list));
             this._invalidate(null, true);
             window.dispatchEvent(new CustomEvent('stellplay:songUnhidden', { detail: { songId } }));
+            this.triggerServerBackup();
             return true;
         } catch (e) {
             return false;
@@ -788,11 +790,59 @@ const StorageManager = {
         }
     },
 
-    // --- 서버 파일 동기화 & 영구 백업 (/api/user-data) ---
+    // --- 서버 파일 동기화 & 영구 백업 (/api/health, /api/user-data) ---
     _backupTimer: null,
     _localServerAvailable: null,
     _localServerProbePromise: null,
+    _localServerHealth: null,
     _initialServerUserData: null,
+    _serverSyncReady: false,
+    _pendingBackupAfterSync: false,
+    _sessionToken: null,
+    _pywebviewTokenHookBound: false,
+
+    _bindPywebviewTokenHook() {
+        if (this._pywebviewTokenHookBound || typeof window === 'undefined') return;
+        this._pywebviewTokenHookBound = true;
+        const readBridgeToken = () => {
+            try {
+                if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.get_session_token === 'function') {
+                    Promise.resolve(window.pywebview.api.get_session_token()).then((tok) => {
+                        if (typeof tok === 'string' && tok.trim() && !this._sessionToken) {
+                            this._sessionToken = tok.trim();
+                        }
+                    }).catch(() => {});
+                }
+            } catch (_) {}
+        };
+        if (window.pywebview) readBridgeToken();
+        window.addEventListener('pywebviewready', readBridgeToken);
+    },
+
+    getLocalSessionToken() {
+        if (this._sessionToken) return this._sessionToken;
+        try {
+            if (typeof document !== 'undefined') {
+                const meta = document.querySelector('meta[name="stellplay-session-token"]');
+                const val = meta ? (meta.getAttribute('content') || '').trim() : '';
+                if (val) {
+                    this._sessionToken = val;
+                    return val;
+                }
+            }
+        } catch (_) {}
+        this._bindPywebviewTokenHook();
+        return null;
+    },
+
+    getLocalAuthHeaders(extra = {}) {
+        const headers = { ...extra };
+        const token = this.getLocalSessionToken();
+        if (token) {
+            headers['X-StellPlay-Token'] = token;
+        }
+        return headers;
+    },
 
     isLocalServerConfirmed() {
         return this._localServerAvailable === true;
@@ -800,10 +850,52 @@ const StorageManager = {
 
     markLocalServerUnavailable() {
         this._localServerAvailable = false;
+        this._localServerHealth = null;
         this._initialServerUserData = null;
+        this._serverSyncReady = true;
     },
 
-    async probeLocalServer() {
+    async recheckLocalServerHealth() {
+        const host = window.location.hostname;
+        const proto = window.location.protocol;
+        const isLocalOrigin = (proto === 'http:' || proto === 'https:') && (host === 'localhost' || host === '127.0.0.1');
+        if (!isLocalOrigin) {
+            this.markLocalServerUnavailable();
+            return false;
+        }
+        try {
+            const fetchOpts = { cache: 'no-store' };
+            if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+                fetchOpts.signal = AbortSignal.timeout(2000);
+            }
+            const resp = await fetch('/api/health', fetchOpts);
+            const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+            if (resp.ok && ctype.includes('application/json')) {
+                const data = await resp.json();
+                if (data && data.ok === true) {
+                    this._localServerHealth = data;
+                    this._localServerAvailable = true;
+                    return true;
+                }
+            }
+            if (resp.status === 404) {
+                // 구버전 서버 호환: /api/user-data로 생존 확인
+                const r2 = await fetch('/api/user-data', fetchOpts);
+                const ct2 = (r2.headers.get('content-type') || '').toLowerCase();
+                if (r2.ok && ct2.includes('application/json')) {
+                    this._localServerAvailable = true;
+                    return true;
+                }
+            }
+        } catch (_) {}
+        this.markLocalServerUnavailable();
+        return false;
+    },
+
+    async probeLocalServer(force = false) {
+        if (force) {
+            this._localServerAvailable = null;
+        }
         if (this._localServerAvailable !== null) {
             return this._localServerAvailable;
         }
@@ -815,6 +907,7 @@ const StorageManager = {
         const isLocalOrigin = (proto === 'http:' || proto === 'https:') && (host === 'localhost' || host === '127.0.0.1');
         if (!isLocalOrigin) {
             this._localServerAvailable = false;
+            this._serverSyncReady = true;
             return false;
         }
 
@@ -824,15 +917,47 @@ const StorageManager = {
                 if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
                     fetchOpts.signal = AbortSignal.timeout(2500);
                 }
+
+                // 1순위: 경량 헬스체크 (/api/health)
+                let fallbackToUserData = false;
+                try {
+                    const healthResp = await fetch('/api/health', fetchOpts);
+                    const hCtype = (healthResp.headers.get('content-type') || '').toLowerCase();
+                    if (healthResp.ok && hCtype.includes('application/json')) {
+                        const healthData = await healthResp.json();
+                        if (healthData && typeof healthData === 'object' && healthData.ok === true) {
+                            this._localServerHealth = healthData;
+                            this._localServerAvailable = true;
+                            try {
+                                window.dispatchEvent(new CustomEvent('stellplay:localServerDetected', { detail: { available: true, health: healthData } }));
+                            } catch (_) {}
+                            return true;
+                        }
+                    } else if (healthResp.status === 404 || !hCtype.includes('application/json')) {
+                        fallbackToUserData = true;
+                    }
+                } catch (_) {
+                    fallbackToUserData = true;
+                }
+
+                if (!fallbackToUserData) {
+                    this._localServerAvailable = false;
+                    this._serverSyncReady = true;
+                    return false;
+                }
+
+                // 2순위 (구버전 서버 호환): /api/user-data
                 const resp = await fetch('/api/user-data', fetchOpts);
                 const ctype = (resp.headers.get('content-type') || '').toLowerCase();
                 if (!resp.ok || !ctype.includes('application/json')) {
                     this._localServerAvailable = false;
+                    this._serverSyncReady = true;
                     return false;
                 }
                 const data = await resp.json();
                 if (!data || typeof data !== 'object' || Array.isArray(data)) {
                     this._localServerAvailable = false;
+                    this._serverSyncReady = true;
                     return false;
                 }
                 this._localServerAvailable = true;
@@ -843,6 +968,7 @@ const StorageManager = {
                 return true;
             } catch (_) {
                 this._localServerAvailable = false;
+                this._serverSyncReady = true;
                 return false;
             } finally {
                 this._localServerProbePromise = null;
@@ -861,23 +987,45 @@ const StorageManager = {
 
     async saveToServer() {
         if (!this.isLocalServerConfirmed()) return;
+        if (!this._serverSyncReady) {
+            this._pendingBackupAfterSync = true;
+            return;
+        }
         try {
+            let customArtistGroups = [];
+            let tabColorOverrides = {};
+            try {
+                const rawGroups = localStorage.getItem('stellplay_custom_artist_groups');
+                const parsedGroups = rawGroups ? JSON.parse(rawGroups) : [];
+                if (Array.isArray(parsedGroups)) customArtistGroups = parsedGroups;
+            } catch (_) {}
+            try {
+                const rawColors = localStorage.getItem('stellplay_tab_color_overrides');
+                const parsedColors = rawColors ? JSON.parse(rawColors) : {};
+                if (parsedColors && typeof parsedColors === 'object' && !Array.isArray(parsedColors)) tabColorOverrides = parsedColors;
+            } catch (_) {}
+            const settings = this.getSettings();
+            const theme = (settings && settings.theme) || localStorage.getItem('stellplay_theme') || 'dark';
             const payload = {
                 favorites: this.getFavorites(),
                 playlists: this.getPlaylists(false),
                 history: this.getHistory(),
-                settings: this.getSettings(),
+                settings,
                 customSabis: this.getCustomSabis(),
                 customSongs: this.getCustomSongs(),
                 songOverrides: this.getSongOverrides(),
                 hiddenSongs: this.getHiddenSongs(),
+                customArtistGroups,
+                tabColorOverrides,
+                theme,
                 updatedAt: new Date().toISOString()
             };
             const resp = await fetch('/api/user-data', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: this.getLocalAuthHeaders({ 'Content-Type': 'application/json' }),
                 body: JSON.stringify(payload)
             });
+            // 403은 세션 토큰 불일치(인증 오류)이므로 서버 부재로 마킹하지 않음
             if (resp && (resp.status === 404 || resp.status === 405 || resp.status === 501)) {
                 this.markLocalServerUnavailable();
             }
@@ -887,9 +1035,9 @@ const StorageManager = {
     },
 
     async syncWithServer() {
-        const available = await this.probeLocalServer();
-        if (!available) return;
         try {
+            const available = await this.probeLocalServer();
+            if (!available) return;
             let data = this._initialServerUserData;
             this._initialServerUserData = null;
             if (!data) {
@@ -909,7 +1057,29 @@ const StorageManager = {
             }
             if (!data || Object.keys(data).length === 0) return;
 
+            const defaultIds = new Set(['pl-originals', 'pl-chill']);
+            let localPlArr = [];
+            try {
+                const parsedLocalPl = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYLISTS) || '[]');
+                if (Array.isArray(parsedLocalPl)) localPlArr = parsedLocalPl;
+            } catch (_) {}
+            let localFavCount = 0;
+            try {
+                const parsedFav = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]');
+                if (Array.isArray(parsedFav)) localFavCount = parsedFav.length;
+            } catch (_) {}
+            let localHistCount = 0;
+            try {
+                const parsedHist = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+                if (Array.isArray(parsedHist)) localHistCount = parsedHist.length;
+            } catch (_) {}
+            const isFreshOrigin = !localStorage.getItem(STORAGE_KEYS.SETTINGS) &&
+                localPlArr.every(p => p && defaultIds.has(p.id)) &&
+                localFavCount === 0 &&
+                localHistCount === 0;
+
             let needReload = false;
+            let settingsHydrated = false;
 
             // 1. 플레이리스트 복원 / 병합 (개인 커스텀 플리 보존)
             if (Array.isArray(data.playlists) && data.playlists.length > 0) {
@@ -922,22 +1092,16 @@ const StorageManager = {
                     }));
                 if (serverPlaylists.length > 0) {
                     const localRaw = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
-                    if (!localRaw) {
+                    if (!localRaw || isFreshOrigin) {
                         localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(serverPlaylists));
                         this._memCache.playlists = null;
                         needReload = true;
                     } else {
-                        let localArr = [];
-                        try {
-                            const parsedLocal = JSON.parse(localRaw);
-                            if (Array.isArray(parsedLocal)) localArr = parsedLocal;
-                        } catch (_) {}
-                        const defaultIds = new Set(['pl-originals', 'pl-chill']);
-                        const localOnlyDefaults = localArr.every(p => p && defaultIds.has(p.id));
+                        const localOnlyDefaults = localPlArr.every(p => p && defaultIds.has(p.id));
                         const serverHasCustom = serverPlaylists.some(p => !defaultIds.has(p.id));
                         if (localOnlyDefaults && serverHasCustom) {
-                            const localIds = new Set(localArr.map(p => p && p.id).filter(Boolean));
-                            const merged = [...localArr];
+                            const localIds = new Set(localPlArr.map(p => p && p.id).filter(Boolean));
+                            const merged = [...localPlArr];
                             serverPlaylists.forEach(sp => {
                                 if (!localIds.has(sp.id)) {
                                     merged.push(sp);
@@ -953,8 +1117,7 @@ const StorageManager = {
 
             // 1.1 최근 감상 기록 복원
             if (Array.isArray(data.history) && data.history.length > 0) {
-                const local = localStorage.getItem(STORAGE_KEYS.HISTORY);
-                if (!local || JSON.parse(local).length === 0) {
+                if (isFreshOrigin || localHistCount === 0) {
                     localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(data.history));
                     this._memCache.history = null;
                     needReload = true;
@@ -963,8 +1126,7 @@ const StorageManager = {
 
             // 2. 즐겨찾기 복원
             if (Array.isArray(data.favorites) && data.favorites.length > 0) {
-                const local = localStorage.getItem(STORAGE_KEYS.FAVORITES);
-                if (!local || JSON.parse(local).length === 0) {
+                if (isFreshOrigin || localFavCount === 0) {
                     localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(data.favorites));
                     this._memCache.favorites = null;
                     needReload = true;
@@ -972,34 +1134,61 @@ const StorageManager = {
             }
 
             // 3. 설정 복원
-            if (data.settings && typeof data.settings === 'object') {
+            if (data.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)) {
                 const local = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-                if (!local) {
-                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(data.settings));
+                if (!local || isFreshOrigin) {
+                    const restored = { ...data.settings };
+                    if (typeof data.theme === 'string' && (data.theme === 'dark' || data.theme === 'light')) {
+                        restored.theme = data.theme;
+                    }
+                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(restored));
                     this._memCache.settings = null;
+                    settingsHydrated = true;
                 }
             }
 
-            // 4. 사비 / 곡 수정 복원
-            if (data.customSabis) {
-                const local = localStorage.getItem('stellplay_custom_sabi');
-                if (!local) {
+            // 4. 사비 / 곡 수정 / 숨긴 곡 / 커스텀 그룹 / 탭 색상 / 테마 복원
+            if (data.customSabis && typeof data.customSabis === 'object' && !Array.isArray(data.customSabis)) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_custom_sabi')) {
                     localStorage.setItem('stellplay_custom_sabi', JSON.stringify(data.customSabis));
                     this._memCache.customSabis = null;
                 }
             }
-            if (data.songOverrides) {
-                const local = localStorage.getItem(STORAGE_KEYS.SONG_OVERRIDES);
-                if (!local) {
+            if (data.songOverrides && typeof data.songOverrides === 'object' && !Array.isArray(data.songOverrides)) {
+                if (isFreshOrigin || !localStorage.getItem(STORAGE_KEYS.SONG_OVERRIDES)) {
                     localStorage.setItem(STORAGE_KEYS.SONG_OVERRIDES, JSON.stringify(data.songOverrides));
                     this._memCache.songOverrides = null;
                 }
             }
-            if (data.customSongs) {
-                const local = localStorage.getItem('stellplay_custom_songs');
-                if (!local) {
+            if (Array.isArray(data.customSongs)) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_custom_songs')) {
                     localStorage.setItem('stellplay_custom_songs', JSON.stringify(data.customSongs));
                     this._memCache.customSongs = null;
+                }
+            }
+            if (Array.isArray(data.hiddenSongs)) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_hidden_songs')) {
+                    localStorage.setItem('stellplay_hidden_songs', JSON.stringify(data.hiddenSongs));
+                    this._memCache.hiddenSongs = null;
+                    needReload = true;
+                }
+            }
+            if (Array.isArray(data.customArtistGroups)) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_custom_artist_groups')) {
+                    localStorage.setItem('stellplay_custom_artist_groups', JSON.stringify(data.customArtistGroups));
+                    needReload = true;
+                }
+            }
+            if (data.tabColorOverrides && typeof data.tabColorOverrides === 'object' && !Array.isArray(data.tabColorOverrides)) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_tab_color_overrides')) {
+                    localStorage.setItem('stellplay_tab_color_overrides', JSON.stringify(data.tabColorOverrides));
+                    needReload = true;
+                }
+            }
+            if (typeof data.theme === 'string' && (data.theme === 'dark' || data.theme === 'light')) {
+                if (isFreshOrigin || !localStorage.getItem('stellplay_theme')) {
+                    localStorage.setItem('stellplay_theme', data.theme);
+                    settingsHydrated = true;
                 }
             }
 
@@ -1008,8 +1197,17 @@ const StorageManager = {
                 window.dispatchEvent(new CustomEvent('stellplay:playlistsUpdated'));
                 window.dispatchEvent(new CustomEvent('stellplay:favoritesUpdated', { detail: {} }));
             }
+            if (settingsHydrated) {
+                window.dispatchEvent(new CustomEvent('stellplay:settingsUpdated', { detail: this.getSettings() }));
+            }
         } catch (e) {
             // 오프라인 패스
+        } finally {
+            this._serverSyncReady = true;
+            if (this._pendingBackupAfterSync) {
+                this._pendingBackupAfterSync = false;
+                this.triggerServerBackup();
+            }
         }
     },
 

@@ -277,6 +277,48 @@ def run_security_audit():
                 print(f"  [FAIL] {name} 미충족")
                 all_passed = False
 
+    # 5-1. PC 데스크톱 진입점 루프백 바인딩 검증 (desktop_app.py)
+    print("\n[5-1] PC 데스크톱 진입점 루프백 바인딩 검증 (desktop_app.py):")
+    da_path = os.path.join(BASE_DIR, 'desktop_app.py')
+    if os.path.exists(da_path):
+        with open(da_path, 'r', encoding='utf-8') as f:
+            da_code = f.read()
+        has_loopback = '("127.0.0.1"' in da_code or "('127.0.0.1'" in da_code
+        has_wildcard_bind = bool(re.search(r'ThreadingHTTPServer\s*\(\s*\(\s*["\'](?:|0\.0\.0\.0)["\']', da_code))
+        da_checks = [
+            ('desktop_app.py 루프백(127.0.0.1) 바인딩 확인', has_loopback),
+            ('desktop_app.py 와일드카드("", "0.0.0.0") 바인딩 없음', not has_wildcard_bind),
+        ]
+        for name, passed in da_checks:
+            if passed:
+                print(f"  [PASS] {name}")
+            else:
+                print(f"  [FAIL] {name}")
+                all_passed = False
+    else:
+        print("  [SKIP] desktop_app.py 없음")
+
+    # 5-2. PC EXE 빌드 번들 필수 파일 검증 (build_exe.py / StellPlay.spec)
+    print("\n[5-2] PC EXE 빌드 번들 필수 파일 검증 (build_exe.py / StellPlay.spec):")
+    build_py_path = os.path.join(BASE_DIR, 'build_exe.py')
+    spec_path = os.path.join(BASE_DIR, 'StellPlay.spec')
+    required_bundle_files = ['version.json', 'patchnotes_pc.txt', 'patchnotes_web.txt', 'patchnotes_android.txt']
+    if os.path.exists(build_py_path) or os.path.exists(spec_path):
+        for label, cfg_path in [('build_exe.py', build_py_path), ('StellPlay.spec', spec_path)]:
+            if not os.path.exists(cfg_path):
+                print(f"  [SKIP] {label} 없음")
+                continue
+            with open(cfg_path, 'r', encoding='utf-8') as f:
+                cfg_code = f.read()
+            missing = [rf for rf in required_bundle_files if rf not in cfg_code]
+            if not missing:
+                print(f"  [PASS] {label} 필수 번들 파일 포함 확인 ({', '.join(required_bundle_files)})")
+            else:
+                print(f"  [FAIL] {label} 필수 번들 파일 누락: {', '.join(missing)}")
+                all_passed = False
+    else:
+        print("  [SKIP] build_exe.py / StellPlay.spec 없음")
+
     # 6. 안드로이드 브릿지 음원 식별자 살균(Sanitization) 검증 (MainActivity.java, MediaPlaybackService.java)
     print("\n[6] 안드로이드 브릿지 음원 식별자 살균(Sanitization) 검증:")
     main_act_path = os.path.join(BASE_DIR, 'android', 'app', 'src', 'main', 'java', 'com', 'stellplay', 'app', 'MainActivity.java')
