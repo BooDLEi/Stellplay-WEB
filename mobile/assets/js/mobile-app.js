@@ -11,7 +11,7 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
     const CURRENT_APP_VERSION = '1.14.3';
-    const CURRENT_OTA_BUILD = 2026122806;
+    const CURRENT_OTA_BUILD = 2026122807;
 
     function isAndroidNativeApp() {
         return typeof window.AndroidBridge !== 'undefined' &&
