@@ -6260,16 +6260,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnPcBackupPasteRestore = document.getElementById('btn-pc-backup-paste-restore');
 
     if (btnBackupExportFile) {
-        btnBackupExportFile.addEventListener('click', () => {
+        btnBackupExportFile.addEventListener('click', async () => {
             if (!window.StorageManager || typeof window.StorageManager.exportBackupData !== 'function') return;
             const payload = window.StorageManager.exportBackupData();
             const jsonStr = JSON.stringify(payload, null, 2);
+            const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            const filename = `stellplay-backup-${stamp}.json`;
+
+            if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.save_backup_file === 'function') {
+                try {
+                    const res = await window.pywebview.api.save_backup_file(filename, jsonStr);
+                    if (res && res.ok) {
+                        showToast(`백업 파일 저장 완료: ${res.path || filename}`);
+                    } else if (res && res.cancelled) {
+                        return;
+                    } else {
+                        showToast((res && res.error) || '백업 파일 저장에 실패했습니다.');
+                    }
+                } catch (_) {
+                    showToast('백업 파일 저장 중 오류가 발생했습니다.');
+                }
+                return;
+            }
+
             const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
             a.href = url;
-            a.download = `stellplay-backup-${stamp}.json`;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             a.remove();
