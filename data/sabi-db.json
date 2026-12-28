@@ -2823,6 +2823,14 @@
     "confidence": 0.98,
     "updatedAt": "2026-12-24"
   },
+  "qz_kWk2clkM": {
+    "start": 99,
+    "end": 135,
+    "chorusStart": 103,
+    "source": "audio_dsp",
+    "confidence": 0.873,
+    "updatedAt": "2026-12-28"
+  },
   "rFOYNcD51S0": {
     "start": 95,
     "end": 131,

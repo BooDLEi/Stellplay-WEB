@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.playerInstance = player;
 
     const CURRENT_PC_VERSION = '1.14.3';
-    const CURRENT_PC_OTA_BUILD = 2026122805;
+    const CURRENT_PC_OTA_BUILD = 2026122806;
 
     function isLocalDesktopServer() {
         if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;
@@ -354,6 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const STELLIVE_WHOLE_GROUP_YOUTUBE_IDS = new Set([
+        'qz_kWk2clkM', // Must Have Love
+        'rZux_UZC9RI', // Christmas just makes me happy (Special Performance Video)
+        'FyfWg4CLLJE', // FANFARE!
+        'UwtJiwxKfGU', // Christmas just makes me happy
         'YcyDo-jp4YM', // Milky Way
         '6mVByQMyxdY', // 추억의 투니버스 메들리
         'hGzklPRul4w', // SEKAI (세카이)

@@ -211,6 +211,40 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-qz_kWk2clkM",
+        "title": "Must Have Love",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "브라운아이드걸스 · SG워너비",
+        "type": "cover",
+        "gen": "group",
+        "members": [
+            "group",
+            "yuni",
+            "huya",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi",
+            "shibuki",
+            "rin",
+            "nana",
+            "riko",
+            "toa",
+            "rang",
+            "hiyori",
+            "mary"
+        ],
+        "youtubeId": "qz_kWk2clkM",
+        "duration": 263,
+        "sabi": {
+            "start": 99,
+            "end": 135,
+            "title": "후렴구: Must Have Love"
+        },
+        "publishedAt": "2026-12-28",
+        "mood": "bright"
+    },
+    {
         "id": "stel-vPYXOD9Q-Ek",
         "title": "생명의 꽃",
         "artist": "아카네 리제",
@@ -1820,7 +1854,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "shibuki-dear-boy",
-        "title": "拝啓、少年よ (삼가 아룁니다, 소년이여)",
+        "title": "拝啓、少年よ (친애하는 소년이여)",
         "artist": "텐코 시부키",
         "originalArtist": "Hump Back",
         "type": "cover",
@@ -8755,9 +8789,9 @@ const JAPANESE_SONG_MAP = {
     '청록': ['青緑', '청록'],
     '青緑': ['青緑', '청록'],
     'blue-green': ['青緑', '청록'],
-    '친애하는 소년이여': ['拝啓、少年よ', '삼가 아룁니다, 소년이여'],
-    '삼가 아룁니다, 소년이여': ['拝啓、少年よ', '삼가 아룁니다, 소년이여'],
-    '拝啓、少年よ': ['拝啓、少年よ', '삼가 아룁니다, 소년이여'],
+    '친애하는 소년이여': ['拝啓、少年よ', '친애하는 소년이여'],
+    '삼가 아룁니다, 소년이여': ['拝啓、少年よ', '친애하는 소년이여'],
+    '拝啓、少年よ': ['拝啓、少年よ', '친애하는 소년이여'],
     '밤새도록 널 생각해': ['夜もすがら君想ふ', '밤새도록 널 생각해'],
     '夜もすがら君想ふ': ['夜もすがら君想ふ', '밤새도록 널 생각해'],
     '무대에 서서': ['舞台に立って', '무대에 서서'],

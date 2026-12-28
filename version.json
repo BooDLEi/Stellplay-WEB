@@ -1,5 +1,5 @@
 {
-  "otaVersion": 2026122804,
+  "otaVersion": 2026122806,
   "otaReleaseDate": "2026-12-28",
   "apkVersionName": "1.14.3",
   "files": [
@@ -81,12 +81,12 @@
   "fileHashes": {
     "index.html": "12f7f4d99c87d9d357c2d52e0660c4e7d45f371f66f253447b432cfbe2cf87b1",
     "assets/css/mobile.css": "07bcc54180598029096e1c836bd8803091e231aa42e7a99cbbc6894df1e7a179",
-    "assets/js/mobile-app.js": "9f97744f89a6e8c444f9167d6c5f11bbadea22a63990041e4fabfddeef006f09",
+    "assets/js/mobile-app.js": "cc75e8d64cef78d714b0d1128acaa8f6072947ca68ce6261ef10178314d33b68",
     "assets/js/mobile-player.js": "b8eadcfd4e837f1b8f1fb6532d6f73d0b6fb07420ce441342d12971c578e54b7",
-    "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
+    "assets/js/songs.js": "713cb64e8f33ffef0d17c9ce9548362ac5517c82b9b9d005700f1c7f896928cf",
     "assets/js/storage.js": "e24c84cf1d6b38d15944260905ef2c4ec3c1f7f65fcc5acb472bbb20cd3fba51",
     "assets/js/offline-db.js": "0a54ee1e8d28fa52673b026578ef2e7bf9ec14991c3fce1decc114688b8a3887",
-    "songs-latest.json": "b833b804299e84de4f4204bd0050db763d8c03e8dadd02a01218a015fb81b696",
+    "songs-latest.json": "bc111743cb83d0161edd17a3c9ca903a54c2d51dbe0b14d2c17e7cc0446daccf",
     "patchnotes_android.txt": "a6ce763162d30f2fc28c4daf2aaab882618ab35b53d52dc49af51e317e7d342d",
     "assets/icons/members/yuni.png": "c3fd8ecba844a98a65828d3ba9b460d5d3cd07c380cc440c5d0c8df54cbb1044",
     "assets/icons/members/huya.png": "42b06797ea3fd4fb8b5e823d7156c53f38b161c1f8aeb82f21f62d7e93f19192",
@@ -115,11 +115,11 @@
   "pcFileHashes": {
     "index.html": "1664c792fbb4ea59a975d079a9b766ce44fe402ba6b07c6cc09c53fbca1b328d",
     "assets/css/style.css": "986af294fe9d7535999ded1b27964f20978a485ff2f0b4edc75981c54cccb399",
-    "assets/js/songs.js": "d847f5dfd94013c0aaff2fd92b2e68fc5df2d459640184490b799b12957a8872",
+    "assets/js/songs.js": "713cb64e8f33ffef0d17c9ce9548362ac5517c82b9b9d005700f1c7f896928cf",
     "assets/js/storage.js": "d2f4b8faf80cab5c58342dedbfca45faa9d98b8baf725bc6cb7fd9580b27bbc8",
     "assets/js/player.js": "e14972238ffb84893c8ba33ec7afd5c9e7c89f3f665d15feac3ebf15a49937c7",
-    "assets/js/app.js": "618d3929c70e2b117908f4658e1207fb1311eb28f189ef5bbf479fd406e824a9",
-    "songs-latest.json": "b833b804299e84de4f4204bd0050db763d8c03e8dadd02a01218a015fb81b696",
+    "assets/js/app.js": "93de365ada64e2ca030f4ed62aed860c5251446d033486ca734e6e0b6d04bb71",
+    "songs-latest.json": "bc111743cb83d0161edd17a3c9ca903a54c2d51dbe0b14d2c17e7cc0446daccf",
     "patchnotes_pc.txt": "0a7dd95e6b5ac1fbfe302aef662d9d57f4d314882663daec697716c8597c1e51",
     "patchnotes_web.txt": "cae4a0876ab04e1fa9dbd98fb619479282901902aeef1f466d5a0dfa7c98d4b3",
     "assets/icons/app-icon.png": "ec7aa8525711ecea7317091421dc813aeb0e0c0cd745b7fd518bef5df8589a6a",
@@ -148,5 +148,5 @@
   },
   "webVersionName": "1.14.3",
   "nativeRequired": false,
-  "pcOtaVersion": 2026122805
+  "pcOtaVersion": 2026122806
 }

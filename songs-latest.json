@@ -1,8 +1,42 @@
 {
   "success": true,
   "count": 143,
-  "updatedAt": "2026-12-25T09:43:07.555797+00:00",
+  "updatedAt": "2026-12-28T07:33:34.141588+00:00",
   "tracks": [
+    {
+      "id": "qz_kWk2clkM",
+      "title": "Must Have Love",
+      "rawTitle": "Must Have Love [Brown Eyed Girls · SG Wannabe] / 스텔라이브 [STELLIVE] cover",
+      "duration": 263,
+      "uploader": "스텔라이브 STELLIVE OFFICIAL",
+      "defaultMember": "group",
+      "members": [
+        "group",
+        "yuni",
+        "huya",
+        "hina",
+        "mashiro",
+        "lize",
+        "tabi",
+        "shibuki",
+        "rin",
+        "nana",
+        "riko",
+        "toa",
+        "rang",
+        "hiyori",
+        "mary"
+      ],
+      "defaultType": "cover",
+      "publishedAt": "2026-12-28",
+      "mood": "bright",
+      "sabi": {
+        "start": 99,
+        "end": 135,
+        "source": "audio_dsp"
+      },
+      "titleVerified": true
+    },
     {
       "id": "C9J1wADTHWs",
       "title": "Whoo (WISUE)",
@@ -1747,7 +1781,7 @@
     },
     {
       "id": "AH8sMk7otKU",
-      "title": "拝啓、少年よ (삼가 아룁니다, 소년이여)",
+      "title": "拝啓、少年よ (친애하는 소년이여)",
       "rawTitle": "Dear Boy (拝啓、少年よ / Hump Back) / Tenko Shibuki cover",
       "duration": 184,
       "uploader": "텐코 시부키 TENKO SHIBUKI",
