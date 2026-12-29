@@ -5,15 +5,7 @@
     "uploader": "",
     "duration": 8154,
     "reason": "duration_over_420s",
-    "detectedAt": "2026-12-28"
-  },
-  {
-    "id": "u4ppNGfaq4w",
-    "rawTitle": "Abandoned - [Stella Hot Clip]",
-    "uploader": "",
-    "duration": 625,
-    "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "74K2zOsGfWY",
@@ -21,7 +13,7 @@
     "uploader": "",
     "duration": 483,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "RZw5RSV_wCg",
@@ -29,7 +21,7 @@
     "uploader": "",
     "duration": 985,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "ux4iU9JAf4k",
@@ -37,7 +29,7 @@
     "uploader": "",
     "duration": 948,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "nOvSKfE2Cdk",
@@ -45,7 +37,7 @@
     "uploader": "",
     "duration": 783,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "b_8xlo23zJA",
@@ -53,7 +45,7 @@
     "uploader": "",
     "duration": 901,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "I53aZ4LBO6Q",
@@ -61,7 +53,15 @@
     "uploader": "",
     "duration": 1113,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
+  },
+  {
+    "id": "CIzEknBf1D4",
+    "rawTitle": "이러면 유튜브에서도 안전하겠지?",
+    "uploader": "",
+    "duration": 760,
+    "reason": "channel_keyword_mismatch",
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "TCdBjyCHC1w",
@@ -69,7 +69,7 @@
     "uploader": "",
     "duration": 1236,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "JkUrg203xP0",
@@ -77,7 +77,7 @@
     "uploader": "",
     "duration": 628,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "dAjTtNYccVE",
@@ -85,7 +85,7 @@
     "uploader": "",
     "duration": 697,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "QZ5QsDE0c1k",
@@ -93,55 +93,47 @@
     "uploader": "",
     "duration": 862,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
-    "id": "T0szZuctAtc",
-    "rawTitle": "공주님과 함께라면 지옥이라도 괜찮아!!!",
+    "id": "TkmDguFEtk8",
+    "rawTitle": "I started as a MapleStory newbie on the Challenger server with 2 million won [Hoyoung]",
     "uploader": "",
-    "duration": 793,
+    "duration": 529,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "1z_fSGwXYa8",
-    "rawTitle": "지금부터 스텔 상식 골든벨을 시작합니다!! [스텔 마크]",
+    "rawTitle": "Starting now, the Stell Live Trivia Golden Bell begins!! [Stell Live]",
     "uploader": "",
     "duration": 1022,
-    "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "reason": "duration_over_420s",
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "ssQ8OhWDPcI",
-    "rawTitle": "똥이랑 뽀뽀가 없으면 설명을 못하는 사람들 [스텔 갈틱폰]",
+    "rawTitle": "People who can't explain anything without poop and kisses [Stell Gartic Phone]",
     "uploader": "",
     "duration": 977,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "I2rZ3zcuvsE",
-    "rawTitle": "핑핑아 구해주러 왔구나! [마크 공포 원블록]",
+    "rawTitle": "Pingping, you've come to save me! [Minecraft Horror One Block]",
     "uploader": "",
     "duration": 817,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "hB8VkbgUzuM",
-    "rawTitle": "타비는 실친들이랑 뭐 하고 놀까?",
+    "rawTitle": "What do Tavi and her real-life friends do for fun?",
     "uploader": "",
     "duration": 486,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
-  },
-  {
-    "id": "FCLMAJU273k",
-    "rawTitle": "난 여기서 이런 선택을 해버려 [스텔 좀보이드]",
-    "uploader": "",
-    "duration": 961,
-    "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "f0LUSlENUxM",
@@ -149,7 +141,7 @@
     "uploader": "",
     "duration": 798,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "cG1IFO8kYHo",
@@ -157,7 +149,7 @@
     "uploader": "",
     "duration": 775,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "4HdfUeAXtfo",
@@ -165,7 +157,7 @@
     "uploader": "",
     "duration": 801,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "aU9_5HENPAs",
@@ -173,7 +165,7 @@
     "uploader": "",
     "duration": 797,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "tK5An7JhwKM",
@@ -181,7 +173,7 @@
     "uploader": "",
     "duration": 921,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "xEQMQw1COW4",
@@ -189,7 +181,7 @@
     "uploader": "",
     "duration": 599,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "aT848Zm8c4I",
@@ -197,7 +189,7 @@
     "uploader": "",
     "duration": 767,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "gDSDqRhjSbw",
@@ -205,7 +197,7 @@
     "uploader": "",
     "duration": 490,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "L9vRgW0arlA",
@@ -213,7 +205,7 @@
     "uploader": "",
     "duration": 485,
     "reason": "duration_over_420s",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "v_jPwJCJe3o",
@@ -221,7 +213,7 @@
     "uploader": "",
     "duration": 869,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "ta39SlxOghk",
@@ -229,7 +221,7 @@
     "uploader": "",
     "duration": 858,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "VuFc0lUq6ic",
@@ -237,7 +229,7 @@
     "uploader": "",
     "duration": 486,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "gYbCGsK58VY",
@@ -245,7 +237,7 @@
     "uploader": "",
     "duration": 557,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "idACZQLLlnY",
@@ -253,7 +245,7 @@
     "uploader": "",
     "duration": 849,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "Runf7KB1BeQ",
@@ -261,7 +253,7 @@
     "uploader": "",
     "duration": 534,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "xLBZaajHhzc",
@@ -269,7 +261,7 @@
     "uploader": "",
     "duration": 481,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "y4t1nk8K7Sc",
@@ -277,7 +269,7 @@
     "uploader": "",
     "duration": 593,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "6F-DOrpKfu8",
@@ -285,7 +277,7 @@
     "uploader": "",
     "duration": 606,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "5z9cNmPYQLc",
@@ -293,7 +285,7 @@
     "uploader": "",
     "duration": 624,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "8n_tSIAlg3Q",
@@ -301,7 +293,7 @@
     "uploader": "",
     "duration": 592,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "NX5spP9wv1E",
@@ -309,7 +301,7 @@
     "uploader": "",
     "duration": 624,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "QPDjmA5ifTQ",
@@ -317,7 +309,7 @@
     "uploader": "",
     "duration": 700,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "EwUENESy3e8",
@@ -325,7 +317,7 @@
     "uploader": "",
     "duration": 757,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "lid1conAyKA",
@@ -333,7 +325,7 @@
     "uploader": "",
     "duration": 657,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "eENGvEr7InI",
@@ -341,7 +333,7 @@
     "uploader": "",
     "duration": 656,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "MNLxpJesjvI",
@@ -349,7 +341,7 @@
     "uploader": "",
     "duration": 635,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "b2sm6mppWVA",
@@ -357,7 +349,7 @@
     "uploader": "",
     "duration": 713,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "_NTnKkLAqhk",
@@ -365,7 +357,7 @@
     "uploader": "",
     "duration": 1140,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "1zdTfxwkHxA",
@@ -373,7 +365,7 @@
     "uploader": "",
     "duration": 481,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "EjtMOJeZ_rg",
@@ -381,7 +373,7 @@
     "uploader": "",
     "duration": 841,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "cPlgtWbvH_Y",
@@ -389,7 +381,7 @@
     "uploader": "",
     "duration": 659,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
   },
   {
     "id": "jW5-2hq0dm4",
@@ -397,6 +389,14 @@
     "uploader": "",
     "duration": 1782,
     "reason": "channel_keyword_mismatch",
-    "detectedAt": "2026-12-28"
+    "detectedAt": "2026-12-29"
+  },
+  {
+    "id": "4soYEdX36xU",
+    "rawTitle": "You need to wash your dolls often, too",
+    "uploader": "",
+    "duration": 655,
+    "reason": "channel_keyword_mismatch",
+    "detectedAt": "2026-12-29"
   }
 ]
