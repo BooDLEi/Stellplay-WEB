@@ -1415,6 +1415,14 @@
     "confidence": 0.755,
     "updatedAt": "2026-12-24"
   },
+  "QtkTTdh3h9Q": {
+    "start": 23,
+    "end": 59,
+    "chorusStart": 27,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-30"
+  },
   "QuPmTX-GcAU": {
     "start": 101,
     "end": 137,
@@ -2078,6 +2086,14 @@
     "source": "heatmap",
     "confidence": 0.69,
     "updatedAt": "2026-12-24"
+  },
+  "bgUIxaeJGws": {
+    "start": 63,
+    "end": 99,
+    "chorusStart": 67,
+    "source": "fallback",
+    "confidence": 0.2,
+    "updatedAt": "2026-12-30"
   },
   "blFr5w6o2jQ": {
     "start": 203,

@@ -1,8 +1,46 @@
 {
   "success": true,
-  "count": 143,
-  "updatedAt": "2026-12-28T07:33:34.141588+00:00",
+  "count": 146,
+  "updatedAt": "2026-12-30T10:08:48.698305+00:00",
   "tracks": [
+    {
+      "id": "QtkTTdh3h9Q",
+      "title": "[2026 STELLIVE POP-UP STELLA MODE:ON] 스케치 영상 공개!",
+      "rawTitle": "[2026 STELLIVE POP-UP STELLA MODE:ON] 스케치 영상 공개!",
+      "duration": 93,
+      "uploader": "",
+      "defaultMember": "group",
+      "members": [
+        "group"
+      ],
+      "defaultType": "original",
+      "titleVerified": true,
+      "publishedAt": "2026-12-30",
+      "sabi": {
+        "start": 23,
+        "end": 59,
+        "source": "fallback"
+      }
+    },
+    {
+      "id": "bgUIxaeJGws",
+      "title": "비밀의 화원 [Secret Garden / 아이유] l 사키하네 후야",
+      "rawTitle": "비밀의 화원 [Secret Garden / 아이유] l 사키하네 후야(Sakihane Huya) Cover",
+      "duration": 224,
+      "uploader": "",
+      "defaultMember": "huya",
+      "members": [
+        "huya"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2026-12-30",
+      "sabi": {
+        "start": 63,
+        "end": 99,
+        "source": "fallback"
+      }
+    },
     {
       "id": "qz_kWk2clkM",
       "title": "Must Have Love",
