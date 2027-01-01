@@ -1,8 +1,27 @@
 {
   "success": true,
-  "count": 146,
-  "updatedAt": "2026-12-30T10:08:48.698305+00:00",
+  "count": 147,
+  "updatedAt": "2027-01-01T10:30:19.194138+00:00",
   "tracks": [
+    {
+      "id": "9yvSsAlbUIY",
+      "title": "첫소리 (ハジメテノオト) / malo feat. 初音ミク",
+      "rawTitle": "첫소리 (ハジメテノオト) / malo feat. 初音ミク | 스텔라이브 Cover",
+      "duration": 200,
+      "uploader": "",
+      "defaultMember": "hina",
+      "members": [
+        "hina"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2027-01-01",
+      "sabi": {
+        "start": 56,
+        "end": 92,
+        "source": "fallback"
+      }
+    },
     {
       "id": "QtkTTdh3h9Q",
       "title": "[2026 STELLIVE POP-UP STELLA MODE:ON] 스케치 영상 공개!",
