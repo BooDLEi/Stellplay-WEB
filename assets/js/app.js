@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.playerInstance = player;
 
     const CURRENT_PC_VERSION = '1.14.3';
-    const CURRENT_PC_OTA_BUILD = 2027010201;
+    const CURRENT_PC_OTA_BUILD = 2027010202;
 
     function isLocalDesktopServer() {
         if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;

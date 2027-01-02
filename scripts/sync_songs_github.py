@@ -234,7 +234,7 @@ OFFICIAL_SOURCES = [
 # 멤버 판별 키워드
 MEMBER_KEYWORDS = {
     'yuni': ['유니', 'yuni', '아야츠노', '아야츠노 유니', 'ayatsuno'],
-    'huya': ['후야', 'huya', '사키하네', '사키하네 후야', 'sakihane'],
+    'huya': ['후야', 'huya', 'fuya', '사키하네', '사키하네 후야', 'sakihane'],
     'kanna': ['칸나', 'kanna', '아이리', '아이리 칸나', 'airi'],
     'hina': ['히나', 'hina', '시라유키', '시라유키 히나', 'shirayuki'],
     'lize': ['리제', 'lize', '아카네', '아카네 리제', 'akane'],
@@ -416,6 +416,10 @@ JAPANESE_SONG_MAP = {
     'マリーゴールド': ('マリーゴールド', '마리골드'),
     '시간의 비, 최종전쟁': ('時ノ雨、最終戦争', '시간의 비, 최종전쟁'),
     '時ノ雨、最終戦争': ('時ノ雨、最終戦争', '시간의 비, 최종전쟁'),
+    'pajama parties song': ('パジャマパーティーズのうた', '파자마 파티즈의 노래'),
+    '파자마 파티즈의 노래': ('パジャマパーティーズのうた', '파자마 파티즈의 노래'),
+    '파자마 파티스의 노래': ('パジャマパーティーズのうた', '파자마 파티즈의 노래'),
+    'パジャマパーティーズのうた': ('パジャマパーティーズのうた', '파자마 파티즈의 노래'),
 }
 
 ENGLISH_TITLES_SET = {
@@ -454,6 +458,8 @@ def clean_title(title, raw_title=''):
         return '革命道中 (혁명도중)'
     if re.search(r'ch4nge|체인지', f"{t} {raw}", re.IGNORECASE):
         return 'CH4NGE (체인지)'
+    if re.search(r'pajama\s*part(?:y|ies)|파자마\s*파티[즈스]?의\s*노래|パジャマパーティーズのうた', f"{t} {raw}", re.IGNORECASE):
+        return 'パジャマパーティーズのうた (파자마 파티즈의 노래)'
 
     # 0. 유튜브 메타데이터, 선행 태그 및 채널/멤버 접두어 제거
     t = re.sub(r'\s*-\s*YouTube$', '', t, flags=re.IGNORECASE)

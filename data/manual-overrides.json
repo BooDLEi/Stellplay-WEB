@@ -1,5 +1,12 @@
 {
   "tracks": {
+    "GTraRQ0DKo8": {
+      "title": "パジャマパーティーズのうた (파자마 파티즈의 노래)",
+      "members": ["mashiro", "yuni", "huya", "shibuki"],
+      "defaultMember": "mashiro",
+      "type": "cover",
+      "publishedAt": "2027-01-02"
+    },
     "AH8sMk7otKU": {
       "title": "拝啓、少年よ (친애하는 소년이여)"
     },

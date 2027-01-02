@@ -211,6 +211,29 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-GTraRQ0DKo8",
+        "title": "パジャマパーティーズのうた (파자마 파티즈의 노래)",
+        "artist": "네네코 마시로 x 아야츠노 유니 x 사키하네 후야 x 텐코 시부키",
+        "originalArtist": "파자마 파티즈 (Pajama Parties / 치이카와 OST)",
+        "type": "cover",
+        "gen": "group",
+        "members": [
+            "mashiro",
+            "yuni",
+            "huya",
+            "shibuki"
+        ],
+        "youtubeId": "GTraRQ0DKo8",
+        "duration": 220,
+        "sabi": {
+            "start": 62,
+            "end": 98,
+            "title": "후렴구: パジャマパーティーズのうた (파자마 파티즈의 노래)"
+        },
+        "publishedAt": "2027-01-02",
+        "mood": "bright"
+    },
+    {
         "id": "stel-9yvSsAlbUIY",
         "title": "첫소리 (ハジメテノオト)",
         "artist": "스텔라이브 (STELLIVE)",
@@ -9094,6 +9117,10 @@ const JAPANESE_SONG_MAP = {
     'マリーゴールド': ['マリーゴールド', '마리골드'],
     '시간의 비, 최종전쟁': ['時ノ雨、最終戦争', '시간의 비, 최종전쟁'],
     '時ノ雨、最終戦争': ['時ノ雨、最終戦争', '시간의 비, 최종전쟁'],
+    'pajama parties song': ['パジャマパーティーズのうた', '파자마 파티즈의 노래'],
+    '파자마 파티즈의 노래': ['パジャマパーティーズのうた', '파자마 파티즈의 노래'],
+    '파자마 파티스의 노래': ['パジャマパーティーズのうた', '파자마 파티즈의 노래'],
+    'パジャマパーティーズのうた': ['パジャマパーティーズのうた', '파자마 파티즈의 노래'],
 };
 
 const ENGLISH_TITLES_SET = new Set([
@@ -9154,6 +9181,7 @@ function cleanAndKoreanizeTitle(title, rawTitle = '') {
     if (/타상연화|打上花火|쏘아올린\s*불꽃/i.test(t) || /타상연화|打上花火|쏘아올린\s*불꽃/i.test(rawTitle)) return saveCache('打上花火 (타상연화)');
     if (/혁명도중|革命道中/i.test(t) || /혁명도중|革命道中/i.test(rawTitle)) return saveCache('革命道中 (혁명도중)');
     if (/CH4NGE|체인지/i.test(t) || /CH4NGE|체인지/i.test(rawTitle)) return saveCache('CH4NGE (체인지)');
+    if (/Pajama\s*Part(?:y|ies)|파자마\s*파티[즈스]?의\s*노래|パジャマパーティーズのうた/i.test(t) || /Pajama\s*Part(?:y|ies)|파자마\s*파티[즈스]?의\s*노래|パジャマパーティーズのうた/i.test(rawTitle)) return saveCache('パジャマパーティーズのうた (파자마 파티즈의 노래)');
     const raw = rawTitle ? rawTitle.trim() : '';
 
     // 0. 유튜브 메타데이터, 선행 태그 및 채널/멤버 접두어 제거

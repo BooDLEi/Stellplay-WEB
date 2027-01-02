@@ -1,8 +1,31 @@
 {
   "success": true,
-  "count": 146,
-  "updatedAt": "2027-01-02T10:06:17.031267+00:00",
+  "count": 147,
+  "updatedAt": "2027-01-02T19:20:00+09:00",
   "tracks": [
+    {
+      "id": "GTraRQ0DKo8",
+      "title": "パジャマパーティーズのうた (파자마 파티즈의 노래)",
+      "rawTitle": "파자마 파티즈의 노래 (パジャマパーティーズのうた) [파자마 파티스 (Pajama Parties)] - 네네코 마시로 x 아야츠노 유니 x 사키하네 후야 x 텐코 시부키 Cover",
+      "duration": 220,
+      "uploader": "네네코 마시로 NENEKO MASHIRO",
+      "defaultMember": "mashiro",
+      "members": [
+        "mashiro",
+        "yuni",
+        "huya",
+        "shibuki"
+      ],
+      "defaultType": "cover",
+      "titleVerified": true,
+      "publishedAt": "2027-01-02",
+      "sabi": {
+        "start": 62,
+        "end": 98,
+        "source": "fallback"
+      },
+      "mood": "bright"
+    },
     {
       "id": "9yvSsAlbUIY",
       "title": "첫소리 (ハジメテノオト)",

@@ -1,5 +1,5 @@
-// StellPlay Mobile - Service Worker (v38 Network-First No-Cache)
-const CACHE_NAME = 'stellplay-mobile-shell-v38';
+// StellPlay Mobile - Service Worker (v39 Network-First No-Cache)
+const CACHE_NAME = 'stellplay-mobile-shell-v39';
 const SHELL_ASSETS = [
   './',
   './index.html',
