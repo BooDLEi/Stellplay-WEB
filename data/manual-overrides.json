@@ -3,6 +3,55 @@
     "AH8sMk7otKU": {
       "title": "拝啓、少年よ (친애하는 소년이여)"
     },
+    "9yvSsAlbUIY": {
+      "title": "첫소리 (ハジメテノオト)",
+      "members": ["group", "yuni", "huya", "hina", "mashiro", "lize", "tabi", "shibuki", "rin", "nana", "riko"],
+      "defaultMember": "group",
+      "type": "cover",
+      "publishedAt": "2027-01-01"
+    },
+    "7UU7g7eKpUw": {
+      "title": "아오쿠모 린의 보카로 냉동고 (보카로 메들리)",
+      "members": ["rin"],
+      "defaultMember": "rin",
+      "type": "cover",
+      "publishedAt": "2026-12-31"
+    },
+    "bgUIxaeJGws": {
+      "title": "비밀의 화원 (Secret Garden)",
+      "members": ["huya"],
+      "defaultMember": "huya",
+      "type": "cover",
+      "publishedAt": "2026-12-30"
+    },
+    "6wW4LMeLkjw": {
+      "title": "回る空うさぎ (회전하는 하늘 토끼)",
+      "members": ["shibuki"],
+      "defaultMember": "shibuki",
+      "type": "cover",
+      "publishedAt": "2026-12-25"
+    },
+    "rZux_UZC9RI": {
+      "title": "Christmas just makes me happy (Special Performance Ver.)",
+      "members": ["group", "yuni", "huya", "hina", "mashiro", "lize", "tabi", "shibuki", "rin", "nana", "riko", "toa", "rang", "hiyori", "mary"],
+      "defaultMember": "group",
+      "type": "original",
+      "publishedAt": "2026-12-24"
+    },
+    "vxcPsriAAj0": {
+      "title": "瞬き (깜빡임)",
+      "members": ["riko"],
+      "defaultMember": "riko",
+      "type": "cover",
+      "publishedAt": "2026-12-24"
+    },
+    "rRMDL8lcSOY": {
+      "title": "かくれんぼ (숨바꼭질) (3D Live Ver.)",
+      "members": ["riko"],
+      "defaultMember": "riko",
+      "type": "live",
+      "publishedAt": "2026-08-22"
+    },
     "vPYXOD9Q-Ek": {
       "sabi": {
         "start": 39,

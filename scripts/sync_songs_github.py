@@ -672,9 +672,15 @@ def detect_members(text):
     detected = []
     for member_id, keywords in MEMBER_KEYWORDS.items():
         for kw in keywords:
-            if kw.lower() in text_lower:
-                detected.append(member_id)
-                break
+            kw_l = kw.lower()
+            if kw_l.isascii():
+                if re.search(r'(?<![a-z0-9])' + re.escape(kw_l) + r'(?![a-z0-9])', text_lower):
+                    detected.append(member_id)
+                    break
+            else:
+                if kw_l in text_lower:
+                    detected.append(member_id)
+                    break
     return detected
 
 def fetch_tracks(existing_dates=None, rss_dates=None, banned_ids=None, existing_ids=None, default_yt_ids=None):
@@ -692,7 +698,7 @@ def fetch_tracks(existing_dates=None, rss_dates=None, banned_ids=None, existing_
     hard_non_song_keywords = [
         '다시보기', '풀영상', '풀버전', '잡담', '공지사항', '공지', '게임',
         'vlog', '브이로그', 'asmr', '라디오', 'q&a', '썰', '토크',
-        '봉누도', '멋봉리', 'bongnudo'
+        '봉누도', '멋봉리', 'bongnudo', '스케치', '팝업', 'pop-up'
     ]
     soft_exclude_keywords = [
         '클립', '컨텐츠', '대결', '생일 3d', '기념 3d', '엉덩이', '티저', 'teaser'

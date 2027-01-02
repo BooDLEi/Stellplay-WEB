@@ -211,6 +211,210 @@ const GENERATIONS = [
 
 const DEFAULT_SONGS = [
     {
+        "id": "stel-9yvSsAlbUIY",
+        "title": "첫소리 (ハジメテノオト)",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "malo (feat. 하츠네 미쿠)",
+        "type": "cover",
+        "gen": "group",
+        "members": [
+            "group",
+            "yuni",
+            "huya",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi",
+            "shibuki",
+            "rin",
+            "nana",
+            "riko"
+        ],
+        "youtubeId": "9yvSsAlbUIY",
+        "duration": 292,
+        "sabi": {
+            "start": 56,
+            "end": 92,
+            "title": "후렴구: 첫소리 (ハジメテノオト)"
+        },
+        "publishedAt": "2027-01-01",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-7UU7g7eKpUw",
+        "title": "아오쿠모 린의 보카로 냉동고 (보카로 메들리)",
+        "artist": "아오쿠모 린",
+        "originalArtist": "보카로 8곡 메들리 (모니터링 외 7곡)",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "rin"
+        ],
+        "youtubeId": "7UU7g7eKpUw",
+        "duration": 1698,
+        "sabi": {
+            "start": 60,
+            "end": 96,
+            "title": "후렴구: 아오쿠모 린의 보카로 냉동고"
+        },
+        "publishedAt": "2026-12-31",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-bgUIxaeJGws",
+        "title": "비밀의 화원 (Secret Garden)",
+        "artist": "사키하네 후야",
+        "originalArtist": "아이유 (IU)",
+        "type": "cover",
+        "gen": "g1",
+        "members": [
+            "huya"
+        ],
+        "youtubeId": "bgUIxaeJGws",
+        "duration": 224,
+        "sabi": {
+            "start": 63,
+            "end": 99,
+            "title": "후렴구: 비밀의 화원"
+        },
+        "publishedAt": "2026-12-30",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-C9J1wADTHWs",
+        "title": "Whoo",
+        "artist": "네네코 마시로",
+        "originalArtist": "위수 (WISUE)",
+        "type": "cover",
+        "gen": "g2",
+        "members": [
+            "mashiro"
+        ],
+        "youtubeId": "C9J1wADTHWs",
+        "duration": 184,
+        "sabi": {
+            "start": 51,
+            "end": 87,
+            "title": "후렴구: Whoo"
+        },
+        "publishedAt": "2026-12-25",
+        "mood": "chill"
+    },
+    {
+        "id": "stel--ZzdM-prO8w",
+        "title": "10,000 Hours",
+        "artist": "아라하시 타비",
+        "originalArtist": "Dan + Shay, Justin Bieber",
+        "type": "cover",
+        "gen": "g2",
+        "members": [
+            "tabi"
+        ],
+        "youtubeId": "-ZzdM-prO8w",
+        "duration": 173,
+        "sabi": {
+            "start": 47,
+            "end": 83,
+            "title": "후렴구: 10,000 Hours"
+        },
+        "publishedAt": "2026-12-25",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-6wW4LMeLkjw",
+        "title": "回る空うさぎ (회전하는 하늘 토끼)",
+        "artist": "텐코 시부키",
+        "originalArtist": "Orangestar",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "shibuki"
+        ],
+        "youtubeId": "6wW4LMeLkjw",
+        "duration": 174,
+        "sabi": {
+            "start": 48,
+            "end": 84,
+            "title": "후렴구: 回る空うさぎ"
+        },
+        "publishedAt": "2026-12-25",
+        "mood": "chill"
+    },
+    {
+        "id": "stel-9FNFLI3izMo",
+        "title": "Santa Tell Me",
+        "artist": "하나코 나나",
+        "originalArtist": "Ariana Grande",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "nana"
+        ],
+        "youtubeId": "9FNFLI3izMo",
+        "duration": 204,
+        "sabi": {
+            "start": 57,
+            "end": 93,
+            "title": "후렴구: Santa Tell Me"
+        },
+        "publishedAt": "2026-12-24",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-rZux_UZC9RI",
+        "title": "Christmas just makes me happy (Special Performance Ver.)",
+        "artist": "스텔라이브 (STELLIVE)",
+        "originalArtist": "오리지널 (Special Performance)",
+        "type": "original",
+        "gen": "group",
+        "members": [
+            "group",
+            "yuni",
+            "huya",
+            "hina",
+            "mashiro",
+            "lize",
+            "tabi",
+            "shibuki",
+            "rin",
+            "nana",
+            "riko",
+            "toa",
+            "rang",
+            "hiyori",
+            "mary"
+        ],
+        "youtubeId": "rZux_UZC9RI",
+        "duration": 221,
+        "sabi": {
+            "start": 62,
+            "end": 98,
+            "title": "후렴구: Christmas just makes me happy"
+        },
+        "publishedAt": "2026-12-24",
+        "mood": "bright"
+    },
+    {
+        "id": "stel-vxcPsriAAj0",
+        "title": "瞬き (깜빡임)",
+        "artist": "유즈하 리코",
+        "originalArtist": "back number",
+        "type": "cover",
+        "gen": "g3",
+        "members": [
+            "riko"
+        ],
+        "youtubeId": "vxcPsriAAj0",
+        "duration": 326,
+        "sabi": {
+            "start": 93,
+            "end": 129,
+            "title": "후렴구: 瞬き (깜빡임)"
+        },
+        "publishedAt": "2026-12-24",
+        "mood": "chill"
+    },
+    {
         "id": "stel-qz_kWk2clkM",
         "title": "Must Have Love",
         "artist": "스텔라이브 (STELLIVE)",
@@ -1490,7 +1694,7 @@ const DEFAULT_SONGS = [
     },
     {
         "id": "stel-rRMDL8lcSOY",
-        "title": "かくれんぼ (숨바꼭질)",
+        "title": "かくれんぼ (숨바꼭질) (3D Live Ver.)",
         "artist": "유즈하 리코",
         "originalArtist": "커버 (Cover)",
         "type": "live",

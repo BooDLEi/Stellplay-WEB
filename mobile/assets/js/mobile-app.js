@@ -3576,6 +3576,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const STELLIVE_WHOLE_GROUP_YOUTUBE_IDS = new Set([
+        '9yvSsAlbUIY', // 첫소리 (ハジメテノオト)
         'qz_kWk2clkM', // Must Have Love
         'rZux_UZC9RI', // Christmas just makes me happy (Special Performance Video)
         'FyfWg4CLLJE', // FANFARE!

@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.playerInstance = player;
 
     const CURRENT_PC_VERSION = '1.14.3';
-    const CURRENT_PC_OTA_BUILD = 2026122807;
+    const CURRENT_PC_OTA_BUILD = 2027010201;
 
     function isLocalDesktopServer() {
         if (typeof window.pywebview !== 'undefined' || window.__STELLPLAY_DESKTOP__) return true;
@@ -354,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const STELLIVE_WHOLE_GROUP_YOUTUBE_IDS = new Set([
+        '9yvSsAlbUIY', // 첫소리 (ハジメテノオト)
         'qz_kWk2clkM', // Must Have Love
         'rZux_UZC9RI', // Christmas just makes me happy (Special Performance Video)
         'FyfWg4CLLJE', // FANFARE!
